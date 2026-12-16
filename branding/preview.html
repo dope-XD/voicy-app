@@ -1,0 +1,110 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Voicy brand preview</title>
+    <style>
+      body {
+        margin: 0;
+        font:
+          13px -apple-system,
+          "Segoe UI Variable Text",
+          "Segoe UI",
+          sans-serif;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        padding: 40px 56px;
+      }
+      .light {
+        background: #f5f5f7;
+        color: #6e6e73;
+      }
+      .dark {
+        background: #161618;
+        color: #98989d;
+      }
+      .cell {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      img {
+        display: block;
+      }
+      .tray {
+        display: flex;
+        gap: 14px;
+        padding: 10px 14px;
+        border-radius: 8px;
+      }
+      .light .tray {
+        background: #e6e6ea;
+      }
+      .dark .tray {
+        background: #202023;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="row light">
+      <div class="cell">
+        <img src="out/app-icon-macos.svg" width="256" /><span>macOS 256</span>
+      </div>
+      <div class="cell">
+        <img src="out/app-icon-macos.svg" width="64" /><span>64</span>
+      </div>
+      <div class="cell">
+        <img src="out/app-icon-windows.svg" width="48" /><span>Win 48</span>
+      </div>
+      <div class="cell">
+        <img src="out/app-icon-windows.svg" width="24" /><span>Win 24</span>
+      </div>
+      <div class="cell">
+        <img src="out/wordmark-ink.svg" height="44" /><span>wordmark</span>
+      </div>
+      <div class="cell">
+        <img src="out/wordmark-ink.svg" height="22" /><span
+          >wordmark small</span
+        >
+      </div>
+    </div>
+    <div class="row light">
+      <div class="tray">
+        <img src="out/tray_idle_dark.svg" width="16" />
+        <img src="out/tray_recording_dark.svg" width="16" />
+        <img src="out/tray_transcribing_dark.svg" width="16" />
+        <img src="out/tray_idle_warning_dark.svg" width="16" />
+      </div>
+      <div class="tray">
+        <img src="out/tray_idle_dark.svg" width="32" />
+        <img src="out/tray_recording_dark.svg" width="32" />
+        <img src="out/tray_transcribing_dark.svg" width="32" />
+        <img src="out/tray_idle_warning_dark.svg" width="32" />
+      </div>
+    </div>
+    <div class="row dark">
+      <div class="cell">
+        <img src="out/app-icon-macos.svg" width="256" /><span>macOS 256</span>
+      </div>
+      <div class="cell">
+        <img src="out/wordmark-paper.svg" height="44" /><span>wordmark</span>
+      </div>
+      <div class="tray">
+        <img src="out/tray_idle.svg" width="16" />
+        <img src="out/tray_recording.svg" width="16" />
+        <img src="out/tray_transcribing.svg" width="16" />
+        <img src="out/tray_idle_warning.svg" width="16" />
+      </div>
+      <div class="tray">
+        <img src="out/tray_idle.svg" width="32" />
+        <img src="out/tray_recording.svg" width="32" />
+        <img src="out/tray_transcribing.svg" width="32" />
+        <img src="out/tray_idle_warning.svg" width="32" />
+      </div>
+    </div>
+  </body>
+</html>

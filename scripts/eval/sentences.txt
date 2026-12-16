@@ -1,0 +1,43 @@
+# Voicy accuracy test. Read each line as ONE dictation, in order, into the
+# Notes page (hold your push-to-talk key, read the line, release). Lines are
+# "category | text". Then run: python scripts/eval/voicy_eval.py
+en | Can you send me the final numbers before the review on Friday?
+en | The meeting has been moved to three thirty tomorrow afternoon.
+en | Please book a table for four people at eight o'clock.
+en | I think we should test the new design with five more users.
+en | Remind me to call the bank after lunch.
+en | Our revenue grew by twelve percent compared to last quarter.
+en | The package should arrive sometime between Monday and Wednesday.
+en | Let's keep the introduction short and move straight to the demo.
+en | Could you share the slides with the whole team tonight?
+en | We need a quick decision on the pricing before the launch.
+en | My flight lands at six in the morning, so I'll be a bit late.
+en | Thanks for the detailed feedback, I'll update the document.
+en | The printer on the second floor is out of paper again.
+en | Please double check the address before sending the invoice.
+en | I'm working from home today because of the rain.
+hi | Kal subah das baje meeting hai, time pe aa jana.
+hi | Main thodi der mein call karta hoon, abhi gaadi chala raha hoon.
+hi | Aaj khana bahut accha bana tha, thank you.
+hi | Kya tum mujhe woh file bhej sakte ho?
+hi | Mujhe lagta hai yeh idea kaam karega.
+hi | Hum log shaam ko market chalenge.
+hi | Bhai, tension mat le, sab theek ho jayega.
+hi | Mere paas abhi time nahi hai, baad mein baat karte hain.
+hi | Unhone kaha ki project agle hafte tak khatam ho jayega.
+hi | Ghar pahunch kar message kar dena.
+hi | Aaj bahut garmi hai, paani peete rehna.
+hi | Mummy ne kaha hai ki jaldi ghar aao.
+hi | Yeh wala option zyada sasta hai.
+hi | Hum Sunday ko movie dekhne ja rahe hain.
+hi | Thoda sa wait karo, main bas aa raha hoon.
+mixed | Client ka feedback aa gaya hai, design mein do changes karne hain.
+mixed | Please Rahul ko bol do ki deck tonight tak ready kar de.
+mixed | GitHub pe naya pull request daal diya hai, review kar lena.
+mixed | Mera laptop restart ho raha hai, five minutes mein join karta hoon.
+mixed | Is week ka sprint planning Tuesday ko hoga.
+mixed | Zoom link calendar invite mein hai.
+mixed | Priya ne budget sheet update kar di hai.
+mixed | Backend deploy ho gaya, ab frontend test karna hai.
+mixed | Voicy ka Hinglish output kaafi accha lag raha hai.
+mixed | Kal ka standup cancel hai, async update bhej dena.
