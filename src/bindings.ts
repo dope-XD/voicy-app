@@ -454,6 +454,9 @@ async voicySetConfig(config: VoicyConfig) : Promise<Result<null, string>> {
     else return { status: "error", error: e  as any };
 }
 },
+async voicyResetVoiceProfile() : Promise<void> {
+    await TAURI_INVOKE("voicy_reset_voice_profile");
+},
 async voicyListReplacements() : Promise<Result<Replacement[], string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("voicy_list_replacements") };
@@ -1312,7 +1315,7 @@ export type HindiScript =
  */
 export type Tone = "formal" | "casual" | "very_casual"
 export type Styles = { personal: Tone; work: Tone; email: Tone; other: Tone }
-export type VoicyConfig = { smart_cleanup: boolean; cleanup_model: string; command_model: string; ollama_url: string; polish: boolean; best_grammar: boolean; smart_format: boolean; scannable: boolean; focus_mode: boolean; focus_calm_motion: boolean; focus_short_settings: boolean; whisper_boost: boolean; context_names: boolean; remove_fillers: boolean; voice_commands: boolean; learning: boolean; learn_habits: boolean; styles: Styles; setup_version: number; speed_tuned: boolean; cleanup_model_pulled: boolean; format_model_version: number }
+export type VoicyConfig = { smart_cleanup: boolean; cleanup_model: string; command_model: string; ollama_url: string; polish: boolean; best_grammar: boolean; smart_format: boolean; scannable: boolean; focus_mode: boolean; focus_calm_motion: boolean; focus_short_settings: boolean; whisper_boost: boolean; context_names: boolean; remove_fillers: boolean; voice_commands: boolean; learning: boolean; learn_habits: boolean; styles: Styles; setup_version: number; speed_tuned: boolean; cleanup_model_pulled: boolean; format_model_version: number; voice_focus: boolean }
 export type Replacement = { id: number; heard: string; written: string; source: string; seen: number; active: boolean; hits: number; created: number }
 export type Snippet = { id: number; trigger: string; expansion: string; created: number }
 export type LearningStats = { dictations: number; words: number; ai_cleanups: number; rules_only: number; corrections_seen: number; words_learned: number; pending_words: number; snippets: number; apps_with_habits: number }

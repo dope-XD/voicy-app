@@ -7,6 +7,7 @@ pub mod command;
 pub mod commands;
 pub mod config;
 pub mod context;
+pub mod fetch;
 pub mod format;
 pub mod gate;
 pub mod grammar;
@@ -24,6 +25,7 @@ pub mod rules;
 pub mod setup;
 pub mod store;
 pub mod update;
+pub mod voice;
 
 /// Stops a hands-free recording and pastes it (the Flow bar's stop button).
 /// A no-op unless a locked recording is running.

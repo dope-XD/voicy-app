@@ -95,40 +95,8 @@ pub async fn install(base: &str, dir: &std::path::Path) -> Result<(), String> {
     }
 }
 
-/// Streams the GGUF to `path` while hashing it, so a broken or tampered
-/// download never reaches Ollama.
 async fn download(path: &std::path::Path) -> Result<(), String> {
-    use futures_util::StreamExt;
-    use sha2::{Digest, Sha256};
-    use tokio::io::AsyncWriteExt;
-
-    let resp = reqwest::Client::builder()
-        .connect_timeout(Duration::from_secs(30))
-        .read_timeout(Duration::from_secs(60))
-        .build()
-        .map_err(|e| e.to_string())?
-        .get(GGUF_URL)
-        .send()
-        .await
-        .and_then(|r| r.error_for_status())
-        .map_err(|e| format!("download failed: {e}"))?;
-    let mut file = tokio::fs::File::create(path)
-        .await
-        .map_err(|e| e.to_string())?;
-    let mut hash = Sha256::new();
-    let mut body = resp.bytes_stream();
-    while let Some(chunk) = body.next().await {
-        let chunk = chunk.map_err(|e| format!("download failed: {e}"))?;
-        hash.update(&chunk);
-        file.write_all(&chunk).await.map_err(|e| e.to_string())?;
-    }
-    file.flush().await.map_err(|e| e.to_string())?;
-    let got = format!("{:x}", hash.finalize());
-    if got != GGUF_SHA256 {
-        let _ = tokio::fs::remove_file(path).await;
-        return Err(format!("download is corrupt (sha256 {got})"));
-    }
-    Ok(())
+    super::fetch::download(GGUF_URL, GGUF_SHA256, path).await
 }
 
 /// Sends the file to Ollama's blob store in 1 MB pieces (it's ~640 MB, too

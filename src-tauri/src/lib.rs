@@ -746,6 +746,7 @@ pub fn run(cli_args: CliArgs) {
             voicy::voicy_stop_hands_free,
             voicy::commands::voicy_get_config,
             voicy::commands::voicy_set_config,
+            voicy::commands::voicy_reset_voice_profile,
             voicy::commands::voicy_list_replacements,
             voicy::commands::voicy_add_replacement,
             voicy::commands::voicy_delete_replacement,

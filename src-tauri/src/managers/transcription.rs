@@ -986,7 +986,16 @@ impl TranscriptionManager {
     pub fn transcribe_recording(&self, samples: Vec<f32>) -> Result<Transcription> {
         let started = Instant::now();
         let live = self.finalize_live(samples.len())?;
-        self.complete(started, samples, live)
+        // Voicy: listen for other people's voices alongside transcription.
+        // Only if some were cut is the cleaned audio transcribed again.
+        let app = self.app_handle.clone();
+        let check = samples.clone();
+        let focus = std::thread::spawn(move || crate::voicy::voice::keep_my_voice(&app, &check));
+        let first = self.complete(started, samples, live);
+        match focus.join().ok().flatten() {
+            Some(mine) if !mine.is_empty() => self.complete(Instant::now(), mine, None),
+            _ => first,
+        }
     }
 
     /// The final text of one transcription, from its live result or else a

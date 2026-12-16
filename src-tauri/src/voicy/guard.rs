@@ -242,6 +242,15 @@ fn list_marker(word: &str) -> bool {
             | "next"
             | "and"
             | "also"
+            // Lists spoken without counting: "X then Y and after that Z",
+            // "X phir Y uske baad Z".
+            | "then"
+            | "plus"
+            | "after"
+            | "that"
+            | "phir"
+            | "uske"
+            | "baad"
             | "things"
             | "few"
             | "a"
@@ -429,6 +438,15 @@ mod tests {
         assert!(!accept_format(
             spoken,
             "The agenda:\n1. Budget review\n2. Hiring plan"
+        ));
+        // Lists said without counting.
+        assert!(accept_format(
+            "today I have to call the bank then send the invoice to Rahul and after that book the flights",
+            "Today I have to:\n1. Call the bank\n2. Send the invoice to Rahul\n3. Book the flights"
+        ));
+        assert!(accept_format(
+            "aaj bank jaana hai phir report finish karni hai uske baad gym jaana hai",
+            "Aaj:\n1. Bank jaana hai\n2. Report finish karni hai\n3. Gym jaana hai"
         ));
     }
 

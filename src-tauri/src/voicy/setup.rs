@@ -72,7 +72,38 @@ pub fn ensure_models(app: AppHandle) {
         }
         ensure_cleanup_model(&app).await;
         ensure_format_model(&app).await;
+        ensure_voice_model(&app).await;
     });
+}
+
+/// Downloads the speaker model voice focus uses (~30 MB, once). Retried on
+/// the next launch if it fails; until then dictation works without it.
+async fn ensure_voice_model(app: &AppHandle) {
+    let Some(path) = super::voice::model_path(app) else {
+        return;
+    };
+    if path.exists() {
+        return;
+    }
+    if let Some(dir) = path.parent() {
+        let _ = std::fs::create_dir_all(dir);
+    }
+    let partial = path.with_extension("partial");
+    match super::fetch::download(
+        super::voice::MODEL_URL,
+        super::voice::MODEL_SHA256,
+        &partial,
+    )
+    .await
+    {
+        Ok(()) => match std::fs::rename(&partial, &path) {
+            Ok(()) => info!("Auto setup: voice focus model is ready"),
+            Err(e) => warn!("Auto setup: couldn't save the voice model: {e}"),
+        },
+        Err(e) => {
+            warn!("Auto setup: couldn't download the voice model (will retry next launch): {e}")
+        }
+    }
 }
 
 /// Puts Voicy's formatting model into Ollama, or replaces an older release

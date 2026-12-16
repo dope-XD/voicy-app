@@ -31,6 +31,7 @@ export const StylePage: React.FC = () => {
   const { config, update } = useVoicyConfig();
   const [llm, setLlm] = useState<LlmStatus | null>(null);
   const [copied, setCopied] = useState(false);
+  const [voiceReset, setVoiceReset] = useState(false);
 
   useEffect(() => {
     commands
@@ -190,6 +191,34 @@ export const StylePage: React.FC = () => {
             onChange={(v) => update({ whisper_boost: v })}
             ariaLabel={t("voicy.style.whisperBoost")}
           />
+        </Row>
+        <Row
+          label={t("voicy.style.voiceFocus")}
+          hint={
+            voiceReset
+              ? t("voicy.style.voiceFocusReset")
+              : t("voicy.style.voiceFocusHint")
+          }
+        >
+          <div className="flex items-center gap-2">
+            {config.voice_focus && (
+              <button
+                type="button"
+                onClick={async () => {
+                  await commands.voicyResetVoiceProfile();
+                  setVoiceReset(true);
+                }}
+                className="rounded-[7px] px-2 py-[3px] text-[12px] text-ink-2 hover:bg-wash hover:text-text transition-colors cursor-pointer"
+              >
+                {t("voicy.style.voiceFocusRelearn")}
+              </button>
+            )}
+            <Switch
+              checked={config.voice_focus}
+              onChange={(v) => update({ voice_focus: v })}
+              ariaLabel={t("voicy.style.voiceFocus")}
+            />
+          </div>
         </Row>
         <Row
           label={t("voicy.style.contextNames")}

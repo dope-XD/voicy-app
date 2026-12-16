@@ -95,6 +95,9 @@ pub struct VoicyConfig {
     /// Which release of Voicy's formatting model is installed in Ollama
     /// (0 = none yet). A newer `format::VERSION` is fetched on launch.
     pub format_model_version: u32,
+    /// Cut other people's speech out of dictations, using a voice profile
+    /// learned from your own dictations (see `voice.rs`).
+    pub voice_focus: bool,
 }
 
 impl Default for VoicyConfig {
@@ -122,6 +125,7 @@ impl Default for VoicyConfig {
             speed_tuned: false,
             cleanup_model_pulled: false,
             format_model_version: 0,
+            voice_focus: true,
         }
     }
 }

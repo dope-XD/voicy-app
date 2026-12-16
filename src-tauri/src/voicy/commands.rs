@@ -18,6 +18,14 @@ pub fn voicy_set_config(app: AppHandle, config: VoicyConfig) -> Result<(), Strin
     config::set(&app, config)
 }
 
+/// Forget the learned voice; voice focus learns it again from the next
+/// few dictations.
+#[tauri::command]
+#[specta::specta]
+pub fn voicy_reset_voice_profile(app: AppHandle) {
+    super::voice::reset_profile(&app);
+}
+
 #[tauri::command]
 #[specta::specta]
 pub fn voicy_list_replacements(app: AppHandle) -> Result<Vec<Replacement>, String> {
