@@ -32,6 +32,11 @@ else
   echo "Pushed $msg to voicy-app."
 fi
 
-gh workflow run voicy-release.yml --repo "$REPO" --ref voicy
+# A just-added workflow takes GitHub a few seconds to register.
+for try in 1 2 3 4 5 6; do
+  gh workflow run voicy-release.yml --repo "$REPO" --ref voicy 2>/dev/null && break
+  [ "$try" = 6 ] && { echo "Couldn't start the release workflow." >&2; exit 1; }
+  sleep 10
+done
 sleep 5
 gh run list --repo "$REPO" --workflow voicy-release.yml --limit 1 --json url --jq '.[0].url'
