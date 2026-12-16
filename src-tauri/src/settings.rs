@@ -1547,12 +1547,7 @@ pub fn update_checks_forced_disabled() -> bool {
     use std::sync::OnceLock;
     static IS_UPDATER_DISABLED: OnceLock<bool> = OnceLock::new();
     *IS_UPDATER_DISABLED
-        // Voicy: no update server of its own yet, and Handy's feed must never
-        // replace this fork, so update checks are always off.
-        .get_or_init(|| {
-            let _ = utils::env_flag_enabled("HANDY_DISABLE_UPDATER") || !self_update_possible();
-            true
-        })
+        .get_or_init(|| utils::env_flag_enabled("HANDY_DISABLE_UPDATER") || !self_update_possible())
 }
 
 /// Effective updater state: the user's stored preference, overridden to `false`

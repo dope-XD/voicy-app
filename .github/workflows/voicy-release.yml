@@ -1,0 +1,186 @@
+name: "Voicy release"
+
+# Builds Voicy for Windows (x64) and Apple Silicon Macs, signs the update
+# files, and publishes a GitHub release with latest.json. Installed copies of
+# Voicy check that feed and update themselves (src-tauri/src/voicy/update.rs).
+#
+# Runs in the public dope-XD/voicy-app repo; scripts/voicy-release.sh pushes
+# the source there and starts this. The version is 1.1.<run number>, so every
+# release is newer than the last without editing any file.
+#
+# Secrets: TAURI_SIGNING_PRIVATE_KEY(_PASSWORD) sign updates; the Mac build is
+# signed with a stable self-signed certificate (APPLE_CERTIFICATE, its
+# password, KEYCHAIN_PASSWORD) so macOS keeps Voicy's permissions across
+# updates. Not an Apple Developer ID: first install still needs "Open Anyway".
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  create-release:
+    runs-on: ubuntu-latest
+    outputs:
+      release-id: ${{ steps.release.outputs.result }}
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - id: version
+        run: echo "version=1.1.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+
+      - id: release
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { data } = await github.rest.repos.createRelease({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              tag_name: "v${{ steps.version.outputs.version }}",
+              target_commitish: context.sha,
+              name: "Voicy ${{ steps.version.outputs.version }}",
+              draft: true,
+            })
+            return data.id
+
+  build:
+    needs: create-release
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - platform: macos-latest
+            target: aarch64-apple-darwin
+            args: "--target aarch64-apple-darwin --bundles app,dmg"
+          - platform: windows-latest
+            target: x86_64-pc-windows-msvc
+            args: "--bundles nsis"
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - name: Enable long paths (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" `
+            -Name "LongPathsEnabled" -Value 1 -PropertyType DWORD -Force
+          git config --system core.longpaths true
+
+      - uses: actions/checkout@v5
+
+      - name: Set version ${{ needs.create-release.outputs.version }}
+        shell: bash
+        run: |
+          V="${{ needs.create-release.outputs.version }}"
+          sed -i.bak -E "s/\"version\": \"[^\"]+\"/\"version\": \"$V\"/" src-tauri/tauri.conf.json
+          rm src-tauri/tauri.conf.json.bak
+          grep '"version"' src-tauri/tauri.conf.json
+
+      - uses: oven-sh/setup-bun@v2
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ runner.os == 'macOS' && 'aarch64-apple-darwin' || '' }}
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+          key: voicy-${{ matrix.target }}
+
+      - name: Install Vulkan SDK (Windows)
+        if: runner.os == 'Windows'
+        uses: humbletim/install-vulkan-sdk@v1.2
+        with:
+          version: 1.4.309.0
+          cache: true
+
+      # ggml-vulkan needs SPIRV-Headers as a CMake package; the CI Vulkan SDK
+      # doesn't expose one.
+      - name: Install SPIRV-Headers (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          vcpkg install spirv-headers:x64-windows
+          if ($LASTEXITCODE -ne 0) { throw "vcpkg install spirv-headers failed" }
+          $prefix = "$env:VCPKG_INSTALLATION_ROOT/installed/x64-windows" -replace '\\','/'
+          $combined = if ($env:CMAKE_PREFIX_PATH) { "$prefix;$env:CMAKE_PREFIX_PATH" } else { $prefix }
+          Add-Content $env:GITHUB_ENV "CMAKE_PREFIX_PATH=$combined"
+
+      # Bundle the VC++ runtime with the app so it starts on PCs without it.
+      - name: Locate VC++ runtime (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vsRoot = & $vswhere -latest -products * -property installationPath
+          $redistVersion = (Get-Content (Join-Path $vsRoot "VC\Auxiliary\Build\Microsoft.VCRedistVersion.default.txt")).Trim()
+          $archDir = Join-Path $vsRoot "VC\Redist\MSVC\$redistVersion\x64"
+          $crt = Get-ChildItem $archDir -Directory -Filter "Microsoft.VC*.CRT" | Sort-Object Name | Select-Object -Last 1
+          $omp = Get-ChildItem $archDir -Directory -Filter "Microsoft.VC*.OpenMP" | Sort-Object Name | Select-Object -Last 1
+          Add-Content -Path $env:GITHUB_ENV -Value "HANDY_VC_REDIST_DIRS=$($crt.FullName);$($omp.FullName)"
+
+      # A stable signing identity: macOS ties microphone and accessibility
+      # permissions to it, so updates don't ask for them again.
+      - name: Import signing certificate (macOS)
+        if: runner.os == 'macOS'
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+        run: |
+          echo "$APPLE_CERTIFICATE" | base64 --decode > certificate.p12
+          security create-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
+          security list-keychains -d user -s build.keychain $(security list-keychains -d user | tr -d '"')
+          security default-keychain -s build.keychain
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
+          security set-keychain-settings -t 3600 -u build.keychain
+          security import certificate.p12 -k build.keychain -P "$APPLE_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" build.keychain
+          openssl pkcs12 -in certificate.p12 -nokeys -passin pass:"$APPLE_CERTIFICATE_PASSWORD" -legacy -out cert.pem 2>/dev/null \
+            || openssl pkcs12 -in certificate.p12 -nokeys -passin pass:"$APPLE_CERTIFICATE_PASSWORD" -out cert.pem
+          sudo security add-trusted-cert -d -r trustRoot -p codeSign -k /Library/Keychains/System.keychain cert.pem
+          rm certificate.p12 cert.pem
+          security find-identity -v -p codesigning build.keychain
+
+      - name: Install frontend dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build and upload
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ runner.os == 'macOS' && 'Voicy Self Signed' || '' }}
+        with:
+          releaseId: ${{ needs.create-release.outputs.release-id }}
+          tagName: v${{ needs.create-release.outputs.version }}
+          args: ${{ matrix.args }}
+
+      - name: Check the app opens (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          set -x
+          APP=$(ls -d src-tauri/target/aarch64-apple-darwin/release/bundle/macos/*.app | head -1)
+          codesign -dvv "$APP" 2>&1 | grep -E "Authority|Identifier|TeamIdentifier|Signature"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          codesign -d -r- "$APP"
+          "$APP/Contents/MacOS/$(defaults read "$PWD/$APP/Contents/Info" CFBundleExecutable)" --start-hidden > launch.log 2>&1 &
+          PID=$!
+          sleep 25
+          if kill -0 $PID; then echo "Voicy is running"; kill $PID; else echo "Voicy exited"; cat launch.log; exit 1; fi
+
+  publish:
+    needs: [create-release, build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            await github.rest.repos.updateRelease({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              release_id: ${{ needs.create-release.outputs.release-id }},
+              draft: false,
+              make_latest: "true",
+            })

@@ -23,6 +23,7 @@ pub mod pipeline;
 pub mod rules;
 pub mod setup;
 pub mod store;
+pub mod update;
 
 /// Stops a hands-free recording and pastes it (the Flow bar's stop button).
 /// A no-op unless a locked recording is running.

@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Ship the current commit to every installed Voicy:
+#   bash scripts/voicy-release.sh
+#
+# Copies this commit's files to the public dope-XD/voicy-app repo as one new
+# commit (the private history stays here), then starts its "Voicy release"
+# workflow. That builds Windows and Mac, publishes the release, and installed
+# copies update themselves within a few hours (or at once from the tray's
+# "Check for updates").
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+PUBLIC=https://github.com/dope-XD/voicy-app.git
+REPO=dope-XD/voicy-app
+
+if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
+  echo "Commit your changes first: only committed files are released." >&2
+  exit 1
+fi
+
+git fetch -q "$PUBLIC" voicy
+parent=$(git rev-parse FETCH_HEAD)
+tree=$(git rev-parse 'HEAD^{tree}')
+if [ "$(git rev-parse "$parent^{tree}")" = "$tree" ]; then
+  echo "voicy-app already has this code; releasing it again."
+else
+  msg="$(git log -1 --format=%s) ($(git rev-parse --short HEAD))"
+  commit=$(GIT_AUTHOR_NAME=dope-XD GIT_AUTHOR_EMAIL=dope-XD@users.noreply.github.com \
+    GIT_COMMITTER_NAME=dope-XD GIT_COMMITTER_EMAIL=dope-XD@users.noreply.github.com \
+    git commit-tree "$tree" -p "$parent" -m "$msg")
+  git push -q "$PUBLIC" "$commit:refs/heads/voicy"
+  echo "Pushed $msg to voicy-app."
+fi
+
+gh workflow run voicy-release.yml --repo "$REPO" --ref voicy
+sleep 5
+gh run list --repo "$REPO" --workflow voicy-release.yml --limit 1 --json url --jq '.[0].url'
