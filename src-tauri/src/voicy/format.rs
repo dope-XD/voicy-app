@@ -3,11 +3,11 @@
 //! bullet and numbered lists, email layout). It needs no instructions or
 //! examples in the prompt, so it answers in about 0.1-0.2 s.
 //!
-//! Two layouts, picked by one word in the prompt:
-//! - normal: paragraphs, and lists when the speaker enumerates
-//!   ("first ... second ...").
-//! - scannable: Focus mode's layout. Short paragraphs (one idea, at most two
-//!   sentences), and in-sentence lists of three or more things as bullets.
+//! The model was trained with two layouts ("mode: normal" / "mode: scannable"),
+//! but Voicy always asks for normal: from v4 on, its scannable mode joins
+//! sentences with commas, while normal writes them apart and makes the same
+//! lists. Focus mode's Scannable layout (short paragraphs) is then done
+//! deterministically by [`layout`].
 //!
 //! Training data and scripts live outside the app (voicy-train).
 
@@ -134,11 +134,8 @@ async fn upload(
     }
 }
 
-fn system_prompt(scannable: bool, names: &[String]) -> String {
-    let mut system = format!(
-        "Format this dictation. mode: {}",
-        if scannable { "scannable" } else { "normal" }
-    );
+fn system_prompt(names: &[String]) -> String {
+    let mut system = String::from("Format this dictation. mode: normal");
     if !names.is_empty() {
         system.push_str("\nnames: ");
         system.push_str(&names.join(", "));
@@ -151,12 +148,11 @@ fn system_prompt(scannable: bool, names: &[String]) -> String {
 pub async fn run(
     base: &str,
     text: &str,
-    scannable: bool,
     // The speaker corrected themselves or spoke a list: words may be dropped.
     rewrite: bool,
     names: &[String],
 ) -> Option<String> {
-    let system = system_prompt(scannable, names);
+    let system = system_prompt(names);
     let max_tokens = (text.split_whitespace().count() * 2 + 64).min(1536);
     let started = Instant::now();
     match llm::chat(base, MODEL, &system, &[], text, max_tokens, TIMEOUT).await {
@@ -568,13 +564,10 @@ mod tests {
     #[test]
     fn prompt_names_the_layout_and_the_names() {
         assert_eq!(
-            system_prompt(true, &["Priya".into(), "Voicy".into()]),
-            "Format this dictation. mode: scannable\nnames: Priya, Voicy"
+            system_prompt(&["Priya".into(), "Voicy".into()]),
+            "Format this dictation. mode: normal\nnames: Priya, Voicy"
         );
-        assert_eq!(
-            system_prompt(false, &[]),
-            "Format this dictation. mode: normal"
-        );
+        assert_eq!(system_prompt(&[]), "Format this dictation. mode: normal");
     }
 
     #[test]
@@ -625,13 +618,7 @@ mod tests {
             let text = rules::run(raw, true, true);
             let rewrite = gate::needs_ai(&text).is_some();
             let t = std::time::Instant::now();
-            let out = rt.block_on(run(
-                "http://127.0.0.1:11434",
-                &text,
-                scannable,
-                rewrite,
-                &[],
-            ));
+            let out = rt.block_on(run("http://127.0.0.1:11434", &text, rewrite, &[]));
             let ms = t.elapsed().as_millis();
             let shown = match &out {
                 Some(o) => layout(
@@ -674,7 +661,6 @@ mod install_tests {
             let out = run(
                 base,
                 "so the feedback was first checkout is slow second the font is small",
-                false,
                 false,
                 &[],
             )

@@ -238,7 +238,7 @@ async fn smart_format(
     names.extend(dictionary_terms(app, replacements));
     names.dedup();
     names.truncate(12);
-    super::format::run(&cfg.ollama_url, text, cfg.scannable, rewrite, &names).await
+    super::format::run(&cfg.ollama_url, text, rewrite, &names).await
 }
 
 pub async fn process(app: &AppHandle, raw: &str) -> PipelineResult {
