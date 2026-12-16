@@ -1,6 +1,6 @@
 //! Auto-update from Voicy's own GitHub releases (dope-XD/voicy-app).
 //!
-//! Shortly after launch and then every few hours, Voicy asks the release feed
+//! Shortly after launch and then every hour, Voicy asks the release feed
 //! (`latest.json`, see `plugins.updater` in tauri.conf.json) for a newer
 //! version. A newer one is downloaded in the background and checked against
 //! the update signing key, then installed once you haven't dictated for a
@@ -21,7 +21,7 @@ use crate::managers::audio::AudioRecordingManager;
 
 /// Let startup (speech model, Ollama) settle before the first check.
 const FIRST_CHECK: Duration = Duration::from_secs(90);
-const EVERY: Duration = Duration::from_secs(4 * 60 * 60);
+const EVERY: Duration = Duration::from_secs(60 * 60);
 /// How long Voicy must be idle before it restarts into the new version.
 const IDLE_POLL: Duration = Duration::from_secs(15);
 const IDLE_POLLS: u32 = 4;

@@ -33,10 +33,10 @@ pub fn installed(models: &[String]) -> bool {
 
 /// The release of the model below. Bump it with the URL and digest to ship a
 /// retrained model: installs that have an older one fetch it on launch.
-pub const VERSION: u32 = 4;
+pub const VERSION: u32 = 5;
 const GGUF_URL: &str =
-    "https://github.com/dope-XD/voicy-format/releases/download/v4/voicy-format-v4.q8_0.gguf";
-const GGUF_SHA256: &str = "78b9c13fd4db88b987509f9d59dca2c263ffab139ad81c032b514ec3d9c67c04";
+    "https://github.com/dope-XD/voicy-format/releases/download/v5/voicy-format-v5.q8_0.gguf";
+const GGUF_SHA256: &str = "7b7f14378d3e4c6ae4b3da31874bb994f30283dfa8b8c9ade4e4c558056d118c";
 
 /// The prompt format the model was trained on: plain ChatML, no thinking
 /// block (Qwen3's own template would add one).
