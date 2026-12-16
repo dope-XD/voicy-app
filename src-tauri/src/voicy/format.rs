@@ -33,10 +33,10 @@ pub fn installed(models: &[String]) -> bool {
 
 /// The release of the model below. Bump it with the URL and digest to ship a
 /// retrained model: installs that have an older one fetch it on launch.
-pub const VERSION: u32 = 3;
+pub const VERSION: u32 = 4;
 const GGUF_URL: &str =
-    "https://github.com/dope-XD/voicy-format/releases/download/v3/voicy-format-v3.q8_0.gguf";
-const GGUF_SHA256: &str = "ce2c96e353f5f9785ee8c12a2786dee606524a75418eada0626cd650d4156b31";
+    "https://github.com/dope-XD/voicy-format/releases/download/v4/voicy-format-v4.q8_0.gguf";
+const GGUF_SHA256: &str = "78b9c13fd4db88b987509f9d59dca2c263ffab139ad81c032b514ec3d9c67c04";
 
 /// The prompt format the model was trained on: plain ChatML, no thinking
 /// block (Qwen3's own template would add one).
@@ -614,6 +614,11 @@ mod tests {
             (false, "he dont like the new design and there is many issues with the colors"),
             (false, "groceries ke liye pehla doodh dusra bread aur teesra anda lena hai"),
             (false, "quick update the client loved the demo but they want the pricing page changed before friday can we sync tomorrow open bracket ideally morning close bracket"),
+            (false, "this afternoon i need to renew my license then buy groceries and after that pick up the dry cleaning"),
+            (false, "the things we discussed were the hiring plan the new office and the marketing budget"),
+            (false, "on sunday we went to the beach then had lunch at a cafe and then drove home"),
+            (false, "can you bring the laptop and the charger"),
+            (false, "aaj bank jaana hai phir report finish karni hai aur uske baad gym jaana hai"),
         ];
         let rt = tokio::runtime::Runtime::new().unwrap();
         for (scannable, raw) in cases {
