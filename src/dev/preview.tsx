@@ -68,6 +68,7 @@ const voicyConfig = {
   cleanup_model_pulled: false,
   format_model_version: 0,
   voice_focus: true,
+  last_version: "",
 };
 if (params.get("theme")) localStorage.setItem("theme", params.get("theme")!);
 (settings as Record<string, unknown>).theme = params.get("theme") ?? "light";

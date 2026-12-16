@@ -10,7 +10,9 @@
     "secureInputWarning": "⚠ Shortcuts blocked by Secure Input",
     "language": "Language",
     "autoLanguage": "Auto",
-    "otherLanguages": "Other Languages"
+    "otherLanguages": "Other Languages",
+    "updated": "Voicy updated",
+    "updatedBody": "You're now on version {version}."
   },
   "sidebar": {
     "general": "Settings",

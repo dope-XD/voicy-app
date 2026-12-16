@@ -98,6 +98,8 @@ pub struct VoicyConfig {
     /// Cut other people's speech out of dictations, using a voice profile
     /// learned from your own dictations (see `voice.rs`).
     pub voice_focus: bool,
+    /// The version Voicy last ran as, to announce an update after it lands.
+    pub last_version: String,
 }
 
 impl Default for VoicyConfig {
@@ -126,6 +128,7 @@ impl Default for VoicyConfig {
             cleanup_model_pulled: false,
             format_model_version: 0,
             voice_focus: true,
+            last_version: String::new(),
         }
     }
 }

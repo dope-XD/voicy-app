@@ -31,6 +31,7 @@ static CHECKING: AtomicBool = AtomicBool::new(false);
 
 /// Checks now and then on a timer, for as long as Voicy runs.
 pub fn start(app: AppHandle) {
+    announce_if_updated(&app);
     tauri::async_runtime::spawn(async move {
         tokio::time::sleep(FIRST_CHECK).await;
         loop {
@@ -38,6 +39,39 @@ pub fn start(app: AppHandle) {
             tokio::time::sleep(EVERY).await;
         }
     });
+}
+
+/// After an update, a system notification says which version Voicy is on
+/// now (updates otherwise land silently). Not on the first run of an install.
+fn announce_if_updated(app: &AppHandle) {
+    use tauri_plugin_notification::NotificationExt;
+
+    let now = app.package_info().version.to_string();
+    let mut cfg = super::config::get(app);
+    if cfg.last_version == now {
+        return;
+    }
+    let before = std::mem::replace(&mut cfg.last_version, now.clone());
+    let _ = super::config::set(app, cfg);
+    if before.is_empty() {
+        return;
+    }
+    let locale = crate::settings::get_settings(app).app_language;
+    let strings = crate::tray_i18n::get_tray_translations(Some(locale));
+    let english = crate::tray_i18n::get_tray_translations(Some("en".into()));
+    let pick = |s: &str, en: &str| {
+        if s.is_empty() {
+            en.to_string()
+        } else {
+            s.to_string()
+        }
+    };
+    let title = pick(&strings.updated, &english.updated);
+    let body = pick(&strings.updated_body, &english.updated_body).replace("{version}", &now);
+    info!("Voicy updated from {before} to {now}");
+    if let Err(e) = app.notification().builder().title(title).body(body).show() {
+        warn!("Couldn't show the update notification: {e}");
+    }
 }
 
 /// The tray's "Check for updates".
