@@ -3,7 +3,7 @@ import { commands, type Theme } from "@/bindings";
 /**
  * Appearance theme handling.
  *
- * Handy already ships a full light palette and a full dark palette (see
+ * Voicy already ships a full light palette and a full dark palette (see
  * `App.css`). This module lets the user pick which one is used instead of
  * always following the OS:
  *  - `system` removes the override so the `prefers-color-scheme` media query
@@ -16,7 +16,20 @@ import { commands, type Theme } from "@/bindings";
  * avoiding a flash of the wrong palette.
  */
 
-export const THEME_STORAGE_KEY = "handy.theme";
+export const THEME_STORAGE_KEY = "voicy.theme";
+
+/** Values saved before 1.2 move to their new names, once. */
+for (const key of ["theme", "onboarding"]) {
+  try {
+    const old = localStorage.getItem(`handy.${key}`);
+    if (old === null) continue;
+    if (localStorage.getItem(`voicy.${key}`) === null)
+      localStorage.setItem(`voicy.${key}`, old);
+    localStorage.removeItem(`handy.${key}`);
+  } catch {
+    // Storage is blocked: nothing was saved, so nothing to move.
+  }
+}
 
 export const THEME_OPTIONS: Theme[] = ["system", "light", "dark"];
 

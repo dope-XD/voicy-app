@@ -41,9 +41,9 @@ export type SelectProps = BaseProps & (CreatableProps | NonCreatableProps);
 
 const baseBackground = "var(--color-wash)";
 const hoverBackground =
-  "color-mix(in srgb, var(--color-logo-primary) 10%, transparent)";
+  "color-mix(in srgb, var(--color-control) 10%, transparent)";
 const focusBackground =
-  "color-mix(in srgb, var(--color-logo-primary) 20%, transparent)";
+  "color-mix(in srgb, var(--color-control) 20%, transparent)";
 const neutralBorder = "var(--color-line-strong)";
 
 const selectStyles: StylesConfig<SelectOption, false> = {
@@ -51,14 +51,14 @@ const selectStyles: StylesConfig<SelectOption, false> = {
     ...base,
     minHeight: 40,
     borderRadius: 6,
-    borderColor: state.isFocused ? "var(--color-logo-primary)" : neutralBorder,
-    boxShadow: state.isFocused ? "0 0 0 1px var(--color-logo-primary)" : "none",
+    borderColor: state.isFocused ? "var(--color-control)" : neutralBorder,
+    boxShadow: state.isFocused ? "0 0 0 1px var(--color-control)" : "none",
     backgroundColor: state.isFocused ? focusBackground : baseBackground,
     fontSize: "0.875rem",
     color: "var(--color-text)",
     transition: "all 150ms ease",
     ":hover": {
-      borderColor: "var(--color-logo-primary)",
+      borderColor: "var(--color-control)",
       backgroundColor: hoverBackground,
     },
   }),
@@ -77,16 +77,16 @@ const selectStyles: StylesConfig<SelectOption, false> = {
   }),
   dropdownIndicator: (base, state) => ({
     ...base,
-    color: state.isFocused ? "var(--color-logo-primary)" : "var(--color-ink-3)",
+    color: state.isFocused ? "var(--color-control)" : "var(--color-ink-3)",
     ":hover": {
-      color: "var(--color-logo-primary)",
+      color: "var(--color-control)",
     },
   }),
   clearIndicator: (base) => ({
     ...base,
     color: "var(--color-ink-3)",
     ":hover": {
-      color: "var(--color-logo-primary)",
+      color: "var(--color-control)",
     },
   }),
   menu: (provided) => ({

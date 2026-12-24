@@ -31,7 +31,7 @@ export const Legend: React.FC<{ tier: "accelerated" | "cpu" }> = ({ tier }) => {
         aria-label={t("settings.models.legend.open")}
         title={t("settings.models.legend.open")}
         onClick={() => setOpen((o) => !o)}
-        className={`grid size-[22px] cursor-pointer place-items-center rounded-full transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-logo-primary ${open ? "bg-line text-text" : "text-ink-3 hover:bg-wash hover:text-text"}`}
+        className={`grid size-[22px] cursor-pointer place-items-center rounded-chip transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-focus ${open ? "bg-line text-text" : "text-ink-2 hover:bg-wash hover:text-text"}`}
       >
         <CircleHelp className="size-[15px]" aria-hidden="true" />
       </button>
@@ -39,7 +39,7 @@ export const Legend: React.FC<{ tier: "accelerated" | "cpu" }> = ({ tier }) => {
         <div
           role="dialog"
           aria-label={t("settings.models.legend.open")}
-          className="absolute end-0 top-[28px] z-30 w-[330px] animate-rise rounded-card border border-line-strong bg-background p-[14px] text-start text-small leading-[1.45] shadow-[0_12px_32px_-12px_rgba(0,0,0,0.35)]"
+          className="absolute end-0 top-[28px] z-30 w-[330px] animate-rise rounded-card bg-surface p-[14px] text-start text-small leading-[1.45] shadow-[var(--shadow-pop)]"
         >
           <p className="font-semibold text-text">{t("modelTable.accuracy")}</p>
           <p className="mt-[2px] text-ink-2">
@@ -73,7 +73,7 @@ export const Legend: React.FC<{ tier: "accelerated" | "cpu" }> = ({ tier }) => {
               </React.Fragment>
             ))}
           </ul>
-          <p className="mt-[10px] border-t border-line pt-[8px] text-ink-3">
+          <p className="mt-[10px] border-t border-line pt-[8px] text-ink-2">
             {t("settings.models.legend.marks")}
           </p>
         </div>

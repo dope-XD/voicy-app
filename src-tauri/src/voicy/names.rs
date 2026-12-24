@@ -359,7 +359,7 @@ pub fn capture_context(app: AppHandle) {
         .name("voicy-context".into())
         .spawn(move || {
             let fg = context::foreground_app();
-            if learn::is_sensitive_app(&fg) || fg.id.contains("voicy") || fg.id.contains("handy") {
+            if learn::is_sensitive_app(&fg) || fg.id.contains("voicy") {
                 return;
             }
             let text = learn::read_focused_text().unwrap_or_default();

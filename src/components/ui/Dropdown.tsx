@@ -21,24 +21,40 @@ interface DropdownProps {
   placement?: "below" | "above";
   /** Highlight colour for hover and selection. */
   tone?: "brand" | "neutral";
+  /** Names the control when no visible label does. */
+  ariaLabel?: string;
 }
 
 export const Dropdown: React.FC<DropdownProps> = ({
   options,
   selectedValue,
   onSelect,
-  className = "",
+  className = "min-w-[200px]",
   menuClassName,
   placeholder = "Select an option...",
   disabled = false,
   onOpen,
   placement = "below",
   tone = "brand",
+  ariaLabel,
 }) => {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  // Opened: focus goes to the current choice.
+  useEffect(() => {
+    if (!isOpen) return;
+    const items = menuRef.current?.querySelectorAll<HTMLButtonElement>(
+      "button:not(:disabled)",
+    );
+    const chosen = menuRef.current?.querySelector<HTMLButtonElement>(
+      "button[data-chosen]",
+    );
+    (chosen ?? items?.[0])?.focus();
+  }, [isOpen]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -54,7 +70,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
   }, []);
 
   // The trigger's hover; in the menu, hover is grey so it never looks chosen.
-  const chosen = tone === "neutral" ? "bg-line" : "bg-logo-primary/15";
+  const chosen = tone === "neutral" ? "bg-line" : "bg-line";
 
   const selectedOption = options.find(
     (option) => option.value === selectedValue,
@@ -63,6 +79,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
   const handleSelect = (value: string) => {
     onSelect(value);
     setIsOpen(false);
+    triggerRef.current?.focus();
   };
 
   const handleToggle = () => {
@@ -72,7 +89,26 @@ export const Dropdown: React.FC<DropdownProps> = ({
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== "Escape" || !isOpen || disabled) return;
+    if (disabled) return;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      // Arrows open the menu, then walk through it.
+      event.preventDefault();
+      if (!isOpen) {
+        onOpen?.();
+        setIsOpen(true);
+        return;
+      }
+      const items = [
+        ...(menuRef.current?.querySelectorAll<HTMLButtonElement>(
+          "button:not(:disabled)",
+        ) ?? []),
+      ];
+      const now = items.indexOf(document.activeElement as HTMLButtonElement);
+      const by = event.key === "ArrowDown" ? 1 : -1;
+      items[(now + by + items.length) % items.length]?.focus();
+      return;
+    }
+    if (event.key !== "Escape" || !isOpen) return;
     event.preventDefault();
     event.stopPropagation();
     setIsOpen(false);
@@ -88,10 +124,15 @@ export const Dropdown: React.FC<DropdownProps> = ({
       <button
         type="button"
         ref={triggerRef}
-        className={`h-[28px] px-[10px] text-[13px] text-text bg-surface border border-line rounded-[7px] shadow-[0_1px_1px_rgb(0_0_0/0.05)] min-w-[200px] w-full text-start grid grid-cols-[1fr_auto] gap-2 items-center outline-none focus-visible:ring-2 focus-visible:ring-logo-primary/40 transition-[border-color,background-color] duration-150 ${
+        aria-label={
+          ariaLabel && typeof selectedOption?.label === "string"
+            ? `${ariaLabel}: ${selectedOption.label}`
+            : ariaLabel
+        }
+        className={`grid h-[32px] w-full grid-cols-[1fr_auto] items-center gap-2 rounded-control border border-line-strong bg-key ps-[10px] pe-[8px] text-start text-[13px] text-text outline-none transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus ${
           disabled
-            ? "opacity-50 cursor-not-allowed"
-            : "cursor-pointer hover:border-line-strong"
+            ? "cursor-not-allowed opacity-50"
+            : "cursor-pointer hover:border-ink-3"
         }`}
         onClick={handleToggle}
         disabled={disabled}
@@ -99,7 +140,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
       >
         <span className="truncate">{selectedOption?.label || placeholder}</span>
         <svg
-          className={`w-[13px] h-[13px] text-ink-2 transition-transform duration-300 ease-[var(--ease-glide)] ${isOpen ? "transform rotate-180" : ""}`}
+          className={`w-[13px] h-[13px] text-ink-2 transition-transform duration-100 ${isOpen ? "transform rotate-180" : ""}`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -114,7 +155,8 @@ export const Dropdown: React.FC<DropdownProps> = ({
       </button>
       {isOpen && !disabled && (
         <div
-          className={`absolute ${placement === "above" ? "bottom-full mb-1" : "top-full mt-1"} bg-surface rounded-[10px] shadow-[var(--shadow-pop)] z-50 max-h-60 overflow-y-auto p-1 animate-drop ${
+          ref={menuRef}
+          className={`absolute ${placement === "above" ? "bottom-full mb-1" : "top-full mt-1"} bg-surface rounded-panel shadow-[var(--shadow-pop)] z-50 max-h-60 overflow-y-auto p-1 animate-drop ${
             menuClassName ?? "left-0 right-0"
           }`}
         >
@@ -129,7 +171,8 @@ export const Dropdown: React.FC<DropdownProps> = ({
                 <button
                   key={option.value}
                   type="button"
-                  className={`flex w-full items-center gap-2 rounded-[6px] px-2 text-[13px] text-start transition-colors duration-100 ${
+                  data-chosen={isChosen || undefined}
+                  className={`flex w-full items-center gap-2 rounded-chip px-2 text-[13px] text-start outline-none focus-visible:bg-wash cursor-pointer ${
                     option.description ? "py-2" : "py-1.5"
                   } ${isChosen ? chosen : "hover:bg-wash"} ${
                     option.disabled ? "opacity-50 cursor-not-allowed" : ""
@@ -146,7 +189,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
                       {option.label}
                     </span>
                     {option.description && (
-                      <span className="mt-0.5 block whitespace-normal text-xs font-normal leading-snug text-ink-3">
+                      <span className="mt-0.5 block whitespace-normal text-[12px] font-normal leading-[17px] text-ink-2">
                         {option.description}
                       </span>
                     )}

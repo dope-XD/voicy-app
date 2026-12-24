@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RefreshCw } from "lucide-react";
 import { Tooltip } from "@/components/ui/Tooltip";
+import { Reel } from "@/components/deck";
 import { useModelStore } from "@/stores/modelStore";
 import {
   ModelTable,
@@ -17,7 +18,7 @@ import { useModelEntries } from "./modelEntries";
 /** Past this many models on disk, the rest fold under "Show N more". */
 const YOURS_LIMIT = 5;
 
-/** Look for model files added outside Handy: quiet, beside its section's name. */
+/** Look for model files added outside Voicy: quiet, beside its section's name. */
 const Rescan: React.FC = () => {
   const { t } = useTranslation();
   const rescanning = useModelStore((s) => s.isRescanning);
@@ -28,7 +29,7 @@ const Rescan: React.FC = () => {
         onClick={() => useModelStore.getState().rescanLocalModels()}
         disabled={rescanning}
         aria-label={t("settings.models.rescan.tooltip")}
-        className="ms-[6px] grid size-[22px] cursor-pointer place-items-center rounded-full text-ink-3 hover:bg-wash hover:text-text disabled:cursor-default focus:outline-none focus-visible:ring-1 focus-visible:ring-logo-primary"
+        className="ms-[6px] grid size-[22px] cursor-pointer place-items-center rounded-full text-ink-3 hover:bg-wash hover:text-text disabled:cursor-default focus:outline-none focus-visible:ring-1 focus-visible:ring-focus"
       >
         <RefreshCw
           className={`size-[12px] ${rescanning ? "animate-spin" : ""}`}
@@ -58,7 +59,7 @@ export const ModelsSettings: React.FC<ModelsSettingsProps> = ({
     return (
       <div className="max-w-3xl w-full mx-auto">
         <div className="flex items-center justify-center py-16">
-          <div className="w-8 h-8 border-2 border-logo-primary border-t-transparent rounded-full animate-spin" />
+          <Reel size={28} className="text-ink-2" />
         </div>
       </div>
     );
@@ -69,7 +70,7 @@ export const ModelsSettings: React.FC<ModelsSettingsProps> = ({
     <button
       type="button"
       onClick={() => setMore((m) => !m)}
-      className="ms-[40px] mt-[2px] flex h-[28px] cursor-pointer items-center gap-[8px] rounded-[7px] px-[2px] text-small font-medium text-ink-2 hover:text-text focus:outline-none focus-visible:ring-1 focus-visible:ring-logo-primary"
+      className="ms-[40px] mt-[2px] flex h-[28px] cursor-pointer items-center gap-[8px] rounded-control px-[2px] text-small font-medium text-ink-2 hover:text-text focus:outline-none focus-visible:ring-1 focus-visible:ring-focus"
     >
       {more
         ? t("settings.models.showFewer")
@@ -136,22 +137,8 @@ export const ModelsSettings: React.FC<ModelsSettingsProps> = ({
       ];
 
   return (
-    <div className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col">
-      {/* The title, and across from it where to change the languages the
-          grades are for. */}
-      <div className="mb-[16px] flex flex-none items-center justify-between gap-[12px] px-[12px]">
-        <h1 className="text-xl font-semibold">{t("settings.models.title")}</h1>
-        {onChangeLanguages && (
-          <button
-            type="button"
-            onClick={onChangeLanguages}
-            className="shrink-0 cursor-pointer text-sm text-text underline decoration-line-strong underline-offset-[3px] hover:decoration-text focus:outline-none focus-visible:ring-1 focus-visible:ring-logo-primary"
-          >
-            {t("settings.models.changeLanguages")}
-          </button>
-        )}
-      </div>
-      <div className="mx-[12px] mb-[16px] flex-none empty:hidden">
+    <div className="flex h-full min-h-0 w-full max-w-3xl flex-col">
+      <div className="mb-3 flex-none empty:hidden">
         <RetiredModelsNotice />
       </div>
       <ModelTable
@@ -174,7 +161,17 @@ export const ModelsSettings: React.FC<ModelsSettingsProps> = ({
             </Note>
           )
         }
-        thinEdge
+        corner={
+          onChangeLanguages && (
+            <button
+              type="button"
+              onClick={onChangeLanguages}
+              className="shrink-0 cursor-pointer whitespace-nowrap rounded-chip text-[13px] text-ink-2 underline decoration-line-strong underline-offset-[3px] outline-none hover:text-text focus-visible:outline-2 focus-visible:outline-focus"
+            >
+              {t("settings.models.changeLanguages")}
+            </button>
+          )
+        }
       />
     </div>
   );

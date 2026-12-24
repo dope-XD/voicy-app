@@ -182,8 +182,8 @@
       "tryIt": "Try it yourself"
     },
     "try": {
-      "title": "Give it a try!",
-      "subtitle": "Voicy's in the corner to help walk you through it",
+      "title": "Give it a try",
+      "subtitle": "Voicy sits in the corner and walks you through it",
       "noteLabel": "Note",
       "placeholder": "New note",
       "hold": "Hold <keys/> and talk.",
@@ -192,12 +192,10 @@
       "tapAgain": "Tap <keys/> again when you're done.",
       "watch": "Watch the note.",
       "changeKeys": "Change your shortcut, {{keys}}",
-      "doneHold": "High five! That's holding.",
+      "doneHold": "That's holding.",
       "doneHoldNext": "Next, the hands-free way.",
-      "doneTap": "Up top! That's tapping.",
+      "doneTap": "That's tapping.",
       "doneTapNext": "Now try holding them while you talk.",
-      "giveFive": "You got it! Give me five",
-      "highFive": "High five",
       "slowLine": "{{name}} took {{wait}} on this computer. <faster>Try a faster model</faster>",
       "nothingTyped": "Hmm, nothing landed.",
       "nothingTypedSub": "Click into the note first, then try again.",
@@ -207,14 +205,14 @@
       "noWordsSub": "Try again, and say a whole sentence.",
       "finish": "Finish",
       "skip": "Skip",
-      "seconds": "{{value}}s"
+      "seconds": "{{value}}s",
+      "gotIt": "You've got it."
     },
     "done": {
       "title": "You're all set",
       "subMac": "Voicy's in your menu bar now. Hold or tap <keys/> in any app to talk.",
       "subTray": "Voicy's in your system tray now. Hold or tap <keys/> in any app to talk.",
       "hint": "You can change these later in Settings",
-      "highFiveLabel": "High five",
       "atLogin": "Start Voicy when I log in",
       "finish": "Done",
       "panel": {
@@ -742,7 +740,11 @@
       "showLess": "Show less",
       "dropTitle": "Drop to transcribe",
       "dropDescription": "It'll show up in History.",
-      "voicyIntro": "Everything you've dictated, newest first."
+      "voicyIntro": "Everything you've dictated, newest first.",
+      "showSpoken": "Show what you said",
+      "showEdited": "Show the edited text",
+      "listen": "Listen",
+      "hidePlayer": "Hide player"
     },
     "debug": {
       "title": "Debug",
@@ -768,7 +770,7 @@
       "updateChecks": {
         "label": "Check for Updates",
         "description": "Automatically check for new versions of Voicy",
-        "lockedDescription": "Disabled by system configuration (HANDY_DISABLE_UPDATER)"
+        "lockedDescription": "Disabled by system configuration (VOICY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
         "title": "Preview What's New",
@@ -801,7 +803,12 @@
       },
       "soundTheme": {
         "label": "Sound Theme",
-        "description": "Choose a sound theme for recording start and stop feedback"
+        "description": "Choose a sound theme for recording start and stop feedback",
+        "deck": "Tape deck",
+        "marimba": "Marimba",
+        "pop": "Pop",
+        "custom": "Custom",
+        "play": "Play both sounds"
       },
       "wordCorrectionThreshold": {
         "title": "Word Correction Threshold",
@@ -907,14 +914,9 @@
         "description": "Location where Voicy stores its data"
       },
       "sourceCode": {
-        "title": "Built on Handy",
-        "description": "Voicy is a personal fork of Handy, the open-source dictation app by CJ Pais (MIT license).",
-        "button": "Handy on GitHub"
-      },
-      "supportDevelopment": {
-        "title": "Support Handy",
-        "description": "Voicy wouldn't exist without it. Consider supporting the original project.",
-        "button": "Donate to Handy"
+        "title": "Source code",
+        "description": "Voicy's code and release history",
+        "button": "View on GitHub"
       },
       "acknowledgments": {
         "title": "Acknowledgments",
@@ -923,6 +925,12 @@
           "description": "High-performance tensor library for on-device machine learning inference",
           "details": "Voicy's local speech-to-text is built on transcribe.cpp and ggml. Thanks to the amazing work by Georgi Gerganov and contributors."
         }
+      },
+      "licences": {
+        "title": "Licences",
+        "description": "The open-source work Voicy is built on, with each licence in full",
+        "button": "View licences",
+        "search": "Search packages"
       }
     },
     "hindiScript": {
@@ -932,6 +940,13 @@
         "hinglish": "Hinglish",
         "devanagari": "Devanagari"
       }
+    },
+    "page": {
+      "general": "General",
+      "search": "Search settings",
+      "clearSearch": "Clear search",
+      "noResults": "No settings match",
+      "noResultsHint": "Try fewer words, or the name of what you want to change."
     }
   },
   "footer": {
@@ -1075,17 +1090,19 @@
       "saved": "You've saved about {{time}} of typing this week.",
       "allShortcuts": "All shortcuts",
       "hideShortcuts": "Hide shortcuts"
-    }
+    },
+    "shortcuts": "Shortcuts"
   },
   "voicy": {
     "style": {
-      "byApp": "Writing style by app",
-      "byAppFooter": "Voicy checks which app you're typing in and writes to match. It also learns from the edits you make in each app.",
+      "byApp": "Editing by app",
+      "byAppFooter": "Voicy checks which app you're typing in and edits to match. Your own words are always kept in History.",
       "categories": {
         "personal": "Personal messages",
         "work": "Work messages",
         "email": "Email",
-        "other": "Everything else"
+        "other": "Everything else",
+        "code": "Code editors and terminals"
       },
       "tones": {
         "formal": "Formal",
@@ -1151,9 +1168,28 @@
         "calmMotion": "Calm motion",
         "calmMotionHint": "Things fade in instead of sliding, and every animation is short.",
         "shortSettings": "Fewer settings",
-        "shortSettingsHint": "Shows only the pages people change. The rest are under More settings in the sidebar.",
+        "shortSettingsHint": "Shows only the settings people change. The rest are under More settings.",
         "footer": "Each part can be turned off on its own. Focus mode never adds streaks, badges or reminders.",
         "use": "Use Focus mode"
+      },
+      "editing": "Editing",
+      "tone": "Tone",
+      "levels": {
+        "title": "Edit levels",
+        "none": "None",
+        "light": "Light",
+        "medium": "Medium",
+        "high": "High",
+        "noneHint": "Types what you said.",
+        "lightHint": "Fixes fillers, grammar, punctuation and slips of the tongue. Lists become lists.",
+        "mediumHint": "Also cuts repetition and tightens clumsy sentences.",
+        "highHint": "Also rewrites into short, polished text. Names, numbers, dates and every \"not\" and \"maybe\" are checked; if one goes missing, Voicy uses Light instead.",
+        "said": "You say",
+        "types": "Voicy types",
+        "noneExample": "um so I think we should we should probably move the demo to Thursday no wait Friday because the client the client is travelling on Thursday",
+        "lightExample": "So I think we should probably move the demo to Friday because the client is travelling on Thursday.",
+        "mediumExample": "I think we should probably move the demo to Friday, because the client is travelling on Thursday.",
+        "highExample": "We should probably move the demo to Friday, as the client is travelling on Thursday."
       }
     },
     "dictionary": {
@@ -1216,7 +1252,8 @@
       "words_one": "{{count}} word",
       "words_other": "{{count}} words",
       "copy": "Copy",
-      "clear": "Clear"
+      "clear": "Clear",
+      "undo": "Undo clear"
     },
     "learnedToast": "Learned “{{word}}”"
   }

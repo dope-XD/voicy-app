@@ -6,7 +6,7 @@
 //! turns 2 s of speech into a voiceprint, and your profile is the average of
 //! the voiceprints of your first dictations, kept up to date afterwards.
 //!
-//! After a recording, every 2 s window (1 s apart) is compared with the
+//! Every 2 s window (1 s apart) is compared with the
 //! profile. A stretch is cut only when every window covering it sounds like
 //! someone else and it lasts at least a second, so audio where you might be
 //! speaking is always kept. Measured on real dictations: your own windows
@@ -14,11 +14,12 @@
 //! as loud on top 0.10-0.43 (so overlapping speech is kept, and the speech
 //! model follows the louder, nearer voice).
 //!
-//! The check runs alongside transcription; only when it cuts something is the
-//! cleaned audio transcribed again, so dictations without other voices are
-//! no slower.
+//! The check runs while you talk, ahead of transcription, so nothing has to be
+//! transcribed twice and stopping waits for one window at most.
 
+use std::ops::Range;
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Mutex;
 
 use log::{debug, info, warn};
@@ -55,6 +56,14 @@ pub fn model_path(app: &AppHandle) -> Option<PathBuf> {
             .join("models")
             .join(MODEL_FILE),
     )
+}
+
+/// Off while a test replays a recording: it was learned from already.
+static LEARNING: AtomicBool = AtomicBool::new(true);
+
+/// Leaves the voice profile as it is until the program ends.
+pub fn stop_learning() {
+    LEARNING.store(false, Ordering::Relaxed);
 }
 
 fn profile_path(app: &AppHandle) -> Option<PathBuf> {
@@ -247,6 +256,7 @@ impl Profile {
 }
 
 /// Window start offsets covering all of `len` samples.
+#[cfg(test)]
 fn window_starts(len: usize) -> Vec<usize> {
     if len < WINDOW {
         return Vec::new();
@@ -270,7 +280,8 @@ fn foreign_blocks(len: usize, starts: &[usize], scores: &[f32]) -> Vec<bool> {
             *b = b.max(score);
         }
     }
-    let mut cut: Vec<bool> = best.iter().map(|&s| s < OTHER).collect();
+    // Audio no window has reached yet isn't anyone's.
+    let mut cut: Vec<bool> = best.iter().map(|&s| s > f32::MIN && s < OTHER).collect();
     // Drop runs too short to be a whole phrase.
     let mut i = 0;
     while i < blocks {
@@ -287,111 +298,231 @@ fn foreign_blocks(len: usize, starts: &[usize], scores: &[f32]) -> Vec<bool> {
     cut
 }
 
-fn without(samples: &[f32], cut: &[bool]) -> Vec<f32> {
-    samples
-        .chunks(BLOCK)
-        .zip(cut)
-        .filter(|(_, c)| !**c)
-        .flat_map(|(chunk, _)| chunk.iter().copied())
-        .collect()
+/// The voice check of one recording. Audio is checked as it arrives, so by the
+/// time you stop there is at most one window left to look at, and each chunk
+/// is transcribed without other people's speech the first time.
+pub struct VoiceCheck {
+    /// Your voiceprint; None while Voicy is still learning your voice.
+    voice: Option<Vec<f32>>,
+    profile_path: PathBuf,
+    /// Audio from `from` on: what the next windows still need.
+    tail: Vec<f32>,
+    from: usize,
+    len: usize,
+    starts: Vec<usize>,
+    prints: Vec<Vec<f32>>,
+    scores: Vec<f32>,
+    /// A window failed: nothing is cut from here on.
+    broken: bool,
 }
 
-/// Your part of `samples`, or None to use the recording as it is: voice focus
-/// is off, the model isn't downloaded yet, Voicy is still learning your voice,
-/// or nobody else was heard.
-pub fn keep_my_voice(app: &AppHandle, samples: &[f32]) -> Option<Vec<f32>> {
-    if !super::config::get(app).voice_focus {
-        return None;
+impl VoiceCheck {
+    /// None when voice focus is off or its model isn't downloaded yet.
+    pub fn begin(app: &AppHandle) -> Option<Self> {
+        if !super::config::get(app).voice_focus {
+            return None;
+        }
+        let (model, profile_path) = (model_path(app)?, profile_path(app)?);
+        if !model.exists() {
+            return None;
+        }
+        let mut engine = ENGINE.lock().ok()?;
+        if engine.is_none() {
+            match load(&model) {
+                Ok(loaded) => *engine = Some(loaded),
+                Err(e) => {
+                    warn!("Voice focus: couldn't load the voice model: {e}");
+                    return None;
+                }
+            }
+        }
+        let profile = Profile::load(&profile_path);
+        let voice = (profile.count >= LEARN_FIRST).then(|| profile.voice());
+        Some(Self::with(voice, profile_path))
     }
-    let starts = window_starts(samples.len());
-    if starts.is_empty() {
-        return None;
+
+    fn with(voice: Option<Vec<f32>>, profile_path: PathBuf) -> Self {
+        Self {
+            voice,
+            profile_path,
+            tail: Vec::new(),
+            from: 0,
+            len: 0,
+            starts: Vec::new(),
+            prints: Vec::new(),
+            scores: Vec::new(),
+            broken: false,
+        }
     }
-    let (model, profile_path) = (model_path(app)?, profile_path(app)?);
-    if !model.exists() {
-        return None;
-    }
-    let started = std::time::Instant::now();
-    let mut guard = ENGINE.lock().ok()?;
-    if guard.is_none() {
-        match load(&model) {
-            Ok(engine) => *guard = Some(engine),
-            Err(e) => {
-                warn!("Voice focus: couldn't load the voice model: {e}");
-                return None;
+
+    /// Adds audio and checks every window it completes.
+    pub fn push(&mut self, pcm: &[f32]) {
+        self.tail.extend_from_slice(pcm);
+        self.len += pcm.len();
+        loop {
+            let start = self.starts.last().map_or(0, |s| s + HOP);
+            if start + WINDOW > self.len || self.broken {
+                break;
+            }
+            self.check(start);
+            // Keep a whole window behind: the last one ends at the very end.
+            let keep_from = (start + HOP).min(self.len.saturating_sub(WINDOW));
+            if keep_from > self.from {
+                self.tail.drain(..keep_from - self.from);
+                self.from = keep_from;
             }
         }
     }
-    let engine = guard.as_mut()?;
-    let mut prints = Vec::with_capacity(starts.len());
-    for &s in &starts {
-        match embed(engine, &samples[s..s + WINDOW]) {
-            Ok(p) => prints.push(p),
+
+    /// Checks the window ending at the last sample. Call once, at the end.
+    pub fn finish(&mut self) {
+        if self.len >= WINDOW && !self.broken {
+            let start = self.len - WINDOW;
+            if self.starts.last() != Some(&start) {
+                self.check(start);
+            }
+        }
+    }
+
+    fn check(&mut self, start: usize) {
+        let at = start - self.from;
+        let print = ENGINE
+            .lock()
+            .map_err(|e| e.to_string())
+            .and_then(|mut engine| {
+                let engine = engine.as_mut().ok_or("the voice model isn't loaded")?;
+                embed(engine, &self.tail[at..at + WINDOW])
+            });
+        match print {
+            Ok(print) => self.record(start, print),
             Err(e) => {
                 warn!("Voice focus: {e}");
-                return None;
+                self.broken = true;
             }
         }
     }
-    drop(guard);
 
-    let mut profile = Profile::load(&profile_path);
-    if profile.count < LEARN_FIRST {
-        let mean = unit(prints.iter().fold(vec![0.0; prints[0].len()], |acc, p| {
-            acc.iter().zip(p).map(|(a, b)| a + b).collect()
-        }));
-        profile.learn(&mean);
-        profile.save(&profile_path);
-        info!(
-            "Voice focus: learning your voice ({}/{LEARN_FIRST} dictations)",
-            profile.count
+    fn record(&mut self, start: usize, print: Vec<f32>) {
+        if let Some(voice) = &self.voice {
+            self.scores.push(dot(&print, voice));
+        }
+        self.starts.push(start);
+        self.prints.push(print);
+    }
+
+    /// Which quarter-second blocks of the audio so far are someone else.
+    /// Nothing is, while the profile can't be trusted for this recording:
+    /// mostly "someone else" usually means a new mic or a cold, not a crowd.
+    fn foreign(&self) -> Vec<bool> {
+        let blocks = self.len.div_ceil(BLOCK);
+        if self.broken || self.scores.is_empty() {
+            return vec![false; blocks];
+        }
+        let cut = foreign_blocks(self.len, &self.starts, &self.scores);
+        if cut.iter().filter(|&&c| c).count() * 10 > cut.len() * 7 {
+            return vec![false; blocks];
+        }
+        cut
+    }
+
+    /// Whether anything in `range` sounded like someone else, trusted or not.
+    pub fn doubts(&self, range: &Range<usize>) -> bool {
+        !self.broken
+            && !self.scores.is_empty()
+            && foreign_blocks(self.len, &self.starts, &self.scores)
+                .iter()
+                .enumerate()
+                .any(|(b, cut)| *cut && b * BLOCK < range.end && (b + 1) * BLOCK > range.start)
+    }
+
+    /// The stretches of `range` (in samples of the recording) that are you.
+    /// Only final for a range that ends a whole window before the audio does,
+    /// or after [`finish`](Self::finish).
+    pub fn mine(&self, range: Range<usize>) -> Vec<Range<usize>> {
+        let cut = self.foreign();
+        let mut kept: Vec<Range<usize>> = Vec::new();
+        for (b, cut) in cut.iter().enumerate().skip(range.start / BLOCK) {
+            let start = (b * BLOCK).max(range.start);
+            let end = ((b + 1) * BLOCK).min(range.end);
+            if start >= range.end {
+                break;
+            }
+            if *cut {
+                continue;
+            }
+            match kept.last_mut() {
+                Some(last) if last.end == start => last.end = end,
+                _ => kept.push(start..end),
+            }
+        }
+        kept
+    }
+
+    /// Learns from this recording: your voice at first, then only from
+    /// windows that are surely you. Call after [`finish`](Self::finish).
+    pub fn learn(&self) {
+        if self.prints.is_empty() || self.broken || !LEARNING.load(Ordering::Relaxed) {
+            return;
+        }
+        let mean = |prints: &[&Vec<f32>]| {
+            let sum = prints
+                .iter()
+                .fold(vec![0.0; prints[0].len()], |acc: Vec<f32>, p| {
+                    acc.iter().zip(p.iter()).map(|(a, b)| a + b).collect()
+                });
+            unit(sum)
+        };
+        let mut profile = Profile::load(&self.profile_path);
+        if self.voice.is_none() {
+            profile.learn(&mean(&self.prints.iter().collect::<Vec<_>>()));
+            profile.save(&self.profile_path);
+            info!(
+                "Voice focus: learning your voice ({}/{LEARN_FIRST} dictations)",
+                profile.count
+            );
+            return;
+        }
+        debug!(
+            "Voice focus: scores {:?}",
+            self.scores
+                .iter()
+                .map(|s| (s * 100.0).round() / 100.0)
+                .collect::<Vec<_>>()
         );
-        return None;
-    }
-
-    let voice = profile.voice();
-    let scores: Vec<f32> = prints.iter().map(|p| dot(p, &voice)).collect();
-    let cut = foreign_blocks(samples.len(), &starts, &scores);
-    let cut_blocks = cut.iter().filter(|&&c| c).count();
-    debug!(
-        "Voice focus: {} windows in {:?}, scores {:?}",
-        starts.len(),
-        started.elapsed(),
-        scores
+        let sure: Vec<&Vec<f32>> = self
+            .prints
             .iter()
-            .map(|s| (s * 100.0).round() / 100.0)
-            .collect::<Vec<_>>()
-    );
+            .zip(&self.scores)
+            .filter(|(_, s)| **s >= SURE)
+            .map(|(p, _)| p)
+            .collect();
+        if sure.len() * 2 >= self.prints.len() && !sure.is_empty() {
+            profile.learn(&mean(&sure));
+            profile.save(&self.profile_path);
+        }
+        let cut = self.foreign().iter().filter(|&&c| c).count();
+        if cut > 0 {
+            info!(
+                "Voice focus: cut {:.1}s of someone else's speech",
+                (cut * BLOCK) as f32 / RATE as f32
+            );
+        }
+    }
+}
 
-    // Keep the profile current from windows that are surely you.
-    let sure: Vec<&Vec<f32>> = prints
-        .iter()
-        .zip(&scores)
-        .filter(|(_, s)| **s >= SURE)
-        .map(|(p, _)| p)
-        .collect();
-    if sure.len() * 2 >= prints.len() && !sure.is_empty() {
-        let mean = unit(sure.iter().fold(vec![0.0; voice.len()], |acc, p| {
-            acc.iter().zip(p.iter()).map(|(a, b)| a + b).collect()
-        }));
-        profile.learn(&mean);
-        profile.save(&profile_path);
-    }
-
-    if cut_blocks == 0 {
-        return None;
-    }
-    // Mostly "someone else" usually means a new mic or a cold, not a crowd:
-    // don't trust the profile for this one.
-    if cut_blocks * 10 > cut.len() * 7 {
-        info!("Voice focus: this didn't sound like you at all; keeping everything");
-        return None;
-    }
-    info!(
-        "Voice focus: cut {:.1}s of someone else's speech",
-        (cut_blocks * BLOCK) as f32 / RATE as f32
-    );
-    Some(without(samples, &cut))
+/// Your part of a whole recording, or None when all of it is kept.
+pub fn keep_my_voice(app: &AppHandle, samples: &[f32]) -> Option<Vec<f32>> {
+    let mut check = VoiceCheck::begin(app)?;
+    check.push(samples);
+    check.finish();
+    check.learn();
+    let mine = check.mine(0..samples.len());
+    let kept: usize = mine.iter().map(ExactSizeIterator::len).sum();
+    (kept < samples.len()).then(|| {
+        mine.into_iter()
+            .flat_map(|r| samples[r].iter().copied())
+            .collect()
+    })
 }
 
 /// Forget the learned voice (Style page); Voicy learns it again from the next
@@ -442,13 +573,36 @@ mod tests {
         assert!(!foreign_blocks(len, &starts, &one).iter().any(|&c| c));
     }
 
+    /// A check whose windows score `score(start)`, without the model.
+    fn scored(len: usize, score: impl Fn(usize) -> f32) -> VoiceCheck {
+        let mut check = VoiceCheck::with(Some(vec![1.0]), PathBuf::new());
+        check.len = len;
+        for start in window_starts(len) {
+            check.record(start, vec![score(start)]);
+        }
+        check
+    }
+
     #[test]
-    fn cutting_removes_exactly_the_marked_blocks() {
-        let samples: Vec<f32> = (0..BLOCK * 4).map(|i| (i / BLOCK) as f32).collect();
-        let out = without(&samples, &[false, true, true, false]);
-        assert_eq!(out.len(), BLOCK * 2);
-        assert_eq!(out[0], 0.0);
-        assert_eq!(out[BLOCK], 3.0);
+    fn a_chunk_keeps_only_your_stretches() {
+        // You, someone else from 4 s to 12 s, you again.
+        let other = |s: usize| (4 * RATE..=10 * RATE).contains(&s);
+        let check = scored(20 * RATE, |s| if other(s) { 0.05 } else { 0.5 });
+        let kept = check.mine(0..20 * RATE);
+        assert_eq!(kept.len(), 2, "{kept:?}");
+        assert_eq!((kept[0].start, kept[1].end), (0, 20 * RATE));
+        assert!(kept[0].end >= 4 * RATE && kept[1].start <= 12 * RATE);
+        // The same stretches come back chunk by chunk, at any cut.
+        let cut = 7 * RATE + 123;
+        let mut parts = check.mine(0..cut);
+        parts.extend(check.mine(cut..20 * RATE));
+        assert_eq!(parts, kept);
+    }
+
+    #[test]
+    fn a_recording_that_sounds_nothing_like_you_is_kept() {
+        let check = scored(10 * RATE, |_| 0.05);
+        assert_eq!(check.mine(0..10 * RATE), vec![0..10 * RATE]);
     }
 
     #[test]

@@ -5,7 +5,7 @@ name: "Voicy release"
 # Voicy check that feed and update themselves (src-tauri/src/voicy/update.rs).
 #
 # Runs in the public dope-XD/voicy-app repo; scripts/voicy-release.sh pushes
-# the source there and starts this. The version is 1.1.<run number>, so every
+# the source there and starts this. The version is 1.2.<run number>, so every
 # release is newer than the last without editing any file.
 #
 # Secrets: TAURI_SIGNING_PRIVATE_KEY(_PASSWORD) sign updates; the Mac build is
@@ -27,7 +27,7 @@ jobs:
       version: ${{ steps.version.outputs.version }}
     steps:
       - id: version
-        run: echo "version=1.1.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+        run: echo "version=1.2.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
 
       - id: release
         uses: actions/github-script@v9
@@ -117,7 +117,7 @@ jobs:
           $archDir = Join-Path $vsRoot "VC\Redist\MSVC\$redistVersion\x64"
           $crt = Get-ChildItem $archDir -Directory -Filter "Microsoft.VC*.CRT" | Sort-Object Name | Select-Object -Last 1
           $omp = Get-ChildItem $archDir -Directory -Filter "Microsoft.VC*.OpenMP" | Sort-Object Name | Select-Object -Last 1
-          Add-Content -Path $env:GITHUB_ENV -Value "HANDY_VC_REDIST_DIRS=$($crt.FullName);$($omp.FullName)"
+          Add-Content -Path $env:GITHUB_ENV -Value "VOICY_VC_REDIST_DIRS=$($crt.FullName);$($omp.FullName)"
 
       # A stable signing identity: macOS ties microphone and accessibility
       # permissions to it, so updates don't ask for them again.

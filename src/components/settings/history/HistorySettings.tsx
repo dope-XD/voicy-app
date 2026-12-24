@@ -10,6 +10,7 @@ import { readFile } from "@tauri-apps/plugin-fs";
 import {
   Check,
   Copy,
+  Play,
   FileAudio,
   FilePlus,
   FolderOpen,
@@ -31,9 +32,12 @@ import {
   useTranscriptionJobsStore,
   type ActiveJobStatus,
 } from "@/stores/transcriptionJobsStore";
-import { formatDateTime } from "@/utils/dateFormat";
 import { AudioPlayer, AudioPlayerGroup } from "../../ui/AudioPlayer";
 import { Button } from "../../ui/Button";
+import { IconButton } from "../../ui/IconButton";
+import { TextLink } from "../../ui/TextLink";
+import { Reel } from "../../deck";
+import { Empty } from "../../voicy/ui";
 import { copyToClipboard } from "./clipboard";
 import {
   pickAndTranscribeFiles,
@@ -41,91 +45,83 @@ import {
   type FileRead,
 } from "./transcribeFiles";
 
-const IconButton: React.FC<{
-  onClick: () => void;
-  title: string;
-  disabled?: boolean;
-  active?: boolean;
-  children: React.ReactNode;
-}> = ({ onClick, title, disabled, active, children }) => (
-  <button
-    onClick={onClick}
-    disabled={disabled}
-    className={`p-1.5 rounded-md flex items-center justify-center transition-colors cursor-pointer disabled:cursor-not-allowed disabled:text-text/20 ${
-      active
-        ? "text-logo-primary hover:text-logo-primary"
-        : "text-ink-3 hover:text-logo-primary"
-    }`}
-    title={title}
-  >
-    {children}
-  </button>
-);
-
 const PAGE_SIZE = 30;
 
 // Long text folds to this many lines until "Show more".
 const FOLDED_LINES = 4;
 
-// The pulse of an entry's text while it's being transcribed.
-const TRANSCRIBE_PULSE = {
-  animation: "transcribe-pulse 3s ease-in-out infinite",
-};
+/** An entry's line while it's being read or transcribed. */
+const Working: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <p className="flex items-center gap-2 text-[14px] leading-[21px] text-ink-2">
+    <Reel size={15} />
+    <span className="tabular-nums">{children}</span>
+  </p>
+);
 
-const TranscribePulseKeyframes: React.FC = () => (
-  <style>{`
-    @keyframes transcribe-pulse {
-      0%, 100% { color: var(--color-ink-3); }
-      50% { color: var(--color-text); }
-    }
-  `}</style>
+/** The file an entry came from. */
+const Source: React.FC<{ name: string }> = ({ name }) => (
+  <p
+    className="mb-[2px] flex min-w-0 items-center gap-[6px] text-[12.5px] font-medium text-ink-2"
+    title={name}
+  >
+    <FileAudio size={14} className="shrink-0" />
+    <span className="truncate">{name}</span>
+  </p>
 );
 
 // A dropped or picked file while its audio is read, before it's an entry.
 const FileReadRow: React.FC<{ read: FileRead }> = ({ read }) => {
   const { t } = useTranslation();
   return (
-    <div className="px-5 pt-3 pb-4 flex flex-col gap-2">
-      <span
-        className="flex items-center gap-1 min-w-0 h-7 text-sm text-ink-3"
-        title={read.name}
-      >
-        <FileAudio width={14} height={14} className="shrink-0" />
-        <span className="truncate">{read.name}</span>
-      </span>
-      <p className="italic text-sm w-full" style={TRANSCRIBE_PULSE}>
-        <TranscribePulseKeyframes />
-        {t("settings.history.readingFile")}
-      </p>
+    <div className="py-3 pe-4 ps-[82px]">
+      <Source name={read.name} />
+      <Working>{t("settings.history.readingFile")}</Working>
     </div>
   );
 };
 
-interface HeaderButtonProps {
-  onClick: () => void;
-  label: string;
-  icon: React.ComponentType<{ className?: string }>;
+/** Entries under the day they were made, newest first. */
+function byDay(entries: HistoryEntry[], locale: string) {
+  const midnight = (d: Date) => {
+    const day = new Date(d);
+    day.setHours(0, 0, 0, 0);
+    return day.getTime();
+  };
+  const today = midnight(new Date());
+  const relative = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
+  const groups: { key: number; label: string; entries: HistoryEntry[] }[] = [];
+  for (const entry of entries) {
+    const date = new Date(entry.timestamp * 1000);
+    const key = midnight(date);
+    let group = groups.find((g) => g.key === key);
+    if (!group) {
+      const ago = Math.round((today - key) / 86_400_000);
+      const label =
+        ago >= 0 && ago < 2
+          ? relative.format(-ago, "day")
+          : new Intl.DateTimeFormat(locale, {
+              weekday: "long",
+              day: "numeric",
+              month: "long",
+              year:
+                date.getFullYear() === new Date().getFullYear()
+                  ? undefined
+                  : "numeric",
+            }).format(date);
+      group = {
+        key,
+        label: label.charAt(0).toLocaleUpperCase(locale) + label.slice(1),
+        entries: [],
+      };
+      groups.push(group);
+    }
+    group.entries.push(entry);
+  }
+  return groups;
 }
 
-const HeaderButton: React.FC<HeaderButtonProps> = ({
-  onClick,
-  label,
-  icon: Icon,
-}) => (
-  <Button
-    onClick={onClick}
-    variant="secondary"
-    size="sm"
-    className="flex items-center gap-2"
-    title={label}
-  >
-    <Icon className="w-4 h-4" />
-    <span>{label}</span>
-  </Button>
-);
-
 export const HistorySettings: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const osType = useOsType();
   const jobs = useTranscriptionJobsStore((state) => state.jobs);
   const reads = useFileReadsStore((state) => state.reads);
@@ -303,40 +299,59 @@ export const HistorySettings: React.FC = () => {
     }
   };
 
+  const panel =
+    "divide-y divide-line rounded-panel bg-surface shadow-[var(--shadow-panel)]";
   let content: React.ReactNode;
 
   if (loading) {
     content = (
-      <div className="px-4 py-3 text-center text-ink-2">
+      <div
+        className={`${panel} flex items-center justify-center gap-2 py-12 text-[13px] text-ink-2`}
+      >
+        <Reel size={16} />
         {t("settings.history.loading")}
       </div>
     );
   } else if (entries.length === 0 && reads.length === 0) {
     content = (
-      <div className="px-4 py-3 text-center text-ink-2">
-        {t("settings.history.empty")}
+      <div className={panel}>
+        <Empty title={t("home.empty.title")} body={t("home.empty.body")} />
       </div>
     );
   } else {
     content = (
       <>
         <AudioPlayerGroup>
-          <div className="divide-y divide-line">
-            {reads.map((read) => (
-              <FileReadRow key={`read-${read.id}`} read={read} />
-            ))}
-            {entries.map((entry) => (
-              <HistoryEntryComponent
-                key={entry.id}
-                entry={entry}
-                job={jobs[entry.id]}
-                onToggleSaved={() => toggleSaved(entry.id)}
-                onCopyText={() => copyToClipboard(entry.transcription_text)}
-                getAudioUrl={getAudioUrl}
-                deleteAudio={deleteAudioEntry}
-                retryTranscription={commands.retryHistoryEntryTranscription}
-                cancelTranscription={commands.cancelHistoryEntryTranscription}
-              />
+          <div className="space-y-6">
+            {reads.length > 0 && (
+              <div className={panel}>
+                {reads.map((read) => (
+                  <FileReadRow key={`read-${read.id}`} read={read} />
+                ))}
+              </div>
+            )}
+            {byDay(entries, i18n.language).map((day) => (
+              <section key={day.key} className="space-y-2">
+                <h2 className="px-1 text-[13px] font-semibold">{day.label}</h2>
+                <div className={panel}>
+                  {day.entries.map((entry) => (
+                    <HistoryEntryComponent
+                      key={entry.id}
+                      entry={entry}
+                      job={jobs[entry.id]}
+                      onToggleSaved={() => toggleSaved(entry.id)}
+                      getAudioUrl={getAudioUrl}
+                      deleteAudio={deleteAudioEntry}
+                      retryTranscription={
+                        commands.retryHistoryEntryTranscription
+                      }
+                      cancelTranscription={
+                        commands.cancelHistoryEntryTranscription
+                      }
+                    />
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
         </AudioPlayerGroup>
@@ -347,29 +362,25 @@ export const HistorySettings: React.FC = () => {
   }
 
   return (
-    <div className="max-w-3xl w-full mx-auto space-y-6">
-      <div className="space-y-2">
-        <div className="px-4 flex items-center justify-between">
-          <p className="text-[13px] text-ink-2">
-            {t("settings.history.voicyIntro")}
-          </p>
-          <div className="flex items-center gap-2">
-            <HeaderButton
-              onClick={transcribeFile}
-              label={t("settings.history.transcribeFile")}
-              icon={FilePlus}
-            />
-            <HeaderButton
-              onClick={openRecordingsFolder}
-              label={t("settings.history.openFolder")}
-              icon={FolderOpen}
-            />
-          </div>
-        </div>
-        <div className="bg-surface rounded-[12px] shadow-[var(--shadow-card)] overflow-visible">
-          {content}
+    <div className="w-full max-w-3xl">
+      <div className="-mt-3 mb-5 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-[13.5px] text-ink-2">
+          {t("settings.history.voicyIntro")}
+        </p>
+        <div className="flex items-center gap-[9px]">
+          <Button size="sm" variant="secondary" onClick={transcribeFile}>
+            <FilePlus size={14} strokeWidth={1.75} />
+            {t("settings.history.transcribeFile")}
+          </Button>
+          <IconButton
+            onClick={openRecordingsFolder}
+            label={t("settings.history.openFolder")}
+          >
+            <FolderOpen size={16} strokeWidth={1.75} />
+          </IconButton>
         </div>
       </div>
+      {content}
     </div>
   );
 };
@@ -378,7 +389,6 @@ interface HistoryEntryProps {
   entry: HistoryEntry;
   job?: ActiveJobStatus;
   onToggleSaved: () => void;
-  onCopyText: () => Promise<boolean>;
   getAudioUrl: (fileName: string) => Promise<string | null>;
   deleteAudio: (id: number) => Promise<void>;
   retryTranscription: (id: number) => Promise<void>;
@@ -389,7 +399,6 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
   entry,
   job,
   onToggleSaved,
-  onCopyText,
   getAudioUrl,
   deleteAudio,
   retryTranscription,
@@ -401,6 +410,9 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
   const [cancelling, setCancelling] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [overflows, setOverflows] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  // Showing the words as spoken, instead of what Voicy made of them.
+  const [asSpoken, setAsSpoken] = useState(false);
   const textRef = useRef<HTMLParagraphElement>(null);
 
   // Queued or being transcribed in the background.
@@ -409,6 +421,10 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
     if (!retrying) setCancelling(false);
   }, [retrying]);
   const hasTranscription = entry.transcription_text.trim().length > 0;
+  const edited = entry.post_processed_text;
+  const wasEdited =
+    !!edited && edited.trim() !== entry.transcription_text.trim();
+  const text = (!asSpoken && edited) || entry.transcription_text;
   const folded = hasTranscription && !retrying && !expanded;
 
   // Offer "Show more" only when the folded text is actually cut off.
@@ -420,7 +436,7 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
     const observer = new ResizeObserver(measure);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [folded, entry.transcription_text]);
+  }, [folded, text]);
 
   const handleLoadAudio = useCallback(
     () => getAudioUrl(entry.file_name),
@@ -432,7 +448,8 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
       return;
     }
 
-    const copied = await onCopyText();
+    // What's on screen, so the words as spoken are one click away too.
+    const copied = await copyToClipboard(text);
     if (!copied) {
       notify({ title: t("settings.history.copyError") });
       return;
@@ -451,7 +468,10 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
     }
   };
 
-  const formattedDate = formatDateTime(String(entry.timestamp), i18n.language);
+  const time = new Intl.DateTimeFormat(i18n.language, {
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(entry.timestamp * 1000);
 
   let progressText = t("settings.history.transcribing");
   if (job?.state === "queued") {
@@ -463,91 +483,28 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
   }
 
   return (
-    <div className="px-5 pt-3 pb-4 flex flex-col gap-2">
-      <div className="flex justify-between items-center gap-3">
-        <div className="flex items-center gap-2 min-w-0">
-          <p className="text-[12px] font-medium text-ink-3 shrink-0 tabular-nums">
-            {formattedDate}
-          </p>
-          {entry.source_name && (
-            <span
-              className="flex items-center gap-1 min-w-0 text-sm text-ink-3"
-              title={entry.source_name}
-            >
-              <FileAudio width={14} height={14} className="shrink-0" />
-              <span className="truncate">{entry.source_name}</span>
-            </span>
-          )}
-        </div>
-        <div className="flex items-center shrink-0">
-          <IconButton
-            onClick={handleCopyText}
-            disabled={!hasTranscription || retrying}
-            title={t("settings.history.copyToClipboard")}
-          >
-            {showCopied ? (
-              <Check width={16} height={16} />
-            ) : (
-              <Copy width={16} height={16} />
-            )}
-          </IconButton>
-          <IconButton
-            onClick={onToggleSaved}
-            active={entry.saved}
-            title={
-              entry.saved
-                ? t("settings.history.unsave")
-                : t("settings.history.save")
-            }
-          >
-            <Star
-              width={16}
-              height={16}
-              fill={entry.saved ? "currentColor" : "none"}
-            />
-          </IconButton>
-          {retrying ? (
-            <IconButton
-              onClick={() => {
-                setCancelling(true);
-                void cancelTranscription(entry.id);
-              }}
-              disabled={cancelling}
-              title={t("settings.history.cancelTranscription")}
-            >
-              <X width={16} height={16} />
-            </IconButton>
-          ) : (
-            <IconButton
-              onClick={() => retryTranscription(entry.id)}
-              title={t("settings.history.retranscribe")}
-            >
-              <RotateCcw width={16} height={16} />
-            </IconButton>
-          )}
-          <IconButton
-            onClick={handleDeleteEntry}
-            title={t("settings.history.delete")}
-          >
-            <Trash2 width={16} height={16} />
-          </IconButton>
-        </div>
-      </div>
-
-      <div className="flex flex-col items-start gap-1 pb-2">
-        <p
-          ref={textRef}
-          className={`text-[14px] leading-[21px] w-full ${
-            retrying
-              ? ""
-              : hasTranscription
-                ? "text-text select-text cursor-text whitespace-pre-wrap break-words"
-                : "text-ink-3"
-          }`}
-          style={
-            retrying
-              ? TRANSCRIBE_PULSE
-              : folded
+    <div className="group flex items-start gap-3 py-[10px] pe-2 ps-4">
+      <time
+        dateTime={new Date(entry.timestamp * 1000).toISOString()}
+        className="w-[56px] shrink-0 whitespace-nowrap pt-[5px] text-[12px] leading-[21px] tabular-nums text-ink-2"
+      >
+        {time}
+      </time>
+      <div className="min-w-0 flex-1 py-[4px]">
+        {entry.source_name && <Source name={entry.source_name} />}
+        {retrying ? (
+          <Working>{progressText}</Working>
+        ) : (
+          <p
+            dir="auto"
+            ref={textRef}
+            className={`text-[14px] leading-[21px] ${
+              hasTranscription
+                ? "cursor-text select-text whitespace-pre-wrap break-words"
+                : "text-ink-2"
+            }`}
+            style={
+              folded
                 ? {
                     display: "-webkit-box",
                     WebkitLineClamp: FOLDED_LINES,
@@ -555,35 +512,120 @@ const HistoryEntryComponent: React.FC<HistoryEntryProps> = ({
                     overflow: "hidden",
                   }
                 : undefined
-          }
-        >
-          {retrying && <TranscribePulseKeyframes />}
-          {retrying
-            ? progressText
-            : hasTranscription
-              ? (entry.post_processed_text ?? entry.transcription_text)
+            }
+          >
+            {hasTranscription
+              ? text
               : entry.source_name
                 ? // Cancelled, interrupted by a quit, or failed.
                   t("settings.history.notTranscribed")
                 : t("settings.history.transcriptionFailed")}
-        </p>
-        {hasTranscription && !retrying && (expanded || overflows) && (
-          <button
-            type="button"
-            onClick={() => setExpanded(!expanded)}
-            className="text-xs font-medium text-ink-3 hover:text-logo-primary cursor-pointer"
-          >
-            {expanded
-              ? t("settings.history.showLess")
-              : t("settings.history.showMore")}
-          </button>
+          </p>
+        )}
+        {hasTranscription &&
+          !retrying &&
+          (expanded || overflows || wasEdited) && (
+            <div className="mt-1 flex gap-4">
+              {(expanded || overflows) && (
+                <TextLink onClick={() => setExpanded(!expanded)}>
+                  {expanded
+                    ? t("settings.history.showLess")
+                    : t("settings.history.showMore")}
+                </TextLink>
+              )}
+              {wasEdited && (
+                <TextLink
+                  aria-pressed={asSpoken}
+                  onClick={() => setAsSpoken(!asSpoken)}
+                >
+                  {asSpoken
+                    ? t("settings.history.showEdited")
+                    : t("settings.history.showSpoken")}
+                </TextLink>
+              )}
+            </div>
+          )}
+        {playing && (
+          <AudioPlayer
+            autoPlay
+            onLoadRequest={handleLoadAudio}
+            className="mt-2 w-full"
+          />
         )}
       </div>
-
-      <AudioPlayer
-        onLoadRequest={handleLoadAudio}
-        className="w-full opacity-80 hover:opacity-100 transition-opacity"
-      />
+      <div className="flex shrink-0 items-center">
+        {/* Rarely needed ones wait for the pointer or the keyboard. */}
+        <div className="flex items-center opacity-0 transition-opacity duration-100 focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100">
+          <IconButton
+            onClick={handleDeleteEntry}
+            label={t("settings.history.delete")}
+          >
+            <Trash2 size={15} strokeWidth={1.75} />
+          </IconButton>
+          {!retrying && (
+            <IconButton
+              onClick={() => retryTranscription(entry.id)}
+              label={t("settings.history.retranscribe")}
+            >
+              <RotateCcw size={15} strokeWidth={1.75} />
+            </IconButton>
+          )}
+          {!entry.saved && (
+            <IconButton
+              onClick={onToggleSaved}
+              label={t("settings.history.save")}
+            >
+              <Star size={15} strokeWidth={1.75} />
+            </IconButton>
+          )}
+        </div>
+        {entry.saved && (
+          <IconButton
+            onClick={onToggleSaved}
+            label={t("settings.history.unsave")}
+            className="text-text"
+          >
+            <Star size={15} fill="currentColor" />
+          </IconButton>
+        )}
+        {retrying ? (
+          <IconButton
+            onClick={() => {
+              setCancelling(true);
+              void cancelTranscription(entry.id);
+            }}
+            disabled={cancelling}
+            label={t("settings.history.cancelTranscription")}
+          >
+            <X size={16} />
+          </IconButton>
+        ) : (
+          <>
+            <IconButton
+              onClick={() => setPlaying((on) => !on)}
+              aria-expanded={playing}
+              label={t(
+                playing
+                  ? "settings.history.hidePlayer"
+                  : "settings.history.listen",
+              )}
+            >
+              <Play size={15} strokeWidth={1.75} />
+            </IconButton>
+            <IconButton
+              onClick={handleCopyText}
+              disabled={!hasTranscription}
+              label={t("settings.history.copyToClipboard")}
+            >
+              {showCopied ? (
+                <Check size={16} strokeWidth={2.25} className="text-ok" />
+              ) : (
+                <Copy size={15} strokeWidth={1.75} />
+              )}
+            </IconButton>
+          </>
+        )}
+      </div>
     </div>
   );
 };

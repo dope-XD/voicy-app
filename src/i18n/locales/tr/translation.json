@@ -10,16 +10,29 @@
     "secureInputWarning": "⚠ Kısayollar Secure Input tarafından engelleniyor",
     "language": "Dil",
     "autoLanguage": "Otomatik",
-    "otherLanguages": "Diğer Diller"
+    "otherLanguages": "Diğer Diller",
+    "updated": "Voicy güncellendi",
+    "updatedBody": "Artık {version} sürümünü kullanıyorsunuz."
   },
   "sidebar": {
-    "general": "Genel",
+    "general": "Ayarlar",
     "models": "Modeller",
     "advanced": "Gelişmiş",
     "postProcessing": "Son İşlem",
     "history": "Geçmiş",
     "debug": "Hata Ayıklama",
-    "about": "Hakkında"
+    "about": "Hakkında",
+    "home": "Ana Sayfa",
+    "navigation": "Gezinme",
+    "holdToTalk": "Her yerde dikte etmek için basılı tutun",
+    "notes": "Notlar",
+    "dictionary": "Sözlük",
+    "style": "Stil",
+    "learning": "Öğrenme",
+    "focusMode": "Odak modu",
+    "focusModeHint": "Daha sakin, DEHB dostu",
+    "moreSettings": "Daha fazla ayar",
+    "fewerSettings": "Daha az ayar"
   },
   "onboarding": {
     "customModelDescription": "Resmi olarak desteklenmiyor",
@@ -170,7 +183,7 @@
     },
     "try": {
       "title": "Bir deneyin!",
-      "subtitle": "Voicy köşede, size yol göstermek için hazır",
+      "subtitle": "Voicy köşede durur ve size adım adım yol gösterir",
       "noteLabel": "Not",
       "placeholder": "Yeni not",
       "hold": "<keys/> tuşlarını basılı tutun ve konuşun.",
@@ -179,12 +192,10 @@
       "tapAgain": "İşiniz bitince <keys/> tuşlarına tekrar dokunun.",
       "watch": "Nota göz atın.",
       "changeKeys": "Kısayolunuzu değiştirin, {{keys}}",
-      "doneHold": "Çak bir beşlik! Bu, basılı tutmaydı.",
+      "doneHold": "Bu, basılı tutmaydı.",
       "doneHoldNext": "Sıradaki: eller serbest yöntem.",
-      "doneTap": "Çak bir beşlik! Bu, dokunmaydı.",
+      "doneTap": "Bu, dokunmaydı.",
       "doneTapNext": "Şimdi konuşurken basılı tutmayı deneyin.",
-      "giveFive": "Tamamdır! Çak bir beşlik",
-      "highFive": "Çak bir beşlik",
       "slowLine": "{{name}} bu bilgisayarda {{wait}} sürdü. <faster>Daha hızlı bir model deneyin</faster>",
       "nothingTyped": "Hmm, hiçbir şey yazılmadı.",
       "nothingTypedSub": "Önce nota tıklayın, sonra tekrar deneyin.",
@@ -194,14 +205,14 @@
       "noWordsSub": "Tekrar deneyin ve tam bir cümle söyleyin.",
       "finish": "Bitir",
       "skip": "Atla",
-      "seconds": "{{value}} sn"
+      "seconds": "{{value}} sn",
+      "gotIt": "Artık biliyorsunuz."
     },
     "done": {
       "title": "Hazırsınız",
       "subMac": "Voicy artık menü çubuğunuzda. Konuşmak için herhangi bir uygulamada <keys/> tuşlarını basılı tutun veya dokunun.",
       "subTray": "Voicy artık sistem tepsinizde. Konuşmak için herhangi bir uygulamada <keys/> tuşlarını basılı tutun veya dokunun.",
       "hint": "Bunları daha sonra Ayarlar'dan değiştirebilirsiniz",
-      "highFiveLabel": "Çak bir beşlik",
       "atLogin": "Oturum açtığımda Voicy'yi başlat",
       "finish": "Bitti",
       "panel": {
@@ -328,7 +339,7 @@
       "title": "{{model}} Ayarları"
     },
     "general": {
-      "title": "Genel",
+      "title": "Kısayollar",
       "shortcut": {
         "title": "Voicy Kısayolları",
         "description": "Sesle yazma kaydını başlatmak için klavye kısayollarını yapılandırın",
@@ -338,8 +349,8 @@
         "pressKeys": "Tuşlara basın...",
         "bindings": {
           "transcribe": {
-            "name": "Transkripsiyon Kısayolu",
-            "description": "Sesinizi kaydetmek ve metne dönüştürmek için klavye kısayolu."
+            "name": "Bas Konuş",
+            "description": "Dikte için basılı tutun, yapıştırmak için bırakın. Bir kez dokunursanız yeniden dokunana kadar kayıt sürer."
           },
           "cancel": {
             "name": "İptal Kısayolu",
@@ -348,6 +359,18 @@
           "transcribe_with_post_process": {
             "name": "Son İşlem Kısayolu",
             "description": "İsteğe bağlı: Transkripsiyonunuza her zaman yapay zekâ ile son işlem uygulayan özel bir kısayol tuşu."
+          },
+          "hands_free": {
+            "name": "Eller serbest",
+            "description": "Bıraktıktan sonra da süren bir kayıt başlatır. Durdurmak için konuşma tuşuna ya da yeniden buna basın."
+          },
+          "paste_last": {
+            "name": "Son Dökümü Yapıştır",
+            "description": "En son dökümünüzü imlecin olduğu yere yeniden yapıştırır."
+          },
+          "command_mode": {
+            "name": "Komut Modu",
+            "description": "Metni seçin, bunu basılı tutun ve ne yapılacağını söyleyin: “bunu resmi yap”, “Hintçeye çevir”. Hiçbir şey seçili değilse Voicy istediğiniz metni yazar."
           }
         },
         "errors": {
@@ -716,7 +739,12 @@
       "showMore": "Daha fazla göster",
       "showLess": "Daha az göster",
       "dropTitle": "Yazıya dökmek için bırakın",
-      "dropDescription": "Geçmiş'te görünecek."
+      "dropDescription": "Geçmiş'te görünecek.",
+      "voicyIntro": "Dikte ettiğiniz her şey, en yeniden eskiye.",
+      "showSpoken": "Söylediğinizi göster",
+      "showEdited": "Düzenlenen metni göster",
+      "listen": "Dinle",
+      "hidePlayer": "Oynatıcıyı gizle"
     },
     "debug": {
       "title": "Hata Ayıklama",
@@ -742,7 +770,7 @@
       "updateChecks": {
         "label": "Güncellemeleri Kontrol Et",
         "description": "Voicy için yeni sürümleri otomatik olarak kontrol eder",
-        "lockedDescription": "Sistem yapılandırması tarafından devre dışı bırakıldı (HANDY_DISABLE_UPDATER)"
+        "lockedDescription": "Sistem yapılandırması tarafından devre dışı bırakıldı (VOICY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
         "title": "Yenilikleri Önizle",
@@ -775,7 +803,12 @@
       },
       "soundTheme": {
         "label": "Ses Teması",
-        "description": "Kayıt başlangıç ve bitişi için sesli geri bildirim temasını seçin"
+        "description": "Kayıt başlangıç ve bitişi için sesli geri bildirim temasını seçin",
+        "deck": "Kasetçalar",
+        "marimba": "Marimba",
+        "pop": "Pop",
+        "custom": "Özel",
+        "play": "İki sesi de çal"
       },
       "wordCorrectionThreshold": {
         "title": "Kelime Düzeltme Eşiği",
@@ -882,13 +915,8 @@
       },
       "sourceCode": {
         "title": "Kaynak Kodu",
-        "description": "Kaynak kodunu görüntüle ve katkıda bulun",
+        "description": "Voicy’nin kodu ve sürüm geçmişi",
         "button": "GitHub'da Görüntüle"
-      },
-      "supportDevelopment": {
-        "title": "Geliştirmeyi Destekle",
-        "description": "Voicy'yi geliştirmeye devam etmemize yardımcı olun",
-        "button": "Bağış Yap"
       },
       "acknowledgments": {
         "title": "Teşekkürler",
@@ -897,7 +925,28 @@
           "description": "Cihaz üzerinde makine öğrenmesi çıkarımı için yüksek performanslı tensör kütüphanesi",
           "details": "Voicy'nin yerel konuşmadan metne dönüştürme özelliği transcribe.cpp ve ggml üzerine kuruludur. Georgi Gerganov'a ve katkıda bulunanlara harika çalışmaları için teşekkür ederiz."
         }
+      },
+      "licences": {
+        "title": "Lisanslar",
+        "description": "Voicy’nin üzerine kurulduğu açık kaynak çalışmalar ve her lisansın tam metni",
+        "button": "Lisansları görüntüle",
+        "search": "Paket ara"
       }
+    },
+    "hindiScript": {
+      "title": "Hintçe yazı biçimi",
+      "description": "Voicy’nin konuştuğunuz Hintçeyi nasıl yazacağı. Hinglish, çoğu kişinin sohbetlerde yaptığı gibi Latin harflerini kullanır.",
+      "options": {
+        "hinglish": "Hinglish",
+        "devanagari": "Devanagari"
+      }
+    },
+    "page": {
+      "general": "Genel",
+      "search": "Ayarlarda ara",
+      "clearSearch": "Aramayı temizle",
+      "noResults": "Eşleşen ayar yok",
+      "noResultsHint": "Daha az sözcük ya da değiştirmek istediğiniz şeyin adını deneyin."
     }
   },
   "footer": {
@@ -994,5 +1043,218 @@
     "learnMore": "Bu nasıl düzeltilir",
     "recorderBlocked": "Şu anda kısayol kaydedilemiyor — macOS Secure Input tuş olaylarını engelliyor. Önce Secure Input uyarısını giderin.",
     "dismiss": "Kapat"
+  },
+  "home": {
+    "greeting": {
+      "morning": "Günaydın",
+      "afternoon": "İyi günler",
+      "evening": "İyi akşamlar",
+      "night": "Geç saatte çalışma"
+    },
+    "subtitleBefore": "Basılı tut",
+    "subtitleAfter": "herhangi bir uygulamada ve konuşun.",
+    "stats": {
+      "words": "Bu haftaki sözcükler",
+      "dictations": "Bu haftaki dikteler",
+      "saved": "Yazmaya göre kazanç"
+    },
+    "minutes_one": "{{count}} dk",
+    "minutes_other": "{{count}} dk",
+    "hours_one": "{{count}} sa",
+    "hours_other": "{{count}} sa",
+    "keys": {
+      "pushToTalk": "Bas konuş",
+      "handsFree": "Eller serbest",
+      "pasteLast": "Son dökümü yapıştır",
+      "cancel": "İptal",
+      "command": "Komut Modu"
+    },
+    "recent": "Son kullanılanlar",
+    "justNow": "Az önce",
+    "copy": "Kopyala",
+    "empty": {
+      "title": "Henüz dikte yok",
+      "body": "İmleci istediğiniz yere koyun, kısayolu basılı tutun ve konuşun. Sözleriniz tam yazdığınız yere düşer."
+    },
+    "setup": {
+      "title": "Voicy hazırlanıyor",
+      "body": "Bu bilgisayara en uygun konuşma modeli {{model}} indiriliyor. Çalışmaya devam edebilirsiniz.",
+      "size": "{{done}} / {{total}} MB"
+    },
+    "copied": "Kopyalandı",
+    "focus": {
+      "holdToTalk": "Konuşmak için basılı tutun",
+      "howItWorks": "Konuşun, sonra bırakın. Sözleriniz imlecin olduğu yerde belirir.",
+      "last": "Son dikte",
+      "wrongPlace": "Yanlış yere mi gitti? Yeniden yapıştırın:",
+      "saved": "Bu hafta yaklaşık {{time}} yazmaktan kurtuldunuz.",
+      "allShortcuts": "Tüm kısayollar",
+      "hideShortcuts": "Kısayolları gizle"
+    },
+    "shortcuts": "Kısayollar"
+  },
+  "voicy": {
+    "style": {
+      "byApp": "Uygulamaya göre düzenleme",
+      "byAppFooter": "Voicy hangi uygulamada yazdığınıza bakar ve ona göre düzenler. Kendi sözleriniz her zaman Geçmiş’te saklanır.",
+      "categories": {
+        "personal": "Kişisel mesajlar",
+        "work": "İş mesajları",
+        "email": "E-posta",
+        "other": "Diğer her şey",
+        "code": "Kod düzenleyiciler ve terminaller"
+      },
+      "tones": {
+        "formal": "Resmi",
+        "casual": "Samimi",
+        "veryCasual": "Çok samimi"
+      },
+      "cleanup": "Temizleme",
+      "smartCleanup": "Yapay zekâ ile temizleme",
+      "smartCleanupHint": "Küçük bir yerel model, konuşma tanımanın düzeltemediklerini düzeltir: kendini düzeltmeler (“5’te, yok, 6’da”), sözlü listeler ve dağınık anlatım.",
+      "fillers": "Kekelemeleri kaldır",
+      "fillersHint": "“bu bu”, “bu” olur. “jaldi jaldi” gibi bilinçli yinelemeler kalır.",
+      "voiceCommands": "Sesle biçimlendirme",
+      "voiceCommandsHint": "“new line”, “new paragraph”, “comma” ya da “question mark” deyin. Hintçe: “nayi line”, “naya para”.",
+      "ai": {
+        "title": "Yerel yapay zekâ",
+        "footer": "Bilgisayarınızda Ollama ile çalışır. Söylediğiniz hiçbir şey bir yere gönderilmez. Model iki dakika boşta kalınca belleği boşaltır.",
+        "engine": "Ollama",
+        "running_one": "{{count}} model yüklü, çalışıyor",
+        "running_other": "{{count}} model yüklü, çalışıyor",
+        "notRunning": "Çalışmıyor. Akıllı temizleme ve Komut Modu için gerekli.",
+        "on": "Hazır",
+        "off": "Kapalı",
+        "cleanupModel": "Temizleme modeli",
+        "cleanupModelHint": "Burada küçük ve hızlı olan en iyisidir.",
+        "commandModel": "Komut Modu modeli",
+        "commandModelHint": "Burada büyük olan daha iyidir; yalnızca siz isteyince çalışır.",
+        "auto": "Otomatik ({{model}})",
+        "autoNone": "Otomatik",
+        "suggest": "GPU’da konuşma modeline yer bırakan daha hızlı temizleme için küçük bir model ekleyin:",
+        "install": "Ollama’yı ollama.com adresinden yükleyin, sonra küçük bir model ekleyin:"
+      },
+      "polish": "Her dikteyi parlat",
+      "polishHint": "Söylediğiniz her şeyde doğru noktalama, büyük harf ve temel dil bilgisi; küçük bir modelle bir saniyeden kısa sürede.",
+      "recognition": "Sizi duyması",
+      "whisperBoost": "Fısıltı güçlendirme",
+      "whisperBoostHint": "Kısık sesi yükseltir; fısıltı ya da uzaktaki mikrofon yine net duyulur. Normal konuşma olduğu gibi kalır.",
+      "voiceFocus": "Sesime odaklan",
+      "voiceFocusHint": "Voicy sesinizi ilk birkaç diktede öğrenir, sonra yakında konuşan başkalarını ayıklar. Aynı anda konuşursanız her şeyi tutar ve daha yakın sesi izler.",
+      "voiceFocusRelearn": "Sesimi yeniden öğren",
+      "voiceFocusReset": "Unutuldu. Voicy sesinizi sonraki birkaç diktede yeniden öğrenecek.",
+      "contextNames": "Ekrandaki adları kullan",
+      "contextNamesHint": "Konuşmaya başladığınızda Voicy, adları doğru yazmak için sohbetin ya da pencerenin başlığını ve yanıtladığınız metni okur. Yalnızca o anda okur, asla saklamaz.",
+      "grammar": "Dil bilgisi",
+      "grammarBest": "En iyi",
+      "grammarFast": "En hızlı",
+      "grammarBestHint": "Birkaç hatayı daha yakalayan daha büyük bir yerel model kullanır. 11 GB veya üstü ekran kartı gerekir; daha küçüklerde belleği konuşma tanımayla paylaşır ve her şeyi yavaşlatır.",
+      "grammarFastHint": "Neredeyse anında. Yaygın İngilizce hataları (zamanlar, uyum, “since three years”, “I am agree”) önce yerleşik kurallar düzeltir, kalanını küçük bir yerel model parlatır.",
+      "format": {
+        "title": "Biçimlendirme",
+        "smart": "Akıllı biçimlendirme",
+        "smartHint": "Voicy’nin kendi modeli söylediklerinizi düzenler: paragraflar, “birincisi… ikincisi…” dediğinizde numaralı listeler, selamlama ve kapanışıyla e-postalar.",
+        "layout": "Düzen",
+        "standard": "Standart",
+        "scannable": "Göz atması kolay",
+        "standardHint": "Söylediğiniz gibi paragraflar; bir şeyleri sayarsanız listeler.",
+        "scannableHint": "Her biri tek fikirli kısa paragraflar ve üç ya da daha fazla şey saydığınızda madde işaretleri. Göz gezdirmesi daha kolay.",
+        "missing": "Voicy’nin biçimlendirme modeli henüz yüklü değil, bu yüzden genel temizleme modeli kullanılıyor. Ollama çalışırken kendiliğinden kurulur."
+      },
+      "focus": {
+        "title": "Odak modu",
+        "mode": "Odak modu",
+        "modeHint": "DEHB düşünülerek tasarlanmış daha sakin bir Voicy: her seferinde tek şey, kendi kendine kımıldayan hiçbir şey yok, açılır pencere yok ve göz atması kolay dikteler.",
+        "calmMotion": "Sakin hareket",
+        "calmMotionHint": "Öğeler kaymak yerine yavaşça belirir ve her animasyon kısadır.",
+        "shortSettings": "Daha az ayar",
+        "shortSettingsHint": "Yalnızca insanların değiştirdiği ayarları gösterir. Gerisi Daha fazla ayar altındadır.",
+        "footer": "Her bölüm ayrı ayrı kapatılabilir. Odak modu asla seri, rozet ya da hatırlatıcı eklemez.",
+        "use": "Odak modunu kullan"
+      },
+      "editing": "Düzenleme",
+      "tone": "Ton",
+      "levels": {
+        "title": "Düzenleme düzeyleri",
+        "none": "Yok",
+        "light": "Hafif",
+        "medium": "Orta",
+        "high": "Yüksek",
+        "noneHint": "Söylediğinizi yazar.",
+        "lightHint": "Dolgu sözcüklerini, dil bilgisini, noktalamayı ve dil sürçmelerini düzeltir. Saydıklarınız listeye dönüşür.",
+        "mediumHint": "Yinelemeleri de atar ve aksayan cümleleri toparlar.",
+        "highHint": "Kısa ve özenli bir metin olarak yeniden de yazar. Adlar, sayılar, tarihler, her “değil” ve “belki” denetlenir; biri eksikse Voicy Hafif düzeyini kullanır.",
+        "said": "Siz söylersiniz",
+        "types": "Voicy yazar",
+        "noneExample": "um so I think we should we should probably move the demo to Thursday no wait Friday because the client the client is travelling on Thursday",
+        "lightExample": "So I think we should probably move the demo to Friday because the client is travelling on Thursday.",
+        "mediumExample": "I think we should probably move the demo to Friday, because the client is travelling on Thursday.",
+        "highExample": "We should probably move the demo to Friday, as the client is travelling on Thursday."
+      }
+    },
+    "dictionary": {
+      "title": "Sözlük",
+      "intro": "Voicy’ye sözcüklerinizi öğretin. Kendi kendine de öğrenir: Voicy yazdıktan sonra bir sözcüğü düzeltin, bir dahaki sefere doğru yazar.",
+      "tabs": {
+        "replacements": "Düzeltmeler",
+        "words": "Sözcükler",
+        "snippets": "Hazır metinler"
+      },
+      "add": "Ekle",
+      "remove": "Kaldır",
+      "addSnippet": "Hazır metin ekle",
+      "wordPlaceholder": "Bir ad, marka ya da terim, ör. Deepak",
+      "wordsFooter": "Buradaki sözcükler, konuşma modelinin adları ve terimleri baştan doğru duymasına yardımcı olur.",
+      "wordsEmptyTitle": "Henüz sözcük yok",
+      "wordsEmptyBody": "Sık kullandığınız adları, ürünleri ve mesleki terimleri ekleyin.",
+      "heardPlaceholder": "Voicy şunu duyunca",
+      "writtenPlaceholder": "Şöyle yaz",
+      "replacementsFooter": "Öğrenilen düzeltmeler, aynı düzeltmeyi iki kez yaptığınızda etkinleşir. Adlar hemen etkinleşir.",
+      "replacementsEmptyTitle": "Henüz düzeltilecek bir şey yok",
+      "replacementsEmptyBody": "Dikteden sonra bir sözcüğü düzelttiğinizde Voicy fark eder ve burada gösterir.",
+      "learned": "Öğrenildi",
+      "waiting": "Yinelenmesi bekleniyor",
+      "yours": "Sizin eklediğiniz",
+      "triggerPlaceholder": "Şunu dediğimde…  ör. “adresim”",
+      "expansionPlaceholder": "Onun yerine bunu yaz",
+      "snippetsFooter": "İfadeyi diktenin herhangi bir yerinde söyleyin, Voicy tam metni yazsın.",
+      "snippetsEmptyTitle": "Henüz hazır metin yok",
+      "snippetsEmptyBody": "Tekrar tekrar yazdığınız adresleri, bağlantıları, imzaları ve yanıtları kaydedin."
+    },
+    "learning": {
+      "intro": "Voicy kullandıkça iyileşir. Yazdıktan sonra yaptığınız her düzeltme, bu bilgisayarda saklanan bir derstir.",
+      "stats": {
+        "learned": "Öğrenilen sözcükler",
+        "corrections": "Fark edilen düzeltmeler",
+        "apps": "Sizin stilinizdeki uygulamalar"
+      },
+      "how": "Voicy ne öğrenir",
+      "fromCorrections": "Düzeltmelerimden öğren",
+      "fromCorrectionsHint": "Voicy yazdıktan sonra yalnızca yazdığı alanı en fazla 40 saniye boyunca geri okur ve düzelttiğiniz sözcükleri not eder. Parola alanları asla okunmaz.",
+      "habits": "Stili her uygulamaya uyarla",
+      "habitsHint": "WhatsApp’ta sondaki noktayı hep siliyorsanız Voicy orada nokta koymayı bırakır.",
+      "usage": "Sizin Voicy’niz",
+      "usageFooter": "Akıllı temizleme yalnızca gerektiğinde çalışır; böylece Voicy hızlı ve hafif kalır.",
+      "dictations": "Dikteler",
+      "words": "Yazılan sözcükler",
+      "aiShare": "Akıllı temizleme gerekti",
+      "pending": "Yinelenmesi beklenen düzeltmeler",
+      "reset": "Voicy’nin öğrendiklerini sıfırla",
+      "resetHint": "Öğrenilen düzeltmeleri, düzenlemelerinizi ve uygulama alışkanlıklarını unutur. Eklediğiniz sözcükler ve hazır metinler kalır.",
+      "resetButton": "Sıfırla…",
+      "keep": "İptal",
+      "confirmReset": "Öğrenmeyi sıfırla",
+      "privacy": "Bunların hepsi Voicy’nin veri klasöründeki voicy.db dosyasındadır. Hiçbir şey yüklenmez."
+    },
+    "notes": {
+      "intro": "Sesli düşünmek için bir karalama defteri. Buraya dikte edin, sonra gereken yere kopyalayın.",
+      "placeholder": "Kısayolunuzu basılı tutun ve konuşmaya başlayın…",
+      "words_one": "{{count}} sözcük",
+      "words_other": "{{count}} sözcük",
+      "copy": "Kopyala",
+      "clear": "Temizle",
+      "undo": "Temizlemeyi geri al"
+    },
+    "learnedToast": "“{{word}}” öğrenildi"
   }
 }

@@ -31,9 +31,9 @@ export const LearnedToast: React.FC = () => {
   return (
     <div
       role="status"
-      className="fixed bottom-[52px] left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 h-[34px] rounded-full bg-pill px-[14px] text-[12px] font-medium text-pill-ink shadow-[var(--shadow-pop)] animate-tile-in"
+      className="fixed inset-x-0 bottom-[54px] mx-auto w-fit z-50 inline-flex items-center gap-2 h-[34px] rounded-control bg-deck px-[13px] text-[13px] font-medium text-deck-ink shadow-[var(--shadow-pop)] animate-rise"
     >
-      <VoicyMark size={14} status="live" className="text-pill-ink" />
+      <VoicyMark size={16} className="text-deck-ink" />
       {t("voicy.learnedToast", { word })}
     </div>
   );

@@ -42,7 +42,7 @@ const LEVEL_META: Record<
   },
   3: {
     tag: "INFO",
-    tagClass: "text-moss",
+    tagClass: "text-ok",
     msgClass: "text-text",
   },
   4: {
@@ -180,7 +180,7 @@ export const LiveLogViewer: React.FC<LiveLogViewerProps> = ({
         <div className="flex items-center gap-2 text-xs text-ink-3 min-w-0">
           <span
             className={`inline-block w-2 h-2 rounded-full shrink-0 ${
-              paused ? "bg-ink-3" : "bg-moss animate-pulse"
+              paused ? "bg-ink-3" : "bg-ok animate-pulse"
             }`}
           />
           <span className="shrink-0">
@@ -225,7 +225,7 @@ export const LiveLogViewer: React.FC<LiveLogViewerProps> = ({
       <div
         ref={scrollRef}
         onScroll={handleScroll}
-        className="h-72 overflow-y-auto rounded-lg border border-line bg-[var(--color-log-surface)] p-3 font-mono text-xs leading-relaxed select-text"
+        className="h-72 overflow-y-auto rounded-control border border-line bg-[var(--color-log-surface)] p-3 font-mono text-xs leading-relaxed select-text"
       >
         {logs.length === 0 ? (
           <div className="text-ink-3 select-none">

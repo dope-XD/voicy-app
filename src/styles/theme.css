@@ -1,268 +1,155 @@
-/* Voicy colors: every color the app uses comes from here.
+/* Voicy's colors, edges and shadows. Everything the app draws comes from here,
+ * in the main window and the recording pill alike.
  *
- * The system is graphite ink on soft paper, white surfaces for content, and a
- * single accent, ember, reserved for what is live or primary (recording, the
- * main action, an active control). Everything else is greyscale.
+ * The look is a well-made hi-fi unit from around 1980: a warm off-white case
+ * (or a black tape deck in dark mode), graphite print, keys that travel, and
+ * dark windows for anything that counts or measures.
  *
- * Pick by job: greys (ink-2, ink-3, line-strong, line, wash) for text, edges
- * and fills; surface for cards; logo-primary / background-ui for the ember
- * accent; plum for keycaps and picked items (it is ink); moss / warning /
- * error (+ -wash) for status. demo-*, wordmark and mascot are illustration.
+ * Pick by job:
+ *   background  the case            surface  a panel set into it
+ *   text, ink-2, ink-3              print, from headline to caption (all AA)
+ *   line, line-strong, wash         seams, control edges, hover
+ *   key, key-lip, well              a key's face, its lower edge, a recess
+ *   control, control-ink            "on" and "selected": graphite, never orange
+ *   signal, signal-ink              ORANGE: recording, and the one main action
+ *   deck, deck-*                    the black windows, the same in both themes
+ *   ok / warning / error (+ -wash)  status
+ *
+ * The dark values appear twice: once for the system setting and once for
+ * Voicy's own Theme setting (`data-theme`), which wins over the system.
  */
 
 :root {
-  /* Palette source of truth. Each themed color is defined once as a
-     light/dark pair; the active tokens below and the `data-theme` overrides
-     in App.css reference these, so a hex value lives in exactly one place. */
-  --light-color-text: #1d1d1f;
-  --light-color-background: #f5f5f7;
-  --light-color-surface: #ffffff;
-  --light-color-sidebar: #ececee;
-  --light-color-logo-primary: #ff5b2e;
-  --light-color-logo-stroke: #1d1d1f;
+  /* The same in both themes. */
+  --color-signal-ink: #22211f;
+  --color-deck: #1a1917;
+  --color-deck-2: #282622;
+  --color-deck-line: #3d3a34;
+  --color-deck-ink: #efece4;
+  --color-deck-dim: #a39d90;
+  --color-deck-off: #423f38;
+  --color-deck-signal: #ff6229;
 
-  --dark-color-text: #f5f5f7;
-  --dark-color-background: #141416;
-  --dark-color-surface: #1e1e21;
-  --dark-color-sidebar: #19191b;
-  --dark-color-logo-primary: #ff6a42;
-
-  /* Status colors. Each has a -wash tint below. */
-  --light-color-warning: #c77700;
-  --light-color-error: #e5484d;
-  --dark-color-warning: #ffb020;
-  --dark-color-error: #ff6369;
-
-  /* Success. Ember already means "recording", so it gets its own hue. */
-  --light-color-moss: #1f8a4c;
-  --dark-color-moss: #4cc77f;
-
-  /* Plum: the ink for keycaps and picked items. */
-  --light-color-plum: var(--light-color-logo-stroke);
-  --dark-color-plum: var(--dark-color-text);
-
-  /* Demo's drawn app window. */
-  --light-color-demo-window: var(--light-color-background);
-  --dark-color-demo-window: color-mix(
-    in srgb,
-    #fff 4%,
-    var(--dark-color-background)
-  );
-
-  /* Demo's laptop: lid, base gradient and wallpaper. */
-  --light-color-demo-lid: #1f1e21;
-  --dark-color-demo-lid: #0f0e10;
-  --light-color-demo-alu-hi: #ececee;
-  --dark-color-demo-alu-hi: #5a585d;
-  --light-color-demo-alu-lo: #cdccd1;
-  --dark-color-demo-alu-lo: #3b3a3e;
-  --light-demo-wallpaper:
-    radial-gradient(
-      120% 90% at 85% 110%,
-      color-mix(in srgb, var(--light-color-logo-primary) 14%, #f5f5f7) 0%,
-      transparent 60%
-    ),
-    linear-gradient(180deg, #f7f7f9 0%, #e9e9ed 100%);
-  --dark-demo-wallpaper:
-    radial-gradient(
-      120% 90% at 85% 110%,
-      color-mix(in srgb, var(--dark-color-logo-primary) 14%, #141416) 0%,
-      transparent 60%
-    ),
-    linear-gradient(180deg, #1d1d20 0%, #0f0f11 100%);
-
-  /* The wordmark. Dark mode outlines it in white to cut down on pinks. */
-  --light-color-wordmark: var(--light-color-text);
-  --light-color-wordmark-stroke: var(--light-color-text);
-  --dark-color-wordmark: var(--dark-color-text);
-  --dark-color-wordmark-stroke: var(--dark-color-text);
-
-  /* Mascot outline and face; dark mode uses the background, not muddy plum. */
-  --light-color-mascot-line: var(--light-color-logo-stroke);
-  --dark-color-mascot-line: var(--dark-color-background);
-
-  /* Demo's recording pill ring and shadow. */
-  --light-demo-pill-shadow:
-    0 0 0 1px color-mix(in srgb, var(--color-background-ui) 16%, transparent),
-    0 10px 26px -10px rgba(0, 0, 0, 0.35);
-  --dark-demo-pill-shadow:
-    0 0 0 1px
-      color-mix(in srgb, var(--dark-color-logo-primary) 20%, transparent),
-    0 10px 26px -10px rgba(0, 0, 0, 0.6);
-
-  /* Status tints for the box behind a status color. */
-  --light-color-moss-wash: color-mix(
-    in srgb,
-    var(--light-color-moss) 12%,
-    var(--light-color-background)
-  );
-  --dark-color-moss-wash: color-mix(
-    in srgb,
-    var(--dark-color-moss) 14%,
-    var(--dark-color-background)
-  );
-  --light-color-warning-wash: color-mix(
-    in srgb,
-    var(--light-color-warning) 12%,
-    var(--light-color-background)
-  );
-  --dark-color-warning-wash: color-mix(
-    in srgb,
-    var(--dark-color-warning) 14%,
-    var(--dark-color-background)
-  );
-  --light-color-error-wash: color-mix(
-    in srgb,
-    var(--light-color-error) 12%,
-    var(--light-color-background)
-  );
-  --dark-color-error-wash: color-mix(
-    in srgb,
-    var(--dark-color-error) 14%,
-    var(--dark-color-background)
-  );
-
-  /* Tokens that do not change between light and dark */
-  --color-background-ui: #ff5b2e;
-  --color-mid-gray: #8e8e93;
-  /* The recording pill is always graphite, in both themes. */
-  --color-pill: #0f0f11;
-  --color-pill-ink: #f5f5f7;
-
-  /* Active palette — defaults to light, follows the OS via the media query
-     below, or is forced by `data-theme` (see the overrides below). */
-  --color-text: var(--light-color-text);
-  --color-background: var(--light-color-background);
-  --color-surface: var(--light-color-surface);
-  --color-sidebar: var(--light-color-sidebar);
-  --shadow-card: 0 0 0 0.5px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.04);
+  --color-text: #22211f;
+  --color-background: #ece8de;
+  --color-surface: #f8f6f0;
+  --color-sidebar: #e1dcd0;
+  --color-ink-2: #59554c;
+  --color-ink-3: #6b665c;
+  --color-line-strong: #a39d8f;
+  --color-line: #d6d1c4;
+  --color-wash: #ebe7dc;
+  --color-key: #fdfcf8;
+  --color-key-lip: #c5bfb0;
+  --color-well: #dbd6c9;
+  --color-control: #22211f;
+  --color-control-ink: #f8f6f0;
+  --color-focus: #22211f;
+  --color-signal: #f04e12;
+  --color-signal-text: #b93a07;
+  --color-ok: #2c7a4b;
+  --color-warning: #96610a;
+  --color-error: #bf2f24;
+  --color-ok-wash: #dfe8d9;
+  --color-warning-wash: #f3e6c8;
+  --color-error-wash: #f6dcd3;
+  --color-demo-window: #f8f6f0;
+  --shadow-panel:
+    0 0 0 1px var(--color-line), 0 1px 0 1px rgb(255 255 255 / 0.55);
+  --shadow-key:
+    0 0 0 1px var(--color-line-strong), 0 2px 0 1px var(--color-key-lip),
+    inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --shadow-key-down:
+    0 0 0 1px var(--color-line-strong), 0 0 0 1px var(--color-key-lip),
+    inset 0 1px 2px rgb(34 33 31 / 0.22);
+  --shadow-well:
+    inset 0 0 0 1px rgb(34 33 31 / 0.1), inset 0 1px 2px rgb(34 33 31 / 0.12);
   --shadow-pop:
-    0 0 0 0.5px rgb(0 0 0 / 0.08), 0 8px 24px -6px rgb(0 0 0 / 0.18),
-    0 2px 6px rgb(0 0 0 / 0.06);
-  --color-logo-primary: var(--light-color-logo-primary);
-  --color-warning: var(--light-color-warning);
-  --color-error: var(--light-color-error);
-  --color-moss: var(--light-color-moss);
-  --color-plum: var(--light-color-plum);
-  --demo-pill-shadow: var(--light-demo-pill-shadow);
-  --color-demo-window: var(--light-color-demo-window);
-  --color-demo-lid: var(--light-color-demo-lid);
-  --color-demo-alu-hi: var(--light-color-demo-alu-hi);
-  --color-demo-alu-lo: var(--light-color-demo-alu-lo);
-  --demo-wallpaper: var(--light-demo-wallpaper);
-  --color-wordmark: var(--light-color-wordmark);
-  --color-wordmark-stroke: var(--light-color-wordmark-stroke);
-  --color-mascot-line: var(--light-color-mascot-line);
-  --color-moss-wash: var(--light-color-moss-wash);
-  --color-warning-wash: var(--light-color-warning-wash);
-  --color-error-wash: var(--light-color-error-wash);
-
-  /* Grey steps: secondary text, hints/icons, control edges, dividers, hover fill. */
-  --color-ink-2: color-mix(in srgb, var(--color-text) 62%, transparent);
-  --color-ink-3: var(--color-mid-gray);
-  --color-line-strong: color-mix(
-    in srgb,
-    var(--color-mid-gray) 80%,
-    transparent
-  );
-  --color-line: color-mix(in srgb, var(--color-text) 9%, transparent);
-  --color-wash: color-mix(in srgb, var(--color-text) 5%, transparent);
-  /* Edge of a picked card or option. */
-  --color-plum-pick: color-mix(in srgb, var(--color-plum) 60%, transparent);
-  /* The far end of a capture slot's breathing edge (KeySlot). */
-  --color-plum-faint: color-mix(in srgb, var(--color-plum) 22%, transparent);
+    0 0 0 1px var(--color-line-strong), 0 12px 28px -10px rgb(34 33 31 / 0.35);
+  --demo-wallpaper: linear-gradient(180deg, #ddd7c9, #cbc4b3);
+  --color-demo-lid: #22211f;
+  --color-demo-alu-hi: #e1dcd0;
+  --color-demo-alu-lo: #bdb7a8;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --color-text: var(--dark-color-text);
-    --color-background: var(--dark-color-background);
-    --color-surface: var(--dark-color-surface);
-    --color-sidebar: var(--dark-color-sidebar);
-    --shadow-card: 0 0 0 0.5px rgb(255 255 255 / 0.06);
-    --shadow-pop:
-      0 0 0 0.5px rgb(255 255 255 / 0.1), 0 12px 32px -8px rgb(0 0 0 / 0.6);
-    --color-logo-primary: var(--dark-color-logo-primary);
-    --color-warning: var(--dark-color-warning);
-    --color-error: var(--dark-color-error);
-    --color-moss: var(--dark-color-moss);
-    --color-plum: var(--dark-color-plum);
-    --demo-pill-shadow: var(--dark-demo-pill-shadow);
-    --color-demo-window: var(--dark-color-demo-window);
-    --color-demo-lid: var(--dark-color-demo-lid);
-    --color-demo-alu-hi: var(--dark-color-demo-alu-hi);
-    --color-demo-alu-lo: var(--dark-color-demo-alu-lo);
-    --demo-wallpaper: var(--dark-demo-wallpaper);
-    --color-wordmark: var(--dark-color-wordmark);
-    --color-wordmark-stroke: var(--dark-color-wordmark-stroke);
-    --color-mascot-line: var(--dark-color-mascot-line);
-    --color-moss-wash: var(--dark-color-moss-wash);
-    --color-warning-wash: var(--dark-color-warning-wash);
-    --color-error-wash: var(--dark-color-error-wash);
+  :root:not([data-theme="light"]) {
+    --color-text: #efece4;
+    --color-background: #1b1a18;
+    --color-surface: #252421;
+    --color-sidebar: #141312;
+    --color-ink-2: #b5afa2;
+    --color-ink-3: #989285;
+    --color-line-strong: #6d685e;
+    --color-line: #383630;
+    --color-wash: #302e2a;
+    --color-key: #35332e;
+    --color-key-lip: #0e0d0c;
+    --color-well: #121110;
+    --color-control: #efece4;
+    --color-control-ink: #1b1a18;
+    --color-focus: #efece4;
+    --color-signal: #ff6229;
+    --color-signal-text: #ff8456;
+    --color-ok: #6cc08b;
+    --color-warning: #efb14a;
+    --color-error: #ff8073;
+    --color-ok-wash: #223227;
+    --color-warning-wash: #3a2f18;
+    --color-error-wash: #402420;
+    --color-demo-window: #252421;
+    --shadow-panel: 0 0 0 1px var(--color-line);
+    --shadow-key:
+      0 0 0 1px #4b4840, 0 2px 0 1px var(--color-key-lip),
+      inset 0 1px 0 rgb(255 255 255 / 0.08);
+    --shadow-key-down:
+      0 0 0 1px #4b4840, 0 0 0 1px var(--color-key-lip),
+      inset 0 1px 3px rgb(0 0 0 / 0.55);
+    --shadow-well: 0 0 0 1px #4b4840, inset 0 1px 2px rgb(0 0 0 / 0.6);
+    --shadow-pop: 0 0 0 1px #4b4840, 0 14px 32px -10px rgb(0 0 0 / 0.7);
+    --demo-wallpaper: linear-gradient(180deg, #2f2d29, #1b1a18);
+    --color-demo-lid: #0d0c0b;
+    --color-demo-alu-hi: #4a473f;
+    --color-demo-alu-lo: #2f2d28;
   }
 }
 
-/*
- * Explicit theme override, driven by the `theme` setting via
- * `document.documentElement.dataset.theme`. When set, the higher-specificity
- * attribute selectors win over the `prefers-color-scheme` media query above,
- * so a user can keep Handy light or dark regardless of the OS setting.
- * `system` (or no attribute) leaves the OS in charge.
- *
- * Lives here (not in App.css) so every window that imports the shared palette —
- * the settings window and the recording overlay alike — honours the override.
- */
-:root[data-theme="light"] {
-  --color-text: var(--light-color-text);
-  --color-background: var(--light-color-background);
-  --color-surface: var(--light-color-surface);
-  --color-sidebar: var(--light-color-sidebar);
-  --shadow-card: 0 0 0 0.5px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.04);
-  --shadow-pop:
-    0 0 0 0.5px rgb(0 0 0 / 0.08), 0 8px 24px -6px rgb(0 0 0 / 0.18),
-    0 2px 6px rgb(0 0 0 / 0.06);
-  --color-logo-primary: var(--light-color-logo-primary);
-  --color-warning: var(--light-color-warning);
-  --color-error: var(--light-color-error);
-  --color-moss: var(--light-color-moss);
-  --color-plum: var(--light-color-plum);
-  --demo-pill-shadow: var(--light-demo-pill-shadow);
-  --color-demo-window: var(--light-color-demo-window);
-  --color-demo-lid: var(--light-color-demo-lid);
-  --color-demo-alu-hi: var(--light-color-demo-alu-hi);
-  --color-demo-alu-lo: var(--light-color-demo-alu-lo);
-  --demo-wallpaper: var(--light-demo-wallpaper);
-  --color-wordmark: var(--light-color-wordmark);
-  --color-wordmark-stroke: var(--light-color-wordmark-stroke);
-  --color-mascot-line: var(--light-color-mascot-line);
-  --color-moss-wash: var(--light-color-moss-wash);
-  --color-warning-wash: var(--light-color-warning-wash);
-  --color-error-wash: var(--light-color-error-wash);
-}
-
 :root[data-theme="dark"] {
-  --color-text: var(--dark-color-text);
-  --color-background: var(--dark-color-background);
-  --color-surface: var(--dark-color-surface);
-  --color-sidebar: var(--dark-color-sidebar);
-  --shadow-card: 0 0 0 0.5px rgb(255 255 255 / 0.06);
-  --shadow-pop:
-    0 0 0 0.5px rgb(255 255 255 / 0.1), 0 12px 32px -8px rgb(0 0 0 / 0.6);
-  --color-logo-primary: var(--dark-color-logo-primary);
-  --color-warning: var(--dark-color-warning);
-  --color-error: var(--dark-color-error);
-  --color-moss: var(--dark-color-moss);
-  --color-plum: var(--dark-color-plum);
-  --demo-pill-shadow: var(--dark-demo-pill-shadow);
-  --color-demo-window: var(--dark-color-demo-window);
-  --color-demo-lid: var(--dark-color-demo-lid);
-  --color-demo-alu-hi: var(--dark-color-demo-alu-hi);
-  --color-demo-alu-lo: var(--dark-color-demo-alu-lo);
-  --demo-wallpaper: var(--dark-demo-wallpaper);
-  --color-wordmark: var(--dark-color-wordmark);
-  --color-wordmark-stroke: var(--dark-color-wordmark-stroke);
-  --color-mascot-line: var(--dark-color-mascot-line);
-  --color-moss-wash: var(--dark-color-moss-wash);
-  --color-warning-wash: var(--dark-color-warning-wash);
-  --color-error-wash: var(--dark-color-error-wash);
+  --color-text: #efece4;
+  --color-background: #1b1a18;
+  --color-surface: #252421;
+  --color-sidebar: #141312;
+  --color-ink-2: #b5afa2;
+  --color-ink-3: #989285;
+  --color-line-strong: #6d685e;
+  --color-line: #383630;
+  --color-wash: #302e2a;
+  --color-key: #35332e;
+  --color-key-lip: #0e0d0c;
+  --color-well: #121110;
+  --color-control: #efece4;
+  --color-control-ink: #1b1a18;
+  --color-focus: #efece4;
+  --color-signal: #ff6229;
+  --color-signal-text: #ff8456;
+  --color-ok: #6cc08b;
+  --color-warning: #efb14a;
+  --color-error: #ff8073;
+  --color-ok-wash: #223227;
+  --color-warning-wash: #3a2f18;
+  --color-error-wash: #402420;
+  --color-demo-window: #252421;
+  --shadow-panel: 0 0 0 1px var(--color-line);
+  --shadow-key:
+    0 0 0 1px #4b4840, 0 2px 0 1px var(--color-key-lip),
+    inset 0 1px 0 rgb(255 255 255 / 0.08);
+  --shadow-key-down:
+    0 0 0 1px #4b4840, 0 0 0 1px var(--color-key-lip),
+    inset 0 1px 3px rgb(0 0 0 / 0.55);
+  --shadow-well: 0 0 0 1px #4b4840, inset 0 1px 2px rgb(0 0 0 / 0.6);
+  --shadow-pop: 0 0 0 1px #4b4840, 0 14px 32px -10px rgb(0 0 0 / 0.7);
+  --demo-wallpaper: linear-gradient(180deg, #2f2d29, #1b1a18);
+  --color-demo-lid: #0d0c0b;
+  --color-demo-alu-hi: #4a473f;
+  --color-demo-alu-lo: #2f2d28;
 }

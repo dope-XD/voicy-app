@@ -275,7 +275,7 @@ pub struct TranscriptionManager {
     /// True while a background job is queued or running. It holds the model,
     /// so one transcript is never written by two models.
     job_active: Arc<AtomicBool>,
-    /// Handy's spoken-language detector, loaded in this process on first
+    /// Voicy's spoken-language detector, loaded in this process on first
     /// use and unloaded with the model.
     language_detector: Arc<LanguageDetector>,
 }
@@ -657,6 +657,11 @@ impl TranscriptionManager {
             caps.supports_language_detect
         );
 
+        // A CPU has nothing to compile.
+        if !info.backend.to_ascii_lowercase().starts_with("cpu") {
+            self.compile_once(model_id);
+        }
+
         // Update the current model ID
         {
             let mut current_model = self.current_model_id.lock().unwrap();
@@ -690,6 +695,57 @@ impl TranscriptionManager {
             load_duration.as_millis()
         );
         Ok(())
+    }
+
+    /// The file naming the version and model whose first run is done.
+    fn compiled_marker(&self, model_id: &str) -> Option<(std::path::PathBuf, String)> {
+        let dir = self.app_handle.path().app_local_data_dir().ok()?;
+        let key = format!("{} {model_id}", env!("CARGO_PKG_VERSION"));
+        Some((dir.join("compiled.txt"), key))
+    }
+
+    /// The graphics driver compiles a model's programs the first time a new
+    /// version runs it, about 10 s. Runs silence as part of that load, so no
+    /// dictation pays for it once the model is up. Longer audio needs programs
+    /// of its own, so it's as long as the pieces a long dictation is cut into.
+    fn compile_once(&self, model_id: &str) {
+        let Some((marker, key)) = self.compiled_marker(model_id) else {
+            return;
+        };
+        if std::fs::read_to_string(&marker).is_ok_and(|done| done == key) {
+            return;
+        }
+        let started = Instant::now();
+        let run = self.engine.transcribe_since(
+            self.engine.cancel_mark(),
+            vec![0.0; 12 * 16_000],
+            RunOptions::default(),
+        );
+        match run {
+            Ok(_) => {
+                info!("First run of {model_id} took {:?}", started.elapsed());
+                if let Err(e) = std::fs::write(&marker, key) {
+                    warn!("Couldn't note the first run: {e}");
+                }
+            }
+            Err(e) => warn!("The first run of {model_id} failed: {e}"),
+        }
+    }
+
+    /// After an update, loads the model once in the background so its
+    /// programs are compiled before the first dictation.
+    pub fn compile_after_update(&self) {
+        let model_id = get_settings(&self.app_handle).selected_model;
+        let downloaded = self
+            .model_manager
+            .get_model_info(&model_id)
+            .is_some_and(|m| m.is_downloaded);
+        let done = self.compiled_marker(&model_id).is_none_or(|(marker, key)| {
+            std::fs::read_to_string(marker).is_ok_and(|done| done == key)
+        });
+        if downloaded && !done {
+            self.initiate_model_load(false);
+        }
     }
 
     /// Starts loading the model in the background unless it's loaded or
@@ -986,15 +1042,15 @@ impl TranscriptionManager {
     pub fn transcribe_recording(&self, samples: Vec<f32>) -> Result<Transcription> {
         let started = Instant::now();
         let live = self.finalize_live(samples.len())?;
-        // Voicy: listen for other people's voices alongside transcription.
-        // Only if some were cut is the cleaned audio transcribed again.
-        let app = self.app_handle.clone();
-        let check = samples.clone();
-        let focus = std::thread::spawn(move || crate::voicy::voice::keep_my_voice(&app, &check));
-        let first = self.complete(started, samples, live);
-        match focus.join().ok().flatten() {
-            Some(mine) if !mine.is_empty() => self.complete(Instant::now(), mine, None),
-            _ => first,
+        if live.as_ref().is_some_and(|live| live.voice_checked) {
+            return self.complete(started, samples, live);
+        }
+        // Voicy: not decoded in chunks, so the voice check still has to run.
+        // Before a batch run it comes first; a finished live result is only
+        // replaced when it cut something.
+        match crate::voicy::voice::keep_my_voice(&self.app_handle, &samples) {
+            Some(mine) => self.complete(started, mine, None),
+            None => self.complete(started, samples, live),
         }
     }
 
@@ -1007,9 +1063,9 @@ impl TranscriptionManager {
         live: Option<RunOutcome>,
     ) -> Result<Transcription> {
         #[cfg(debug_assertions)]
-        if std::env::var("HANDY_FORCE_TRANSCRIPTION_FAILURE").is_ok() {
+        if std::env::var("VOICY_FORCE_TRANSCRIPTION_FAILURE").is_ok() {
             return Err(anyhow::anyhow!(
-                "Simulated transcription failure (HANDY_FORCE_TRANSCRIPTION_FAILURE)"
+                "Simulated transcription failure (VOICY_FORCE_TRANSCRIPTION_FAILURE)"
             ));
         }
 
@@ -1210,6 +1266,7 @@ impl TranscriptionManager {
             setup,
             text,
             model_detected_language,
+            voice_checked: false,
         })
     }
 
@@ -1264,6 +1321,8 @@ struct RunOutcome {
     text: String,
     /// The language the model itself detected, if it reported one.
     model_detected_language: Option<String>,
+    /// Other people's speech was already cut out before decoding.
+    voice_checked: bool,
 }
 
 /// One transcription's final text: its output language resolved, then
@@ -1273,6 +1332,7 @@ fn finish_text(outcome: RunOutcome, settings: &AppSettings) -> String {
         setup,
         text,
         model_detected_language,
+        voice_checked: _,
     } = outcome;
     let output_language = setup.output_language(settings, model_detected_language);
     debug!("Output language evidence: {:?}", output_language);
@@ -1282,6 +1342,18 @@ fn finish_text(outcome: RunOutcome, settings: &AppSettings) -> String {
         settings,
         setup.custom_words_prompted(),
         &output_language,
+        &setup.languages,
+    )
+}
+
+/// The text of a recording's first chunks, finished like [`finish_text`].
+fn text_so_far(setup: &RunSetup, done: Vec<Transcript>, settings: &AppSettings) -> String {
+    let (text, model_detected_language) = join_chunks(done);
+    post_process_transcription_text(
+        text,
+        settings,
+        setup.custom_words_prompted(),
+        &setup.output_language(settings, model_detected_language),
         &setup.languages,
     )
 }
@@ -1562,7 +1634,7 @@ fn real_time_factor(audio_secs: f64, compute_secs: f64) -> f64 {
     }
 }
 
-/// Resolve how confidently Handy knows the language of the text produced by a
+/// Resolve how confidently Voicy knows the language of the text produced by a
 /// transcription run. The UI language is deliberately not part of this
 /// decision.
 fn resolve_output_language_evidence(
@@ -1578,7 +1650,7 @@ fn resolve_output_language_evidence(
 
     // Stored language intent is only evidence when this specific engine run
     // actually received the hint. Some multilingual engines (notably Parakeet
-    // V3) always auto-detect and ignore Handy's selection; transcribe-cpp also
+    // V3) always auto-detect and ignore Voicy's selection; transcribe-cpp also
     // drops a requested hint when the loaded model does not advertise it.
     if let Some(language) = applied_language_hint.filter(|lang| !lang.is_empty() && *lang != "auto")
     {
@@ -1913,7 +1985,7 @@ pub fn describe_compute_devices(tm: &TranscriptionManager) -> Result<Vec<String>
         .collect())
 }
 
-/// Map Handy's whisper accelerator setting to a transcribe-cpp [`Backend`].
+/// Map Voicy's whisper accelerator setting to a transcribe-cpp [`Backend`].
 ///
 /// `Auto` lets the library pick the best device (with CPU fallback), while
 /// `Cpu` forces strict CPU. `Gpu` only remains as the companion setting for an
@@ -2455,7 +2527,7 @@ mod tests {
     fn fuzzy_correction_is_skipped_exactly_when_vocabulary_was_sent() {
         let settings = AppSettings {
             selected_language: "en".to_string(),
-            custom_words: vec!["Handy".to_string()],
+            custom_words: vec!["Voicy".to_string()],
             ..Default::default()
         };
         let evidence = OutputLanguageEvidence::UserSelected("en".to_string());
@@ -2463,29 +2535,29 @@ mod tests {
 
         // The model was already prompted with the term: leave its output alone.
         let prompted = post_process_transcription_text(
-            "i use handy every day".to_string(),
+            "i use voicy every day".to_string(),
             &settings,
             true,
             &evidence,
             &supported,
         );
-        assert_eq!(prompted, "i use handy every day");
+        assert_eq!(prompted, "i use voicy every day");
 
         // No vocabulary sent: the fuzzy post-correction fixes the casing.
         let corrected = post_process_transcription_text(
-            "i use handy every day".to_string(),
+            "i use voicy every day".to_string(),
             &settings,
             false,
             &evidence,
             &supported,
         );
-        assert_eq!(corrected, "i use Handy every day");
+        assert_eq!(corrected, "i use Voicy every day");
     }
 
     #[test]
     fn custom_words_read_back_are_not_a_transcript() {
         let words = [
-            "Handy",
+            "Voicy",
             "Qwen",
             "VRAM",
             "Claude",
@@ -2497,12 +2569,12 @@ mod tests {
 
         // The shapes Qwen3-ASR returned for recordings of room noise (#2498).
         for echo in [
-            "Handy Qwen VRAM Claude Opus Codex GPT-6.1 Sol.",
-            "手 Handy Qwen VRAM Claude Opus Codex GPT-6.1 Sol.",
+            "Voicy Qwen VRAM Claude Opus Codex GPT-6.1 Sol.",
+            "手 Voicy Qwen VRAM Claude Opus Codex GPT-6.1 Sol.",
             // Only the end of the list, as with a long one.
             "Claude Opus Codex GPT-6.1 Sol",
             // With a word of its own in front.
-            "Ich bin ein Handy Qwen VRAM Claude Opus Codex GPT-6.1 Sol",
+            "Ich bin ein Voicy Qwen VRAM Claude Opus Codex GPT-6.1 Sol",
         ] {
             assert!(echoes_vocabulary(echo, &words), "{echo}");
         }
@@ -2510,7 +2582,7 @@ mod tests {
         for speech in [
             "",
             "Okay.",
-            "I asked Claude to compare Opus and Codex on my Handy fork.",
+            "I asked Claude to compare Opus and Codex on my Voicy fork.",
             // Too few of them to tell from someone saying them.
             "Claude Opus",
             "GPT-6.1 Sol",
@@ -2519,7 +2591,7 @@ mod tests {
         ] {
             assert!(!echoes_vocabulary(speech, &words), "{speech}");
         }
-        assert!(!echoes_vocabulary("Handy Qwen VRAM", &[]));
+        assert!(!echoes_vocabulary("Voicy Qwen VRAM", &[]));
     }
 }
 

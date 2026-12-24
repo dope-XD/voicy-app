@@ -3,15 +3,19 @@ import { useTranslation } from "react-i18next";
 import { listen } from "@tauri-apps/api/event";
 import { commands, type LearningStats } from "@/bindings";
 import { Switch } from "../ui/Switch";
+import { Counter } from "../deck";
 import { Button } from "../ui/Button";
 import { Group, Row, useVoicyConfig } from "./ui";
 
-const Stat: React.FC<{ value: string; label: string }> = ({ value, label }) => (
-  <div className="flex-1 rounded-[14px] bg-surface shadow-[var(--shadow-card)] px-5 py-4">
-    <div className="font-display text-[26px] leading-8 font-semibold tracking-[-0.02em] tabular-nums">
-      {value}
-    </div>
-    <div className="mt-1 text-[12px] text-ink-2">{label}</div>
+const Reading: React.FC<{ value: number; label: string }> = ({
+  value,
+  label,
+}) => (
+  <div>
+    <dt className="text-[12.5px] leading-4 text-deck-dim">{label}</dt>
+    <dd className="mt-2">
+      <Counter value={String(value)} digits={3} />
+    </dd>
   </div>
 );
 
@@ -46,24 +50,24 @@ export const LearningPage: React.FC = () => {
 
   return (
     <div className="w-full max-w-3xl flex flex-col gap-7">
-      <p className="-mt-2 text-[13px] leading-5 text-ink-2">
+      <p className="-mt-3 text-[13.5px] leading-5 text-ink-2">
         {t("voicy.learning.intro")}
       </p>
 
-      <section className="flex gap-3">
-        <Stat
-          value={nf.format(stats.words_learned)}
+      <dl className="-mt-2 flex flex-wrap justify-between gap-x-8 gap-y-4 rounded-panel bg-deck px-5 pb-[18px] pt-4 shadow-[inset_0_1px_0_rgb(255_255_255/0.07),0_0_0_1px_var(--color-deck-line)]">
+        <Reading
+          value={stats.words_learned}
           label={t("voicy.learning.stats.learned")}
         />
-        <Stat
-          value={nf.format(stats.corrections_seen)}
+        <Reading
+          value={stats.corrections_seen}
           label={t("voicy.learning.stats.corrections")}
         />
-        <Stat
-          value={nf.format(stats.apps_with_habits)}
+        <Reading
+          value={stats.apps_with_habits}
           label={t("voicy.learning.stats.apps")}
         />
-      </section>
+      </dl>
 
       <Group title={t("voicy.learning.how")}>
         <Row
@@ -93,22 +97,22 @@ export const LearningPage: React.FC = () => {
         footer={t("voicy.learning.usageFooter")}
       >
         <Row label={t("voicy.learning.dictations")}>
-          <span className="text-[13px] tabular-nums text-ink-2">
+          <span className="text-[13.5px] tabular-nums text-text">
             {nf.format(stats.dictations)}
           </span>
         </Row>
         <Row label={t("voicy.learning.words")}>
-          <span className="text-[13px] tabular-nums text-ink-2">
+          <span className="text-[13.5px] tabular-nums text-text">
             {nf.format(stats.words)}
           </span>
         </Row>
         <Row label={t("voicy.learning.aiShare")}>
-          <span className="text-[13px] tabular-nums text-ink-2">
+          <span className="text-[13.5px] tabular-nums text-text">
             {aiShare}%
           </span>
         </Row>
         <Row label={t("voicy.learning.pending")}>
-          <span className="text-[13px] tabular-nums text-ink-2">
+          <span className="text-[13.5px] tabular-nums text-text">
             {nf.format(stats.pending_words)}
           </span>
         </Row>

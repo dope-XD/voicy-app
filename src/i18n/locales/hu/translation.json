@@ -10,16 +10,29 @@
     "secureInputWarning": "⚠ A Biztonságos bevitel letiltotta a billentyűparancsokat",
     "language": "Nyelv",
     "autoLanguage": "Automatikus",
-    "otherLanguages": "További nyelvek"
+    "otherLanguages": "További nyelvek",
+    "updated": "A Voicy frissült",
+    "updatedBody": "Most a(z) {version} verziót használja."
   },
   "sidebar": {
-    "general": "Általános",
+    "general": "Beállítások",
     "models": "Modellek",
     "advanced": "Speciális",
     "postProcessing": "Utófeldolgozás",
     "history": "Előzmények",
     "debug": "Hibakeresés",
-    "about": "Névjegy"
+    "about": "Névjegy",
+    "home": "Kezdőlap",
+    "navigation": "Navigáció",
+    "holdToTalk": "Tartsa nyomva, és diktáljon bárhová",
+    "notes": "Jegyzetek",
+    "dictionary": "Szótár",
+    "style": "Stílus",
+    "learning": "Tanulás",
+    "focusMode": "Fókusz mód",
+    "focusModeHint": "Nyugodtabb, ADHD-barát",
+    "moreSettings": "További beállítások",
+    "fewerSettings": "Kevesebb beállítás"
   },
   "onboarding": {
     "customModelDescription": "Hivatalosan nem támogatott",
@@ -80,12 +93,12 @@
       "openSettings": "Beállítások megnyitása",
       "allowed": "Engedélyezve",
       "waiting": "Várakozás",
-      "turnOnMac": "Kapcsold be a Handyt a Rendszerbeállításokban, majd gyere vissza ide.",
+      "turnOnMac": "Kapcsold be a Voicyt a Rendszerbeállításokban, majd gyere vissza ide.",
       "turnOnWindows": "Kapcsold be a mikrofonhozzáférést a Windows beállításaiban, majd gyere vissza ide.",
       "hintBoth": "A folytatáshoz engedélyezd mindkettőt",
       "hintMicrophone": "A folytatáshoz engedélyezd a mikrofont",
       "welcomeBack": "Üdv újra! Ott folytatjuk, ahol abbahagytad.",
-      "relaunch": "Ezután sem reagál a billentyűparancs? <relaunch>Indítsd újra a Handyt</relaunch>, és pontosan ide térsz vissza."
+      "relaunch": "Ezután sem reagál a billentyűparancs? <relaunch>Indítsd újra a Voicyt</relaunch>, és pontosan ide térsz vissza."
     },
     "shell": {
       "back": "Vissza",
@@ -170,7 +183,7 @@
     },
     "try": {
       "title": "Próbáld ki!",
-      "subtitle": "A Voicy ott van a sarokban, és végigvezet rajta",
+      "subtitle": "A Voicy a sarokban ül, és lépésről lépésre végigvezeti",
       "noteLabel": "Jegyzet",
       "placeholder": "Új jegyzet",
       "hold": "Tartsd lenyomva: <keys/>, és beszélj.",
@@ -179,12 +192,10 @@
       "tapAgain": "Koppints újra: <keys/>, ha végeztél.",
       "watch": "Figyeld a jegyzetet.",
       "changeKeys": "Billentyűparancs módosítása: {{keys}}",
-      "doneHold": "Pacsi! Ez volt a nyomva tartás.",
+      "doneHold": "Ez volt a nyomva tartás.",
       "doneHoldNext": "Jöhet a kézmentes mód.",
-      "doneTap": "Csapj bele! Ez volt a koppintás.",
+      "doneTap": "Ez volt a koppintás.",
       "doneTapNext": "Most próbáld nyomva tartani beszéd közben.",
-      "giveFive": "Megy ez! Adj egy pacsit!",
-      "highFive": "Pacsi!",
       "slowLine": "{{name}} ezen a számítógépen {{wait}} alatt végzett. <faster>Próbálj gyorsabb modellt</faster>",
       "nothingTyped": "Hmm, nem jelent meg semmi.",
       "nothingTypedSub": "Előbb kattints a jegyzetbe, aztán próbáld újra.",
@@ -194,14 +205,14 @@
       "noWordsSub": "Próbáld újra, és mondj egy egész mondatot.",
       "finish": "Befejezés",
       "skip": "Kihagyás",
-      "seconds": "{{value}} mp"
+      "seconds": "{{value}} mp",
+      "gotIt": "Megy ez."
     },
     "done": {
       "title": "Minden kész",
       "subMac": "A Voicy mostantól a menüsorban van. Bármelyik alkalmazásban tartsd lenyomva vagy koppints: <keys/>, és beszélj.",
       "subTray": "A Voicy mostantól a tálcán van. Bármelyik alkalmazásban tartsd lenyomva vagy koppints: <keys/>, és beszélj.",
       "hint": "Ezeket később módosíthatod a Beállításokban",
-      "highFiveLabel": "Pacsi",
       "atLogin": "A Voicy indítása bejelentkezéskor",
       "finish": "Kész",
       "panel": {
@@ -328,7 +339,7 @@
       "title": "{{model}} beállításai"
     },
     "general": {
-      "title": "Általános",
+      "title": "Billentyűparancsok",
       "shortcut": {
         "title": "Voicy billentyűparancsok",
         "description": "Állítsd be a billentyűparancsokat, amelyek elindítják a beszédfelvételt és az átírást",
@@ -338,8 +349,8 @@
         "pressKeys": "Nyomd meg a billentyűket...",
         "bindings": {
           "transcribe": {
-            "name": "Átírás billentyűparancsa",
-            "description": "Billentyűparancs a hangod rögzítéséhez és átírásához."
+            "name": "Nyomva tartva beszéd",
+            "description": "Tartsa nyomva a diktáláshoz, engedje el a beillesztéshez. Egy koppintás után addig veszi fel, amíg újra nem koppint."
           },
           "cancel": {
             "name": "Megszakítás billentyűparancsa",
@@ -348,6 +359,18 @@
           "transcribe_with_post_process": {
             "name": "Utófeldolgozás billentyűparancsa",
             "description": "Opcionális: külön billentyűparancs, amely az átiratra mindig AI-alapú utófeldolgozást alkalmaz."
+          },
+          "hands_free": {
+            "name": "Kéz nélkül",
+            "description": "Olyan felvételt indít, amely az elengedés után is folytatódik. A leállításhoz nyomja meg a beszédgombot vagy újra ezt."
+          },
+          "paste_last": {
+            "name": "Utolsó átirat beillesztése",
+            "description": "Újra beilleszti a legutóbbi átiratot oda, ahol a kurzor áll."
+          },
+          "command_mode": {
+            "name": "Parancs mód",
+            "description": "Jelöljön ki szöveget, tartsa ezt nyomva, és mondja el, mi történjen vele: „legyen hivatalos”, „fordítsd le hindire”. Ha nincs kijelölés, a Voicy megírja, amit kér."
           }
         },
         "errors": {
@@ -399,7 +422,7 @@
         "fits": "A nyelveidhez",
         "untested": "Nem tesztelt"
       },
-      "untestedNote": "Nem teszteltük őket a Handyvel. Lassabbak lehetnek, vagy több hibát véthetnek.",
+      "untestedNote": "Nem teszteltük őket a Voicyvel. Lassabbak lehetnek, vagy több hibát véthetnek.",
       "untestedHidden_one": "Még {{count}} modell nincs diktálásra hangolva. Kereséssel megtalálod.",
       "untestedHidden_other": "Még {{count}} modell nincs diktálásra hangolva. Kereséssel megtalálod őket.",
       "emptyYours": "Még nincs modell. Válassz egyet lent: letöltődik, majd a Voicy használja.",
@@ -423,14 +446,14 @@
         "marks": "? még nem mértük. – nem érti az adott nyelvet."
       },
       "retiredNotice": {
-        "title": "A régi modellek már nem működnek a Handyvel",
+        "title": "A régi modellek már nem működnek a Voicyvel",
         "description": "{{size}} helyet foglalnak a számítógépeden.",
         "delete": "Modellek törlése",
         "deleteFailed": "Néhány régi modellt nem sikerült törölni. A részleteket a naplóban találod."
       },
       "rescan": {
         "label": "Újrakeresés",
-        "tooltip": "A modellek mappájába vagy a Hugging Face gyorsítótárába a Handyn kívül hozzáadott modellek keresése"
+        "tooltip": "A modellek mappájába vagy a Hugging Face gyorsítótárába a Voicyn kívül hozzáadott modellek keresése"
       }
     },
     "languages": {
@@ -716,7 +739,12 @@
       "showMore": "Több megjelenítése",
       "showLess": "Kevesebb megjelenítése",
       "dropTitle": "Engedd el az átíráshoz",
-      "dropDescription": "Megjelenik az Előzményekben."
+      "dropDescription": "Megjelenik az Előzményekben.",
+      "voicyIntro": "Minden, amit diktált, a legújabbal az élen.",
+      "showSpoken": "Az elmondott szöveg megjelenítése",
+      "showEdited": "A szerkesztett szöveg megjelenítése",
+      "listen": "Meghallgatás",
+      "hidePlayer": "Lejátszó elrejtése"
     },
     "debug": {
       "title": "Hibakeresés",
@@ -742,7 +770,7 @@
       "updateChecks": {
         "label": "Frissítések keresése",
         "description": "A Voicy új verzióinak automatikus keresése",
-        "lockedDescription": "A rendszerkonfiguráció letiltotta (HANDY_DISABLE_UPDATER)"
+        "lockedDescription": "A rendszerkonfiguráció letiltotta (VOICY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
         "title": "Újdonságok előnézete",
@@ -775,7 +803,12 @@
       },
       "soundTheme": {
         "label": "Hangtéma",
-        "description": "Válassz hangtémát a felvétel indítási és leállítási hangjelzéséhez"
+        "description": "Válassz hangtémát a felvétel indítási és leállítási hangjelzéséhez",
+        "deck": "Kazettás deck",
+        "marimba": "Marimba",
+        "pop": "Pukk",
+        "custom": "Egyéni",
+        "play": "Mindkét hang lejátszása"
       },
       "wordCorrectionThreshold": {
         "title": "Szójavítási küszöb",
@@ -847,7 +880,7 @@
       },
       "keyboardDiagnostic": {
         "title": "Billentyűzet-diagnosztika",
-        "description": "Ellenőrzi, eljutnak-e a billentyűesemények a Handyhez. Csak az események számát rögzíti, soha azt, hogy mely billentyűket nyomod meg.",
+        "description": "Ellenőrzi, eljutnak-e a billentyűesemények a Voicyhez. Csak az események számát rögzíti, soha azt, hogy mely billentyűket nyomod meg.",
         "run": "10 mp-es diagnosztika futtatása",
         "running": "Figyelés… nyomd meg néhányszor a billentyűparancsodat (pl. Option+Space)",
         "secureInputLabel": "Biztonságos bevitel",
@@ -861,7 +894,7 @@
         "mouse": "Egér",
         "verdictBlocked": "A Biztonságos bevitel blokkolja a billentyűeseményeket, a billentyűparancsok nem működhetnek, amíg ez meg nem oldódik.",
         "verdictSuspicious": "Módosítóesemények érkeztek, de billentyűesemények nem: valami elnyeli a billentyűket, bár a Biztonságos bevitel kikapcsoltnak jelzi magát. Jelezd ezt a GitHubon.",
-        "verdictOk": "A billentyűesemények rendesen eljutnak a Handyhez.",
+        "verdictOk": "A billentyűesemények rendesen eljutnak a Voicyhez.",
         "verdictNoEvents": "Nem érkezett esemény. Nyomtál meg billentyűket a teszt alatt?",
         "failed": "A diagnosztika sikertelen: {{error}}"
       }
@@ -882,13 +915,8 @@
       },
       "sourceCode": {
         "title": "Forráskód",
-        "description": "A forráskód megtekintése és közreműködés",
+        "description": "A Voicy kódja és kiadási előzményei",
         "button": "Megtekintés a GitHubon"
-      },
-      "supportDevelopment": {
-        "title": "A fejlesztés támogatása",
-        "description": "Segíts, hogy tovább építhessük a Handyt",
-        "button": "Adományozás"
       },
       "acknowledgments": {
         "title": "Köszönetnyilvánítás",
@@ -897,7 +925,28 @@
           "description": "Nagy teljesítményű tenzorkönyvtár gépi tanulási modellek eszközön történő futtatásához",
           "details": "A Voicy helyi beszédfelismerése a transcribe.cpp-re és a ggml-re épül. Köszönet Georgi Gerganov és a közreműködők csodálatos munkájáért."
         }
+      },
+      "licences": {
+        "title": "Licencek",
+        "description": "A nyílt forráskódú munkák, amelyekre a Voicy épül, minden licenc teljes szövegével",
+        "button": "Licencek megtekintése",
+        "search": "Csomagok keresése"
       }
+    },
+    "hindiScript": {
+      "title": "A hindi írásmódja",
+      "description": "Így írja le a Voicy a kimondott hindit. A hinglish latin betűket használ, ahogy a legtöbben csevegésben írják.",
+      "options": {
+        "hinglish": "Hinglish",
+        "devanagari": "Dévanágari"
+      }
+    },
+    "page": {
+      "general": "Általános",
+      "search": "Keresés a beállításokban",
+      "clearSearch": "Keresés törlése",
+      "noResults": "Nincs ilyen beállítás",
+      "noResultsHint": "Próbálja kevesebb szóval, vagy annak a nevével, amit módosítana."
     }
   },
   "footer": {
@@ -994,5 +1043,218 @@
     "learnMore": "Megoldás",
     "recorderBlocked": "Most nem lehet billentyűparancsot rögzíteni: a macOS Biztonságos bevitele blokkolja a billentyűeseményeket. Előbb szüntesd meg a Biztonságos bevitel okozta problémát.",
     "dismiss": "Elrejtés"
+  },
+  "home": {
+    "greeting": {
+      "morning": "Jó reggelt",
+      "afternoon": "Jó napot",
+      "evening": "Jó estét",
+      "night": "Még ilyenkor is dolgozik"
+    },
+    "subtitleBefore": "Nyomva tartás",
+    "subtitleAfter": "bármelyik alkalmazásban, és csak beszéljen.",
+    "stats": {
+      "words": "Szavak ezen a héten",
+      "dictations": "Diktálások ezen a héten",
+      "saved": "Megtakarítás a gépeléshez képest"
+    },
+    "minutes_one": "{{count}} perc",
+    "minutes_other": "{{count}} perc",
+    "hours_one": "{{count}} óra",
+    "hours_other": "{{count}} óra",
+    "keys": {
+      "pushToTalk": "Nyomva tartva beszéd",
+      "handsFree": "Kéz nélkül",
+      "pasteLast": "Utolsó átirat beillesztése",
+      "cancel": "Mégse",
+      "command": "Parancs mód"
+    },
+    "recent": "Legutóbbiak",
+    "justNow": "Épp most",
+    "copy": "Másolás",
+    "empty": {
+      "title": "Még nincs diktálás",
+      "body": "Tegye a kurzort bárhová, tartsa nyomva a billentyűparancsot, és beszéljen. A szavak pont oda kerülnek, ahol gépel."
+    },
+    "setup": {
+      "title": "A Voicy előkészítése",
+      "body": "A(z) {{model}} letöltése folyik; ez a beszédmodell illik legjobban ehhez a géphez. Közben nyugodtan dolgozhat.",
+      "size": "{{done}} / {{total}} MB"
+    },
+    "copied": "Másolva",
+    "focus": {
+      "holdToTalk": "Tartsa nyomva, és beszéljen",
+      "howItWorks": "Beszéljen, majd engedje el. A szavak a kurzornál jelennek meg.",
+      "last": "Utolsó diktálás",
+      "wrongPlace": "Rossz helyre került? Illessze be újra:",
+      "saved": "Ezen a héten körülbelül {{time}} gépelést takarított meg.",
+      "allShortcuts": "Összes billentyűparancs",
+      "hideShortcuts": "Billentyűparancsok elrejtése"
+    },
+    "shortcuts": "Billentyűparancsok"
+  },
+  "voicy": {
+    "style": {
+      "byApp": "Szerkesztés alkalmazásonként",
+      "byAppFooter": "A Voicy megnézi, melyik alkalmazásban ír, és ahhoz igazítja a szerkesztést. Az Ön eredeti szavai mindig megmaradnak itt: Előzmények.",
+      "categories": {
+        "personal": "Személyes üzenetek",
+        "work": "Munkahelyi üzenetek",
+        "email": "E-mail",
+        "other": "Minden más",
+        "code": "Kódszerkesztők és terminálok"
+      },
+      "tones": {
+        "formal": "Hivatalos",
+        "casual": "Laza",
+        "veryCasual": "Nagyon laza"
+      },
+      "cleanup": "Rendbetétel",
+      "smartCleanup": "Rendbetétel MI-vel",
+      "smartCleanupHint": "Egy kis helyi modell kijavítja, amit a beszédfelismerés nem tud: az önjavításokat („5-kor, nem, 6-kor”), a kimondott listákat és a csapongást.",
+      "fillers": "Dadogás eltávolítása",
+      "fillersHint": "Az „ez ez” csak „ez” lesz. A szándékos ismétlések, mint a „jaldi jaldi”, megmaradnak.",
+      "voiceCommands": "Formázás hanggal",
+      "voiceCommandsHint": "Mondja: „new line”, „new paragraph”, „comma” vagy „question mark”. Hindiül: „nayi line”, „naya para”.",
+      "ai": {
+        "title": "Helyi MI",
+        "footer": "Az Ön gépén fut az Ollamával. Semmit sem küld el abból, amit mond. A modell két perc pihenés után felszabadítja a memóriát.",
+        "engine": "Ollama",
+        "running_one": "Fut, {{count}} telepített modellel",
+        "running_other": "Fut, {{count}} telepített modellel",
+        "notRunning": "Nem fut. Az okos rendbetételhez és a parancs módhoz szükséges.",
+        "on": "Kész",
+        "off": "Ki",
+        "cleanupModel": "Rendbetevő modell",
+        "cleanupModelHint": "Ide a kicsi és gyors a legjobb.",
+        "commandModel": "A parancs mód modellje",
+        "commandModelHint": "Ide a nagyobb a jobb; csak akkor fut, amikor kéri.",
+        "auto": "Automatikus ({{model}})",
+        "autoNone": "Automatikus",
+        "suggest": "Ha gyorsabb rendbetételt szeretne, amely helyet hagy a beszédmodellnek a GPU-n, adjon hozzá egy kis modellt:",
+        "install": "Telepítse az Ollamát az ollama.com oldalról, majd adjon hozzá egy kis modellt:"
+      },
+      "polish": "Minden diktálás csiszolása",
+      "polishHint": "Helyes írásjelek, nagybetűk és alapvető nyelvtan mindenben, amit mond, kis modellel egy másodpercen belül.",
+      "recognition": "Az Ön hangja",
+      "whisperBoost": "Suttogás erősítése",
+      "whisperBoostHint": "Felerősíti a halk beszédet, így a suttogás vagy a távoli mikrofon is tisztán hallatszik. A normál beszéd változatlan marad.",
+      "voiceFocus": "Összpontosítás a hangomra",
+      "voiceFocusHint": "A Voicy az első néhány diktálásból megtanulja a hangját, majd kivágja a közelben beszélő többieket. Ha egyszerre beszélnek, mindent megtart, és a közelebbi hangot követi.",
+      "voiceFocusRelearn": "A hangom újratanulása",
+      "voiceFocusReset": "Elfelejtve. A Voicy a következő néhány diktálásból újra megtanulja a hangját.",
+      "contextNames": "A képernyőn lévő nevek használata",
+      "contextNamesHint": "Amikor beszélni kezd, a Voicy elolvassa a csevegés vagy az ablak címét és a megválaszolt szöveget, hogy a neveket helyesen írja. Csak abban a pillanatban olvassa, és sosem tárolja.",
+      "grammar": "Nyelvtan",
+      "grammarBest": "Legjobb",
+      "grammarFast": "Leggyorsabb",
+      "grammarBestHint": "Nagyobb helyi modellt használ, amely néhánnyal több nyelvtani hibát vesz észre. Legalább 11 GB-os videokártya kell hozzá; kisebbeken a memórián osztozik a beszédfelismeréssel, és mindent lelassít.",
+      "grammarFastHint": "Szinte azonnali. A gyakori angol hibákat (igeidők, egyeztetés, „since three years”, „I am agree”) előbb beépített szabályok javítják, a többit egy kis helyi modell csiszolja.",
+      "format": {
+        "title": "Formázás",
+        "smart": "Okos formázás",
+        "smartHint": "A Voicy saját modellje elrendezi, amit mond: bekezdések, számozott listák, ha azt mondja, „először… másodszor…”, és e-mailek megszólítással és elköszönéssel.",
+        "layout": "Elrendezés",
+        "standard": "Szokásos",
+        "scannable": "Könnyen átfutható",
+        "standardHint": "Bekezdések úgy, ahogy mondja, listákkal, ha felsorol valamit.",
+        "scannableHint": "Rövid, egy gondolatot tartalmazó bekezdések, és felsorolásjelek, ha három vagy több dolgot említ. Könnyebb átfutni.",
+        "missing": "A Voicy formázómodellje még nincs telepítve, ezért az általános modellt használja. Magától beállítódik, amikor az Ollama fut."
+      },
+      "focus": {
+        "title": "Fókusz mód",
+        "mode": "Fókusz mód",
+        "modeHint": "Nyugodtabb Voicy, az ADHD-t szem előtt tartva: egyszerre egy dolog, semmi nem mozog magától, nincsenek felugró ablakok, és a diktálások könnyen átfuthatók.",
+        "calmMotion": "Nyugodt mozgás",
+        "calmMotionHint": "Az elemek csúszás helyett finoman tűnnek elő, és minden animáció rövid.",
+        "shortSettings": "Kevesebb beállítás",
+        "shortSettingsHint": "Csak azokat a beállításokat mutatja, amelyeket módosítani szoktak. A többi itt van: További beállítások.",
+        "footer": "Minden rész külön kikapcsolható. A Fókusz mód sosem ad hozzá sorozatokat, jelvényeket vagy emlékeztetőket.",
+        "use": "Fókusz mód használata"
+      },
+      "editing": "Szerkesztés",
+      "tone": "Hangnem",
+      "levels": {
+        "title": "Szerkesztési szintek",
+        "none": "Nincs",
+        "light": "Enyhe",
+        "medium": "Közepes",
+        "high": "Erős",
+        "noneHint": "Azt írja, amit mondott.",
+        "lightHint": "Javítja a töltelékszavakat, a nyelvtant, az írásjeleket és a nyelvbotlásokat. A felsorolásból lista lesz.",
+        "mediumHint": "Az ismétléseket is kihúzza, és feszesebbé teszi a döcögős mondatokat.",
+        "highHint": "Rövid, csiszolt szöveggé is átírja. A neveket, számokat, dátumokat és minden „nem”-et és „talán”-t ellenőriz; ha valami hiányzik, a Voicy az Enyhe szintet használja.",
+        "said": "Ön mondja",
+        "types": "A Voicy írja",
+        "noneExample": "um so I think we should we should probably move the demo to Thursday no wait Friday because the client the client is travelling on Thursday",
+        "lightExample": "So I think we should probably move the demo to Friday because the client is travelling on Thursday.",
+        "mediumExample": "I think we should probably move the demo to Friday, because the client is travelling on Thursday.",
+        "highExample": "We should probably move the demo to Friday, as the client is travelling on Thursday."
+      }
+    },
+    "dictionary": {
+      "title": "Szótár",
+      "intro": "Tanítsa meg a Voicynak a szavait. Magától is tanul: javítson ki egy szót, miután a Voicy leírta, és legközelebb helyes lesz.",
+      "tabs": {
+        "replacements": "Javítások",
+        "words": "Szavak",
+        "snippets": "Szövegrészletek"
+      },
+      "add": "Hozzáadás",
+      "remove": "Eltávolítás",
+      "addSnippet": "Szövegrészlet hozzáadása",
+      "wordPlaceholder": "Név, márka vagy szakszó, pl. Deepak",
+      "wordsFooter": "Az itteni szavak segítenek, hogy a beszédmodell már elsőre jól hallja a neveket és szakszavakat.",
+      "wordsEmptyTitle": "Még nincsenek szavak",
+      "wordsEmptyBody": "Adja hozzá a gyakran használt neveket, termékeket és szakszavakat.",
+      "heardPlaceholder": "Ha a Voicy ezt hallja",
+      "writtenPlaceholder": "Így írja",
+      "replacementsFooter": "A megtanult javítások akkor kapcsolnak be, ha kétszer javítja ugyanazt. A nevek azonnal bekapcsolnak.",
+      "replacementsEmptyTitle": "Még nincs mit javítani",
+      "replacementsEmptyBody": "Ha diktálás után kijavít egy szót, a Voicy észreveszi, és itt mutatja.",
+      "learned": "Megtanulva",
+      "waiting": "Ismétlésre vár",
+      "yours": "Ön adta hozzá",
+      "triggerPlaceholder": "Ha azt mondom…  pl. „a címem”",
+      "expansionPlaceholder": "Ezt írja helyette",
+      "snippetsFooter": "Mondja a kifejezést bárhol a diktálásban, és a Voicy a teljes szöveget írja be.",
+      "snippetsEmptyTitle": "Még nincsenek szövegrészletek",
+      "snippetsEmptyBody": "Mentse el a címeket, linkeket, aláírásokat és válaszokat, amelyeket újra meg újra begépel."
+    },
+    "learning": {
+      "intro": "Minél többet használja a Voicyt, annál jobb lesz. Minden javítása egy lecke, amely ezen a gépen marad.",
+      "stats": {
+        "learned": "Megtanult szavak",
+        "corrections": "Észrevett javítások",
+        "apps": "Alkalmazások az Ön stílusával"
+      },
+      "how": "Mit tanul a Voicy",
+      "fromCorrections": "Tanulás a javításaimból",
+      "fromCorrectionsHint": "Írás után a Voicy csak azt a mezőt olvassa vissza, amelybe írt, legfeljebb 40 másodpercig, és feljegyzi a kijavított szavakat. A jelszómezőket soha nem olvassa.",
+      "habits": "Stílus igazítása minden alkalmazáshoz",
+      "habitsHint": "Ha a WhatsAppban mindig törli a záró pontot, a Voicy ott többé nem teszi ki.",
+      "usage": "Az Ön Voicyja",
+      "usageFooter": "Az okos rendbetétel csak akkor fut, ha szükség van rá, így a Voicy gyors és könnyű marad.",
+      "dictations": "Diktálások",
+      "words": "Leírt szavak",
+      "aiShare": "Okos rendbetétel kellett",
+      "pending": "Ismétlésre váró javítások",
+      "reset": "A Voicy által tanultak törlése",
+      "resetHint": "Elfelejti a megtanult javításokat, a módosításait és az alkalmazásonkénti szokásokat. Az Ön által hozzáadott szavak és szövegrészletek megmaradnak.",
+      "resetButton": "Törlés…",
+      "keep": "Mégse",
+      "confirmReset": "Tanultak törlése",
+      "privacy": "Mindez a Voicy adatmappájában, a voicy.db fájlban van. Semmi sem kerül feltöltésre."
+    },
+    "notes": {
+      "intro": "Jegyzettömb a hangos gondolkodáshoz. Diktáljon ide, majd másolja oda, ahová kell.",
+      "placeholder": "Tartsa nyomva a billentyűparancsot, és kezdjen beszélni…",
+      "words_one": "{{count}} szó",
+      "words_other": "{{count}} szó",
+      "copy": "Másolás",
+      "clear": "Törlés",
+      "undo": "Törlés visszavonása"
+    },
+    "learnedToast": "Megtanulva: „{{word}}”"
   }
 }

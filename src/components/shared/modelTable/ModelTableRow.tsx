@@ -145,7 +145,7 @@ export const ModelTableRow: React.FC<ModelTableRowProps> = ({
         }
       }}
       title={hint}
-      className={`group relative ${rowGrid(actions)} min-h-[50px] w-full min-w-0 flex-none rounded-control px-[14px] py-[9px] text-start text-small leading-[1.5] text-text focus:outline-none focus-visible:ring-1 focus-visible:ring-logo-primary ${vt ? "[view-transition-class:mf-row_mf-box]" : ""} ${
+      className={`group relative ${rowGrid(actions)} min-h-[50px] w-full min-w-0 flex-none rounded-control px-[14px] py-[9px] text-start text-small leading-[1.5] text-text focus:outline-none focus-visible:ring-1 focus-visible:ring-focus ${vt ? "[view-transition-class:mf-row_mf-box]" : ""} ${
         tail
           ? "bg-wash"
           : selected
@@ -165,7 +165,7 @@ export const ModelTableRow: React.FC<ModelTableRowProps> = ({
           <b
             {...vt?.("n")}
             title={entry.name}
-            className={`min-w-0 overflow-hidden text-ellipsis whitespace-nowrap font-[650] ${dim ? "opacity-60" : ""}`}
+            className={`min-w-0 overflow-hidden text-ellipsis whitespace-nowrap font-semibold ${dim ? "opacity-80" : ""}`}
           >
             {entry.name}
           </b>
@@ -178,12 +178,12 @@ export const ModelTableRow: React.FC<ModelTableRowProps> = ({
             <Tag>{t("onboarding.migration.oldFormat")}</Tag>
           )}
           {capabilities.length > 0 && (
-            <span className="inline-flex shrink-0 items-center text-ink-3">
+            <span className="inline-flex shrink-0 items-center text-ink-2">
               {capabilities.map(capability)}
             </span>
           )}
           {debug && entry.quant && (
-            <span className="shrink-0 text-tag font-semibold text-ink-3">
+            <span className="shrink-0 text-tag font-semibold text-ink-2">
               {entry.quant}
             </span>
           )}
@@ -191,7 +191,7 @@ export const ModelTableRow: React.FC<ModelTableRowProps> = ({
         <span
           {...vt?.("d")}
           title={typeof shownLine === "string" ? shownLine : undefined}
-          className={`max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-ink-3 ${dim ? "opacity-60" : ""}`}
+          className="max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-ink-2"
         >
           {shownLine}
         </span>

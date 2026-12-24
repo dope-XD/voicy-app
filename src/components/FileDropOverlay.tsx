@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
-import HandyHand from "./icons/HandyHand";
+import { VoicyMark } from "./brand/VoicyMark";
 import { transcribeFiles } from "./settings/history/transcribeFiles";
 
 interface FileDropOverlayProps {
@@ -39,13 +39,13 @@ export const FileDropOverlay: React.FC<FileDropOverlayProps> = ({
   if (!dragging) return null;
 
   return (
-    <div className="fixed inset-0 z-50 p-3 bg-background/85 pointer-events-none">
-      <div className="h-full w-full flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-logo-primary text-center">
-        <HandyHand width={44} height={47} />
-        <p className="text-base font-semibold">
+    <div className="fixed inset-0 z-50 p-3 bg-background/90 pointer-events-none">
+      <div className="h-full w-full flex flex-col items-center justify-center gap-2 rounded-panel border-2 border-dashed border-text text-center">
+        <VoicyMark size={44} accent className="text-text" />
+        <p className="text-[16px] font-semibold">
           {t("settings.history.dropTitle")}
         </p>
-        <p className="text-sm text-ink-2">
+        <p className="text-[13.5px] text-ink-2">
           {t("settings.history.dropDescription")}
         </p>
       </div>

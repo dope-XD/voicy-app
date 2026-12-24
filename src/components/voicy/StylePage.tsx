@@ -1,9 +1,19 @@
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Check, Copy } from "lucide-react";
-import { commands, type LlmStatus, type Styles, type Tone } from "@/bindings";
+import {
+  commands,
+  type EditLevel,
+  type EditLevels,
+  type LlmStatus,
+  type Styles,
+  type Tone,
+} from "@/bindings";
 import { Switch } from "../ui/Switch";
+import { useCopy } from "@/hooks/useCopy";
+import { Button } from "../ui/Button";
 import { Dropdown } from "../ui/Dropdown";
+import { IconButton } from "../ui/IconButton";
 import { Group, Row, Segmented, useVoicyConfig } from "./ui";
 
 const SAMPLE = "Sounds good. I'll send the deck by 5.";
@@ -19,18 +29,64 @@ function preview(tone: Tone): string {
   );
 }
 
-const CATEGORIES: { key: keyof Styles; apps: string }[] = [
+const CATEGORIES: { key: keyof EditLevels; apps: string }[] = [
   { key: "personal", apps: "WhatsApp, Telegram, Discord, Signal" },
   { key: "work", apps: "Slack, Teams, Google Chat" },
   { key: "email", apps: "Gmail, Outlook, Mail" },
+  { key: "code", apps: "VS Code, Cursor, Terminal" },
   { key: "other", apps: "" },
 ];
+
+const LEVELS: EditLevel[] = ["none", "light", "medium", "high"];
+
+/** The same sentence at each level, so the names mean something. */
+const LevelExample: React.FC = () => {
+  const { t } = useTranslation();
+  const [level, setLevel] = useState<EditLevel>("high");
+  return (
+    <Group title={t("voicy.style.levels.title")}>
+      <div className="px-4 py-4">
+        <Segmented
+          size="sm"
+          ariaLabel={t("voicy.style.levels.title")}
+          options={LEVELS.map((value) => ({
+            value,
+            label: t(`voicy.style.levels.${value}`),
+          }))}
+          value={level}
+          onChange={setLevel}
+        />
+        <p className="mt-3 text-[13px] leading-[19px] text-ink-2">
+          {t(`voicy.style.levels.${level}Hint`)}
+        </p>
+        <dl className="mt-4 grid grid-cols-2 gap-5 text-[13.5px] leading-[20px]">
+          <div>
+            <dt className="text-[12px] text-ink-2">
+              {t("voicy.style.levels.said")}
+            </dt>
+            <dd className="mt-1 text-ink-2">
+              {t("voicy.style.levels.noneExample")}
+            </dd>
+          </div>
+          <div aria-live="polite">
+            <dt className="text-[12px] text-ink-2">
+              {t("voicy.style.levels.types")}
+            </dt>
+            <dd key={level} className="mt-1 animate-fade font-medium">
+              {t(`voicy.style.levels.${level}Example`)}
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </Group>
+  );
+};
 
 export const StylePage: React.FC = () => {
   const { t } = useTranslation();
   const { config, update } = useVoicyConfig();
   const [llm, setLlm] = useState<LlmStatus | null>(null);
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopy();
   const [voiceReset, setVoiceReset] = useState(false);
 
   useEffect(() => {
@@ -43,13 +99,27 @@ export const StylePage: React.FC = () => {
   if (!config) return null;
 
   const toneOptions = [
-    { value: "formal" as Tone, label: t("voicy.style.tones.formal") },
-    { value: "casual" as Tone, label: t("voicy.style.tones.casual") },
-    { value: "very_casual" as Tone, label: t("voicy.style.tones.veryCasual") },
+    {
+      value: "formal",
+      label: t("voicy.style.tones.formal"),
+      description: preview("formal"),
+    },
+    {
+      value: "casual",
+      label: t("voicy.style.tones.casual"),
+      description: preview("casual"),
+    },
+    {
+      value: "very_casual",
+      label: t("voicy.style.tones.veryCasual"),
+      description: preview("very_casual"),
+    },
   ];
 
   const setTone = (key: keyof Styles, tone: Tone) =>
     update({ styles: { ...config.styles, [key]: tone } });
+  const setEditLevel = (key: keyof EditLevels, level: EditLevel) =>
+    update({ edit_levels: { ...config.edit_levels, [key]: level } });
 
   const modelOptions = (auto: string | null) => [
     {
@@ -69,36 +139,53 @@ export const StylePage: React.FC = () => {
         title={t("voicy.style.byApp")}
         footer={t("voicy.style.byAppFooter")}
       >
-        {CATEGORIES.map(({ key, apps }) => (
-          <div key={key} className="px-4 py-3">
-            <div className="flex items-center justify-between gap-6">
-              <div className="min-w-0">
-                <div className="text-[13px] text-text">
-                  {t(`voicy.style.categories.${key}`)}
+        {CATEGORIES.map(({ key, apps }) => {
+          const name = t(`voicy.style.categories.${key}`);
+          return (
+            <div
+              key={key}
+              data-setting={name}
+              className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-[11px]"
+            >
+              <div className="min-w-[150px] flex-1">
+                <div className="text-[13.5px] font-medium leading-5">
+                  {name}
                 </div>
                 {apps && (
-                  <div className="text-[12px] text-ink-3 truncate">{apps}</div>
+                  <div className="text-[12.5px] leading-[18px] text-ink-2">
+                    {apps}
+                  </div>
                 )}
               </div>
               <Segmented
-                ariaLabel={t(`voicy.style.categories.${key}`)}
-                options={toneOptions}
-                value={config.styles[key]}
-                onChange={(tone) => setTone(key, tone)}
+                size="sm"
+                ariaLabel={`${name}: ${t("voicy.style.editing")}`}
+                options={LEVELS.map((value) => ({
+                  value,
+                  label: t(`voicy.style.levels.${value}`),
+                }))}
+                value={config.edit_levels?.[key] ?? "light"}
+                onChange={(level) => setEditLevel(key, level)}
               />
+              <div className="w-[124px]">
+                {key !== "code" && (
+                  <Dropdown
+                    ariaLabel={`${name}: ${t("voicy.style.tone")}`}
+                    className="w-full"
+                    menuClassName="end-0 w-[260px]"
+                    options={toneOptions}
+                    selectedValue={config.styles[key]}
+                    onSelect={(tone) => setTone(key, tone as Tone)}
+                  />
+                )}
+              </div>
             </div>
-            {/* Focus mode: the example is one more thing to read; skip it. */}
-            {!config.focus_mode && (
-              <p
-                key={config.styles[key]}
-                className="mt-2 rounded-[8px] bg-background px-3 py-[7px] text-[13px] text-ink-2 animate-fade"
-              >
-                {preview(config.styles[key])}
-              </p>
-            )}
-          </div>
-        ))}
+          );
+        })}
       </Group>
+
+      {/* Focus mode: the example is one more thing to read; skip it. */}
+      {!config.focus_mode && <LevelExample />}
 
       <Group
         title={t("voicy.style.format.title")}
@@ -202,16 +289,16 @@ export const StylePage: React.FC = () => {
         >
           <div className="flex items-center gap-2">
             {config.voice_focus && (
-              <button
-                type="button"
+              <Button
+                size="sm"
+                variant="ghost"
                 onClick={async () => {
                   await commands.voicyResetVoiceProfile();
                   setVoiceReset(true);
                 }}
-                className="rounded-[7px] px-2 py-[3px] text-[12px] text-ink-2 hover:bg-wash hover:text-text transition-colors cursor-pointer"
               >
                 {t("voicy.style.voiceFocusRelearn")}
-              </button>
+              </Button>
             )}
             <Switch
               checked={config.voice_focus}
@@ -305,10 +392,10 @@ export const StylePage: React.FC = () => {
           }
         >
           <span
-            className={`inline-flex items-center gap-[6px] text-[12px] font-medium ${llm?.available ? "text-moss" : "text-ink-3"}`}
+            className={`inline-flex items-center gap-[6px] text-[13px] font-medium ${llm?.available ? "text-text" : "text-ink-2"}`}
           >
             <span
-              className={`size-[7px] rounded-full ${llm?.available ? "bg-moss" : "bg-ink-3"}`}
+              className={`size-[8px] rounded-[2px] ${llm?.available ? "bg-ok" : "bg-line-strong"}`}
             />
             {llm?.available ? t("voicy.style.ai.on") : t("voicy.style.ai.off")}
           </span>
@@ -339,31 +426,25 @@ export const StylePage: React.FC = () => {
         )}
         {(!llm?.available || llm.suggested_model) && (
           <div className="px-4 py-3">
-            <p className="text-[12px] leading-[18px] text-ink-2">
+            <p className="text-[13px] leading-[19px] text-ink-2">
               {llm?.available
                 ? t("voicy.style.ai.suggest")
                 : t("voicy.style.ai.install")}
             </p>
             <div className="mt-2 flex items-center gap-2">
-              <code className="flex-1 rounded-[7px] bg-background px-3 py-[6px] font-mono text-[12px] text-text select-text">
+              <code className="flex-1 rounded-control bg-well px-3 py-[7px] font-mono text-[12.5px] text-text select-text">
                 {pullCommand}
               </code>
-              <button
-                type="button"
-                onClick={async () => {
-                  await navigator.clipboard.writeText(pullCommand);
-                  setCopied(true);
-                  setTimeout(() => setCopied(false), 1400);
-                }}
-                aria-label={t("home.copy")}
-                className="size-[30px] inline-flex items-center justify-center rounded-[7px] text-ink-2 hover:bg-wash hover:text-text transition-colors cursor-pointer"
+              <IconButton
+                label={t("home.copy")}
+                onClick={() => copy("pull", pullCommand)}
               >
                 {copied ? (
-                  <Check size={15} className="text-moss" />
+                  <Check size={15} strokeWidth={2.25} className="text-ok" />
                 ) : (
                   <Copy size={14} strokeWidth={1.75} />
                 )}
-              </button>
+              </IconButton>
             </div>
           </div>
         )}

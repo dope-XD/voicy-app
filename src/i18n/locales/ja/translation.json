@@ -10,16 +10,29 @@
     "secureInputWarning": "⚠ Secure Input でショートカットがブロック中",
     "language": "言語",
     "autoLanguage": "自動",
-    "otherLanguages": "その他の言語"
+    "otherLanguages": "その他の言語",
+    "updated": "Voicy を更新しました",
+    "updatedBody": "現在のバージョンは {version} です。"
   },
   "sidebar": {
-    "general": "一般",
+    "general": "設定",
     "models": "モデル",
     "advanced": "詳細設定",
     "postProcessing": "後処理",
     "history": "履歴",
     "debug": "デバッグ",
-    "about": "概要"
+    "about": "概要",
+    "home": "ホーム",
+    "navigation": "ナビゲーション",
+    "holdToTalk": "長押しでどこでも音声入力",
+    "notes": "メモ",
+    "dictionary": "辞書",
+    "style": "スタイル",
+    "learning": "学習",
+    "focusMode": "集中モード",
+    "focusModeHint": "落ち着いた、ADHD に配慮した表示",
+    "moreSettings": "その他の設定",
+    "fewerSettings": "設定を減らす"
   },
   "onboarding": {
     "customModelDescription": "公式サポート対象外",
@@ -170,7 +183,7 @@
     },
     "try": {
       "title": "さっそく試してみよう!",
-      "subtitle": "画面の隅から Voicy が案内します",
+      "subtitle": "Voicy が画面の隅で順番に案内します",
       "noteLabel": "メモ",
       "placeholder": "新規メモ",
       "hold": "<keys/> を押したまま話してください。",
@@ -179,12 +192,10 @@
       "tapAgain": "話し終えたら、もう一度 <keys/> をタップしてください。",
       "watch": "メモを見てみましょう。",
       "changeKeys": "ショートカットを変更、{{keys}}",
-      "doneHold": "ハイタッチ! 押したまま話す方法はバッチリ。",
+      "doneHold": "押したまま話す方法はこれです。",
       "doneHoldNext": "次は、手を使わない方法です。",
-      "doneTap": "イェイ! タップして話す方法もバッチリ。",
+      "doneTap": "タップして話す方法はこれです。",
       "doneTapNext": "今度は、押したまま話してみましょう。",
-      "giveFive": "できた! ハイタッチ!",
-      "highFive": "ハイタッチ",
       "slowLine": "このコンピューターでは {{name}} に {{wait}} かかりました。<faster>より高速なモデルを試す</faster>",
       "nothingTyped": "あれ、何も入力されませんでした。",
       "nothingTypedSub": "まずメモをクリックしてから、もう一度試してください。",
@@ -194,14 +205,14 @@
       "noWordsSub": "もう一度、文章でしっかり話してみてください。",
       "finish": "完了",
       "skip": "スキップ",
-      "seconds": "{{value}}秒"
+      "seconds": "{{value}}秒",
+      "gotIt": "もう使いこなせますね。"
     },
     "done": {
       "title": "準備完了です",
       "subMac": "Voicy はメニューバーにいます。どのアプリでも <keys/> を押したまま、またはタップして話してください。",
       "subTray": "Voicy はシステムトレイにいます。どのアプリでも <keys/> を押したまま、またはタップして話してください。",
       "hint": "これらは後から設定で変更できます",
-      "highFiveLabel": "ハイタッチ",
       "atLogin": "ログイン時に Voicy を起動する",
       "finish": "完了",
       "panel": {
@@ -328,7 +339,7 @@
       "title": "{{model}} の設定"
     },
     "general": {
-      "title": "一般",
+      "title": "ショートカット",
       "shortcut": {
         "title": "Voicy ショートカット",
         "description": "音声録音を開始するキーボードショートカットを設定",
@@ -338,8 +349,8 @@
         "pressKeys": "キーを押してください…",
         "bindings": {
           "transcribe": {
-            "name": "文字起こしのショートカット",
-            "description": "音声を録音して文字起こしするためのキーボードショートカット。"
+            "name": "押して話す",
+            "description": "押したまま話し、離すと貼り付けます。1 回タップすると、もう一度タップするまで録音を続けます。"
           },
           "cancel": {
             "name": "キャンセルのショートカット",
@@ -348,6 +359,18 @@
           "transcribe_with_post_process": {
             "name": "後処理のショートカット",
             "description": "文字起こしに常に AI 後処理を適用するキーボードショートカット。 (任意)"
+          },
+          "hands_free": {
+            "name": "ハンズフリー",
+            "description": "キーを離しても続く録音を始めます。プッシュトゥトークのキーか、このキーをもう一度押すと止まります。"
+          },
+          "paste_last": {
+            "name": "直前の文字起こしを貼り付け",
+            "description": "直前の文字起こしを、カーソルの位置にもう一度貼り付けます。"
+          },
+          "command_mode": {
+            "name": "コマンドモード",
+            "description": "テキストを選択し、このキーを押したまま指示を話します。例:「丁寧な文にして」「ヒンディー語に訳して」。何も選択していなければ、頼んだ内容を Voicy が書きます。"
           }
         },
         "errors": {
@@ -716,7 +739,12 @@
       "showMore": "もっと見る",
       "showLess": "閉じる",
       "dropTitle": "ドロップして文字起こし",
-      "dropDescription": "履歴に表示されます。"
+      "dropDescription": "履歴に表示されます。",
+      "voicyIntro": "音声入力したすべての内容。新しい順に表示します。",
+      "showSpoken": "話した内容を表示",
+      "showEdited": "編集後のテキストを表示",
+      "listen": "聞く",
+      "hidePlayer": "プレーヤーを隠す"
     },
     "debug": {
       "title": "デバッグ",
@@ -742,7 +770,7 @@
       "updateChecks": {
         "label": "アップデートを確認",
         "description": "Voicy の新しいバージョンを自動的にチェック",
-        "lockedDescription": "システム設定により無効化されています (HANDY_DISABLE_UPDATER)"
+        "lockedDescription": "システム設定により無効化されています (VOICY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
         "title": "新機能をプレビュー",
@@ -775,7 +803,12 @@
       },
       "soundTheme": {
         "label": "サウンドテーマ",
-        "description": "録音開始・停止フィードバックのサウンドテーマを選択"
+        "description": "録音開始・停止フィードバックのサウンドテーマを選択",
+        "deck": "テープデッキ",
+        "marimba": "マリンバ",
+        "pop": "ポップ",
+        "custom": "カスタム",
+        "play": "両方の音を再生"
       },
       "wordCorrectionThreshold": {
         "title": "単語修正しきい値",
@@ -882,13 +915,8 @@
       },
       "sourceCode": {
         "title": "ソースコード",
-        "description": "ソースコードを見て貢献する",
+        "description": "Voicy のコードとリリース履歴",
         "button": "GitHub で見る"
-      },
-      "supportDevelopment": {
-        "title": "開発を支援",
-        "description": "Voicy の開発を支援してください",
-        "button": "寄付する"
       },
       "acknowledgments": {
         "title": "謝辞",
@@ -897,7 +925,28 @@
           "description": "オンデバイス機械学習推論のための高性能テンソルライブラリ",
           "details": "Voicy のローカルの音声からテキストへの文字起こしは transcribe.cpp と ggml を基盤としています。Georgi Gerganov 氏と貢献者の皆様の素晴らしい仕事に感謝します。"
         }
+      },
+      "licences": {
+        "title": "ライセンス",
+        "description": "Voicy を支えるオープンソースと、各ライセンスの全文",
+        "button": "ライセンスを見る",
+        "search": "パッケージを検索"
       }
+    },
+    "hindiScript": {
+      "title": "ヒンディー語の文字",
+      "description": "話したヒンディー語の表記方法。Hinglish はラテン文字を使います。チャットで多くの人が使う書き方です。",
+      "options": {
+        "hinglish": "Hinglish",
+        "devanagari": "デーヴァナーガリー"
+      }
+    },
+    "page": {
+      "general": "一般",
+      "search": "設定を検索",
+      "clearSearch": "検索をクリア",
+      "noResults": "一致する設定がありません",
+      "noResultsHint": "言葉を減らすか、変更したい項目の名前で試してください。"
     }
   },
   "footer": {
@@ -994,5 +1043,218 @@
     "learnMore": "解決方法",
     "recorderBlocked": "現在ショートカットを記録できません。macOS の Secure Input がキーイベントをブロックしています。先に Secure Input の警告を解消してください。",
     "dismiss": "閉じる"
+  },
+  "home": {
+    "greeting": {
+      "morning": "おはようございます",
+      "afternoon": "こんにちは",
+      "evening": "こんばんは",
+      "night": "夜遅くまでお疲れさまです"
+    },
+    "subtitleBefore": "長押し",
+    "subtitleAfter": "どのアプリでも、話すだけ。",
+    "stats": {
+      "words": "今週の単語数",
+      "dictations": "今週の音声入力",
+      "saved": "入力の節約時間"
+    },
+    "minutes_one": "{{count}} 分",
+    "minutes_other": "{{count}} 分",
+    "hours_one": "{{count}} 時間",
+    "hours_other": "{{count}} 時間",
+    "keys": {
+      "pushToTalk": "押して話す",
+      "handsFree": "ハンズフリー",
+      "pasteLast": "直前の文字起こしを貼り付け",
+      "cancel": "キャンセル",
+      "command": "コマンドモード"
+    },
+    "recent": "最近",
+    "justNow": "たった今",
+    "copy": "コピー",
+    "empty": {
+      "title": "まだ音声入力がありません",
+      "body": "好きな場所にカーソルを置き、ショートカットを押したまま話してください。入力中の場所にそのまま言葉が入ります。"
+    },
+    "setup": {
+      "title": "Voicy を準備中",
+      "body": "このパソコンに最も合う音声モデル {{model}} をダウンロードしています。作業は続けられます。",
+      "size": "{{done}} / {{total}} MB"
+    },
+    "copied": "コピーしました",
+    "focus": {
+      "holdToTalk": "長押しで話す",
+      "howItWorks": "話してから離すと、カーソルの位置に言葉が入ります。",
+      "last": "直前の音声入力",
+      "wrongPlace": "違う場所に入りましたか?もう一度貼り付けるには",
+      "saved": "今週は約 {{time}} の入力を節約しました。",
+      "allShortcuts": "すべてのショートカット",
+      "hideShortcuts": "ショートカットを隠す"
+    },
+    "shortcuts": "ショートカット"
+  },
+  "voicy": {
+    "style": {
+      "byApp": "アプリごとの編集",
+      "byAppFooter": "入力中のアプリに合わせて Voicy が編集します。話したままの言葉は、いつでも「履歴」に残ります。",
+      "categories": {
+        "personal": "個人のメッセージ",
+        "work": "仕事のメッセージ",
+        "email": "メール",
+        "other": "その他すべて",
+        "code": "コードエディタとターミナル"
+      },
+      "tones": {
+        "formal": "フォーマル",
+        "casual": "カジュアル",
+        "veryCasual": "とてもカジュアル"
+      },
+      "cleanup": "整文",
+      "smartCleanup": "AI による整文",
+      "smartCleanupHint": "小さなローカルモデルが、音声認識では直せないものを直します。言い直し(「5 時、いや 6 時」)、話した箇条書き、まとまりのない話などです。",
+      "fillers": "言いよどみを削除",
+      "fillersHint": "「the the」は「the」になります。「jaldi jaldi」のような意図的な繰り返しは残ります。",
+      "voiceCommands": "声で書式を指定",
+      "voiceCommandsHint": "「new line」「new paragraph」「comma」「question mark」と話します。ヒンディー語では「nayi line」「naya para」。",
+      "ai": {
+        "title": "ローカル AI",
+        "footer": "Ollama を使ってこのパソコンで動きます。話した内容はどこにも送信されません。2 分間使わないとメモリを解放します。",
+        "engine": "Ollama",
+        "running_one": "{{count}} 個のモデルで動作中",
+        "running_other": "{{count}} 個のモデルで動作中",
+        "notRunning": "動作していません。スマート整文とコマンドモードに必要です。",
+        "on": "準備完了",
+        "off": "オフ",
+        "cleanupModel": "整文モデル",
+        "cleanupModelHint": "ここでは小さくて速いものが最適です。",
+        "commandModel": "コマンドモードのモデル",
+        "commandModelHint": "ここでは大きいほうが適しています。頼んだときだけ動きます。",
+        "auto": "自動 ({{model}})",
+        "autoNone": "自動",
+        "suggest": "整文を速くし、GPU に音声モデルの空きを残すには、小さなモデルを追加してください:",
+        "install": "ollama.com から Ollama をインストールし、小さなモデルを追加してください:"
+      },
+      "polish": "すべての音声入力を仕上げる",
+      "polishHint": "話した内容すべてに正しい句読点、大文字、軽い文法修正を加えます。小さなモデルなら 1 秒もかかりません。",
+      "recognition": "声の聞き取り",
+      "whisperBoost": "ささやき声の増幅",
+      "whisperBoostHint": "小さな声を持ち上げ、ささやき声や離れたマイクでもはっきり届くようにします。普通の声はそのままです。",
+      "voiceFocus": "自分の声に集中",
+      "voiceFocusHint": "最初の数回の音声入力で声を覚え、近くで話すほかの人の声を取り除きます。声が重なったときはすべて残し、近いほうの声に従います。",
+      "voiceFocusRelearn": "声を覚え直す",
+      "voiceFocusReset": "忘れました。次の数回の音声入力で声を覚え直します。",
+      "contextNames": "画面上の名前を使う",
+      "contextNamesHint": "話し始めたときに、チャットやウィンドウのタイトルと返信先の文を読み、名前を正しく書きます。読むのはその瞬間だけで、保存はしません。",
+      "grammar": "文法",
+      "grammarBest": "最高品質",
+      "grammarFast": "最速",
+      "grammarBestHint": "より大きなローカルモデルを使い、文法の誤りをもう少し見つけます。11 GB 以上のグラフィックカードが必要です。それより小さいと音声認識とメモリを取り合い、全体が遅くなります。",
+      "grammarFastHint": "ほぼ一瞬です。英語のよくある誤り(時制、一致、「since three years」「I am agree」)は内蔵ルールで先に直し、残りを小さなローカルモデルが仕上げます。",
+      "format": {
+        "title": "書式",
+        "smart": "スマート書式",
+        "smartHint": "Voicy 独自のモデルが話した内容を整えます。段落、「1 つ目は… 2 つ目は…」と話したときの番号付きリスト、挨拶と結びのあるメールなど。",
+        "layout": "レイアウト",
+        "standard": "標準",
+        "scannable": "流し読み向き",
+        "standardHint": "話したとおりの段落。数え上げたときはリストにします。",
+        "scannableHint": "1 段落に 1 つの内容。3 つ以上挙げると箇条書きになり、流し読みしやすくなります。",
+        "missing": "Voicy の書式モデルがまだないため、汎用の整文モデルを使っています。Ollama が動いていれば自動で設定されます。"
+      },
+      "focus": {
+        "title": "集中モード",
+        "mode": "集中モード",
+        "modeHint": "ADHD に配慮した、落ち着いた Voicy。一度に 1 つずつ、勝手に動くものやポップアップはなく、音声入力は流し読み向きのレイアウトになります。",
+        "calmMotion": "落ち着いた動き",
+        "calmMotionHint": "要素はスライドせずにふわっと現れ、アニメーションはすべて短くなります。",
+        "shortSettings": "設定を減らす",
+        "shortSettingsHint": "よく変更する設定だけを表示します。残りは「その他の設定」にあります。",
+        "footer": "各項目は個別にオフにできます。集中モードが連続記録やバッジ、リマインダーを加えることはありません。",
+        "use": "集中モードを使う"
+      },
+      "editing": "編集",
+      "tone": "トーン",
+      "levels": {
+        "title": "編集レベル",
+        "none": "なし",
+        "light": "軽め",
+        "medium": "中程度",
+        "high": "高め",
+        "noneHint": "話したとおりに入力します。",
+        "lightHint": "つなぎ言葉、文法、句読点、言い間違いを直します。列挙はリストになります。",
+        "mediumHint": "さらに繰り返しを削り、ぎこちない文を引き締めます。",
+        "highHint": "さらに短く洗練された文章に書き直します。名前、数字、日付、すべての「ない」「かもしれない」を確認し、欠けていれば「軽め」を使います。",
+        "said": "話した言葉",
+        "types": "Voicy の入力",
+        "noneExample": "um so I think we should we should probably move the demo to Thursday no wait Friday because the client the client is travelling on Thursday",
+        "lightExample": "So I think we should probably move the demo to Friday because the client is travelling on Thursday.",
+        "mediumExample": "I think we should probably move the demo to Friday, because the client is travelling on Thursday.",
+        "highExample": "We should probably move the demo to Friday, as the client is travelling on Thursday."
+      }
+    },
+    "dictionary": {
+      "title": "辞書",
+      "intro": "Voicy に言葉を教えましょう。自分でも学びます。Voicy が入力した言葉を直すと、次からは正しく入力します。",
+      "tabs": {
+        "replacements": "修正",
+        "words": "単語",
+        "snippets": "スニペット"
+      },
+      "add": "追加",
+      "remove": "削除",
+      "addSnippet": "スニペットを追加",
+      "wordPlaceholder": "名前、ブランド、用語(例: Deepak)",
+      "wordsFooter": "ここにある単語は、音声モデルが名前や用語を最初から正しく聞き取る助けになります。",
+      "wordsEmptyTitle": "まだ単語がありません",
+      "wordsEmptyBody": "よく使う名前、製品名、専門用語を追加してください。",
+      "heardPlaceholder": "Voicy がこう聞いたら",
+      "writtenPlaceholder": "こう書く",
+      "replacementsFooter": "学習した修正は、同じ直しを 2 回すると有効になります。名前はすぐに有効になります。",
+      "replacementsEmptyTitle": "まだ修正はありません",
+      "replacementsEmptyBody": "音声入力のあとに言葉を直すと、Voicy が気づいてここに表示します。",
+      "learned": "学習済み",
+      "waiting": "もう一度の修正を待機中",
+      "yours": "自分で追加",
+      "triggerPlaceholder": "こう言ったら…  例:「私の住所」",
+      "expansionPlaceholder": "代わりにこれを入力",
+      "snippetsFooter": "音声入力のどこでそのフレーズを言っても、Voicy が全文を入力します。",
+      "snippetsEmptyTitle": "まだスニペットがありません",
+      "snippetsEmptyBody": "何度も入力する住所、リンク、署名、返信を保存できます。"
+    },
+    "learning": {
+      "intro": "Voicy は使うほど良くなります。入力後の直しはすべて学びになり、このパソコンに保存されます。",
+      "stats": {
+        "learned": "覚えた単語",
+        "corrections": "気づいた修正",
+        "apps": "スタイルを覚えたアプリ"
+      },
+      "how": "Voicy が学ぶこと",
+      "fromCorrections": "自分の修正から学ぶ",
+      "fromCorrectionsHint": "入力後、Voicy は入力した欄だけを最長 40 秒間読み返し、直された言葉を記録します。パスワード欄は決して読みません。",
+      "habits": "アプリごとにスタイルを合わせる",
+      "habitsHint": "WhatsApp で文末のピリオドをいつも消していると、Voicy はそこでは付けなくなります。",
+      "usage": "あなたの Voicy",
+      "usageFooter": "スマート整文は必要なときだけ動くので、Voicy は速く軽いままです。",
+      "dictations": "音声入力",
+      "words": "書いた単語",
+      "aiShare": "スマート整文が必要だった数",
+      "pending": "もう一度を待っている修正",
+      "reset": "学習内容をリセット",
+      "resetHint": "学習した修正、あなたの直し、アプリごとの習慣を忘れます。自分で追加した単語とスニペットは残ります。",
+      "resetButton": "リセット…",
+      "keep": "キャンセル",
+      "confirmReset": "学習をリセット",
+      "privacy": "すべて Voicy のデータフォルダの voicy.db にあります。アップロードはされません。"
+    },
+    "notes": {
+      "intro": "声に出して考えるためのメモ帳。ここに話して、必要な場所へコピーしてください。",
+      "placeholder": "ショートカットを押したまま話し始めてください…",
+      "words_one": "{{count}} 語",
+      "words_other": "{{count}} 語",
+      "copy": "コピー",
+      "clear": "クリア",
+      "undo": "消去を元に戻す"
+    },
+    "learnedToast": "「{{word}}」を覚えました"
   }
 }

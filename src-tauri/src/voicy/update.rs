@@ -7,7 +7,7 @@
 //! minute, so an update never lands in the middle of a dictation. Voicy then
 //! restarts on the new version (on Windows the installer relaunches it).
 //!
-//! Turned off by the "check for updates" setting or `HANDY_DISABLE_UPDATER`.
+//! Turned off by the "check for updates" setting or `VOICY_DISABLE_UPDATER`.
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
@@ -47,12 +47,11 @@ fn announce_if_updated(app: &AppHandle) {
     use tauri_plugin_notification::NotificationExt;
 
     let now = app.package_info().version.to_string();
-    let mut cfg = super::config::get(app);
-    if cfg.last_version == now {
+    let before = super::config::get(app).last_version;
+    if before == now {
         return;
     }
-    let before = std::mem::replace(&mut cfg.last_version, now.clone());
-    let _ = super::config::set(app, cfg);
+    let _ = super::config::update(app, |cfg| cfg.last_version = now.clone());
     if before.is_empty() {
         return;
     }

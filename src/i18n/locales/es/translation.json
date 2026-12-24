@@ -10,16 +10,29 @@
     "secureInputWarning": "⚠ Atajos bloqueados por Secure Input",
     "language": "Idioma",
     "autoLanguage": "Automático",
-    "otherLanguages": "Otros idiomas"
+    "otherLanguages": "Otros idiomas",
+    "updated": "Voicy actualizado",
+    "updatedBody": "Ya tienes la versión {version}."
   },
   "sidebar": {
-    "general": "General",
+    "general": "Ajustes",
     "models": "Modelos",
     "advanced": "Avanzado",
     "postProcessing": "Post proceso",
     "history": "Historial",
     "debug": "Depuración",
-    "about": "Acerca de"
+    "about": "Acerca de",
+    "home": "Inicio",
+    "navigation": "Navegación",
+    "holdToTalk": "Mantén pulsado para dictar en cualquier sitio",
+    "notes": "Notas",
+    "dictionary": "Diccionario",
+    "style": "Estilo",
+    "learning": "Aprendizaje",
+    "focusMode": "Modo Concentración",
+    "focusModeHint": "Más tranquilo, pensado para el TDAH",
+    "moreSettings": "Más ajustes",
+    "fewerSettings": "Menos ajustes"
   },
   "onboarding": {
     "customModelDescription": "Sin soporte oficial",
@@ -109,7 +122,8 @@
       "hint": {
         "pickOne": "Elige al menos un idioma",
         "weak_one": "{{languages}}: ningún modelo lo entiende bien todavía",
-        "weak_other": "{{languages}}: ningún modelo los entiende bien todavía"
+        "weak_other": "{{languages}}: ningún modelo los entiende bien todavía",
+        "weak_many": "{{languages}}: ningún modelo los entiende bien todavía"
       }
     },
     "download": {
@@ -170,7 +184,7 @@
     },
     "try": {
       "title": "¡Pruébalo!",
-      "subtitle": "Voicy está en la esquina para guiarte",
+      "subtitle": "Voicy te espera en la esquina y te guía paso a paso",
       "noteLabel": "Nota",
       "placeholder": "Nueva nota",
       "hold": "Mantén pulsado <keys/> y habla.",
@@ -179,12 +193,10 @@
       "tapAgain": "Toca <keys/> de nuevo cuando termines.",
       "watch": "Mira la nota.",
       "changeKeys": "Cambiar tu atajo, {{keys}}",
-      "doneHold": "¡Choca esos cinco! Eso era mantener pulsado.",
+      "doneHold": "Eso era mantener pulsado.",
       "doneHoldNext": "Ahora, la forma manos libres.",
-      "doneTap": "¡Esos cinco! Eso era tocar.",
+      "doneTap": "Eso era tocar.",
       "doneTapNext": "Ahora prueba a mantenerlas pulsadas mientras hablas.",
-      "giveFive": "¡Lo lograste! Choca esos cinco",
-      "highFive": "Choca esos cinco",
       "slowLine": "{{name}} tardó {{wait}} en este equipo. <faster>Prueba un modelo más rápido</faster>",
       "nothingTyped": "Mmm, no llegó nada.",
       "nothingTypedSub": "Haz clic primero en la nota y vuelve a intentarlo.",
@@ -194,14 +206,14 @@
       "noWordsSub": "Inténtalo de nuevo y di una frase completa.",
       "finish": "Terminar",
       "skip": "Omitir",
-      "seconds": "{{value}} s"
+      "seconds": "{{value}} s",
+      "gotIt": "Ya lo tienes."
     },
     "done": {
       "title": "Todo listo",
       "subMac": "Voicy ya está en la barra de menús. Mantén pulsado o toca <keys/> en cualquier app para hablar.",
       "subTray": "Voicy ya está en la bandeja del sistema. Mantén pulsado o toca <keys/> en cualquier app para hablar.",
       "hint": "Puedes cambiar esto más tarde en Configuración",
-      "highFiveLabel": "Choca esos cinco",
       "atLogin": "Iniciar Voicy al iniciar sesión",
       "finish": "Listo",
       "panel": {
@@ -303,7 +315,8 @@
     "addAnother": "Añadir otro",
     "remove": "Quitar {{language}}",
     "alreadyAdded_one": "{{languages}} ya está añadido.",
-    "alreadyAdded_other": "{{languages}} ya están añadidos."
+    "alreadyAdded_other": "{{languages}} ya están añadidos.",
+    "alreadyAdded_many": "{{languages}} ya están añadidos."
   },
   "modelSelector": {
     "custom": "Personalizado",
@@ -328,7 +341,7 @@
       "title": "Configuración de {{model}}"
     },
     "general": {
-      "title": "General",
+      "title": "Atajos",
       "shortcut": {
         "title": "Atajos de Voicy",
         "description": "Configura atajos de teclado para activar la grabación de voz a texto",
@@ -338,8 +351,8 @@
         "pressKeys": "Presiona teclas...",
         "bindings": {
           "transcribe": {
-            "name": "Atajo de transcripción",
-            "description": "El atajo de teclado para grabar y transcribir tu voz."
+            "name": "Pulsar para hablar",
+            "description": "Mantén pulsado para dictar y suelta para pegar. Toca una vez para seguir grabando hasta que vuelvas a tocar."
           },
           "cancel": {
             "name": "Atajo de cancelar",
@@ -348,6 +361,18 @@
           "transcribe_with_post_process": {
             "name": "Tecla de post procesamiento",
             "description": "Opcional: Una tecla de acceso rápido dedicada que siempre aplica post procesamiento con IA a tu transcripción."
+          },
+          "hands_free": {
+            "name": "Manos libres",
+            "description": "Inicia una grabación que sigue cuando sueltas la tecla. Pulsa la tecla de hablar o esta otra vez para detenerla."
+          },
+          "paste_last": {
+            "name": "Pegar última transcripción",
+            "description": "Vuelve a pegar tu transcripción más reciente donde esté el cursor."
+          },
+          "command_mode": {
+            "name": "Modo Comando",
+            "description": "Selecciona texto, mantén esto pulsado y di qué hacer con él: «hazlo formal», «tradúcelo al hindi». Si no hay nada seleccionado, Voicy escribe lo que le pidas."
           }
         },
         "errors": {
@@ -402,6 +427,7 @@
       "untestedNote": "No probados con Voicy. Pueden ser más lentos o cometer más errores.",
       "untestedHidden_one": "{{count}} modelo más no está optimizado para dictado. Búscalo para encontrarlo.",
       "untestedHidden_other": "{{count}} modelos más no están optimizados para dictado. Busca para encontrar uno.",
+      "untestedHidden_many": "{{count}} modelos más no están optimizados para dictado. Busca para encontrar uno.",
       "emptyYours": "Aún no hay modelos. Elige uno abajo: se descarga y Voicy lo usa.",
       "showMore": "Mostrar {{count}} más",
       "showFewer": "Mostrar menos",
@@ -716,7 +742,12 @@
       "showMore": "Mostrar más",
       "showLess": "Mostrar menos",
       "dropTitle": "Suelta para transcribir",
-      "dropDescription": "Aparecerá en el historial."
+      "dropDescription": "Aparecerá en el historial.",
+      "voicyIntro": "Todo lo que has dictado, lo más reciente primero.",
+      "showSpoken": "Mostrar lo que dijiste",
+      "showEdited": "Mostrar el texto editado",
+      "listen": "Escuchar",
+      "hidePlayer": "Ocultar reproductor"
     },
     "debug": {
       "title": "Depuración",
@@ -742,7 +773,7 @@
       "updateChecks": {
         "label": "Buscar actualizaciones",
         "description": "Buscar automáticamente nuevas versiones de Voicy",
-        "lockedDescription": "Deshabilitado por la configuración del sistema (HANDY_DISABLE_UPDATER)"
+        "lockedDescription": "Deshabilitado por la configuración del sistema (VOICY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
         "title": "Vista previa de novedades",
@@ -775,7 +806,12 @@
       },
       "soundTheme": {
         "label": "Tema de sonido",
-        "description": "Elige un tema de sonido para la retroalimentación de inicio y parada de grabación"
+        "description": "Elige un tema de sonido para la retroalimentación de inicio y parada de grabación",
+        "deck": "Pletina",
+        "marimba": "Marimba",
+        "pop": "Pop",
+        "custom": "Personalizado",
+        "play": "Reproducir ambos sonidos"
       },
       "wordCorrectionThreshold": {
         "title": "Umbral de corrección de palabras",
@@ -882,13 +918,8 @@
       },
       "sourceCode": {
         "title": "Código fuente",
-        "description": "Ver código fuente y contribuir",
+        "description": "El código y el historial de versiones de Voicy",
         "button": "Ver en GitHub"
-      },
-      "supportDevelopment": {
-        "title": "Apoyar el desarrollo",
-        "description": "Ayúdanos a continuar construyendo Voicy",
-        "button": "Donar"
       },
       "acknowledgments": {
         "title": "Reconocimientos",
@@ -897,7 +928,28 @@
           "description": "Biblioteca de tensores de alto rendimiento para inferencia de aprendizaje automático en el dispositivo",
           "details": "El habla a texto local de Voicy está construido sobre transcribe.cpp y ggml. Gracias al increíble trabajo de Georgi Gerganov y colaboradores."
         }
+      },
+      "licences": {
+        "title": "Licencias",
+        "description": "El trabajo de código abierto en el que se basa Voicy, con cada licencia completa",
+        "button": "Ver licencias",
+        "search": "Buscar paquetes"
       }
+    },
+    "hindiScript": {
+      "title": "Escritura del hindi",
+      "description": "Cómo escribe Voicy el hindi que hablas. El hinglish usa letras latinas, como suele escribirse el hindi en los chats.",
+      "options": {
+        "hinglish": "Hinglish",
+        "devanagari": "Devanagari"
+      }
+    },
+    "page": {
+      "general": "General",
+      "search": "Buscar ajustes",
+      "clearSearch": "Borrar búsqueda",
+      "noResults": "Ningún ajuste coincide",
+      "noResultsHint": "Prueba con menos palabras o con el nombre de lo que quieres cambiar."
     }
   },
   "footer": {
@@ -987,12 +1039,231 @@
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} puede estar bloqueando 1 atajo",
     "blockedWithCulprit_other": "{{name}} puede estar bloqueando {{count}} atajos",
+    "blockedWithCulprit_many": "{{name}} puede estar bloqueando {{count}} atajos",
     "blockedNoCulprit_one": "macOS está bloqueando temporalmente 1 atajo",
     "blockedNoCulprit_other": "macOS está bloqueando temporalmente {{count}} atajos",
+    "blockedNoCulprit_many": "macOS está bloqueando temporalmente {{count}} atajos",
     "recorderBlockedWithCulprit": "{{name}} puede estar bloqueando los cambios de atajos",
     "recorderBlockedNoCulprit": "macOS está bloqueando temporalmente los cambios de atajos",
     "learnMore": "Cómo solucionarlo",
     "recorderBlocked": "Ahora mismo no se pueden grabar atajos: Secure Input de macOS está bloqueando los eventos de teclado. Resuelve primero el aviso de Secure Input.",
     "dismiss": "Descartar"
+  },
+  "home": {
+    "greeting": {
+      "morning": "Buenos días",
+      "afternoon": "Buenas tardes",
+      "evening": "Buenas noches",
+      "night": "Trabajando hasta tarde"
+    },
+    "subtitleBefore": "Mantener",
+    "subtitleAfter": "en cualquier aplicación y habla.",
+    "stats": {
+      "words": "Palabras esta semana",
+      "dictations": "Dictados esta semana",
+      "saved": "Ahorro frente a teclear"
+    },
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "minutes_many": "{{count}} min",
+    "hours_one": "{{count}} h",
+    "hours_other": "{{count}} h",
+    "hours_many": "{{count}} h",
+    "keys": {
+      "pushToTalk": "Pulsar para hablar",
+      "handsFree": "Manos libres",
+      "pasteLast": "Pegar última transcripción",
+      "cancel": "Cancelar",
+      "command": "Modo Comando"
+    },
+    "recent": "Recientes",
+    "justNow": "Ahora mismo",
+    "copy": "Copiar",
+    "empty": {
+      "title": "Aún no has dictado nada",
+      "body": "Pon el cursor donde quieras, mantén pulsado el atajo y habla. Tus palabras aparecen justo donde escribes."
+    },
+    "setup": {
+      "title": "Preparando Voicy",
+      "body": "Descargando {{model}}, el modelo de voz más adecuado para este equipo. Puedes seguir trabajando.",
+      "size": "{{done}} de {{total}} MB"
+    },
+    "copied": "Copiado",
+    "focus": {
+      "holdToTalk": "Mantén pulsado para hablar",
+      "howItWorks": "Habla y suelta. Tus palabras aparecen donde está el cursor.",
+      "last": "Último dictado",
+      "wrongPlace": "¿Se pegó donde no era? Pégalo otra vez con",
+      "saved": "Esta semana te has ahorrado unos {{time}} de teclear.",
+      "allShortcuts": "Todos los atajos",
+      "hideShortcuts": "Ocultar atajos"
+    },
+    "shortcuts": "Atajos"
+  },
+  "voicy": {
+    "style": {
+      "byApp": "Edición por aplicación",
+      "byAppFooter": "Voicy mira en qué aplicación escribes y edita en consecuencia. Tus palabras originales siempre se guardan en Historial.",
+      "categories": {
+        "personal": "Mensajes personales",
+        "work": "Mensajes de trabajo",
+        "email": "Correo",
+        "other": "Todo lo demás",
+        "code": "Editores de código y terminales"
+      },
+      "tones": {
+        "formal": "Formal",
+        "casual": "Informal",
+        "veryCasual": "Muy informal"
+      },
+      "cleanup": "Limpieza",
+      "smartCleanup": "Limpieza con IA",
+      "smartCleanupHint": "Un pequeño modelo local corrige lo que el reconocimiento de voz no puede: rectificaciones («a las 5, no, a las 6»), listas habladas y divagaciones.",
+      "fillers": "Quitar repeticiones",
+      "fillersHint": "«el el» pasa a ser «el». Las repeticiones intencionadas, como «jaldi jaldi», se quedan.",
+      "voiceCommands": "Formato hablado",
+      "voiceCommandsHint": "Di «new line», «new paragraph», «comma» o «question mark». En hindi: «nayi line», «naya para».",
+      "ai": {
+        "title": "IA local",
+        "footer": "Funciona en tu equipo con Ollama. Nada de lo que dices se envía a ningún sitio. El modelo se descarga de la memoria tras dos minutos sin uso.",
+        "engine": "Ollama",
+        "running_one": "En marcha con {{count}} modelo instalado",
+        "running_other": "En marcha con {{count}} modelos instalados",
+        "running_many": "En marcha con {{count}} modelos instalados",
+        "notRunning": "No está en marcha. La limpieza inteligente y el Modo Comando lo necesitan.",
+        "on": "Listo",
+        "off": "Desactivado",
+        "cleanupModel": "Modelo de limpieza",
+        "cleanupModelHint": "Aquí lo mejor es pequeño y rápido.",
+        "commandModel": "Modelo del Modo Comando",
+        "commandModelHint": "Aquí mejor uno grande; solo se usa cuando lo pides.",
+        "auto": "Automático ({{model}})",
+        "autoNone": "Automático",
+        "suggest": "Para una limpieza más rápida que deje sitio al modelo de voz en la GPU, añade un modelo pequeño:",
+        "install": "Instala Ollama desde ollama.com y añade un modelo pequeño:"
+      },
+      "polish": "Pulir cada dictado",
+      "polishHint": "Puntuación, mayúsculas y gramática básica correctas en todo lo que dices, en menos de un segundo con un modelo pequeño.",
+      "recognition": "Cómo te oye",
+      "whisperBoost": "Refuerzo de susurros",
+      "whisperBoostHint": "Sube la voz baja, para que un susurro o un micrófono lejano se oigan con claridad. El habla normal no cambia.",
+      "voiceFocus": "Centrarse en mi voz",
+      "voiceFocusHint": "Voicy aprende tu voz con tus primeros dictados y después elimina a otras personas que hablan cerca. Si habláis a la vez, lo conserva todo y sigue la voz más cercana.",
+      "voiceFocusRelearn": "Volver a aprender mi voz",
+      "voiceFocusReset": "Olvidada. Voicy volverá a aprender tu voz con tus próximos dictados.",
+      "contextNames": "Usar los nombres en pantalla",
+      "contextNamesHint": "Cuando empiezas a hablar, Voicy lee el título del chat o de la ventana y el texto al que respondes, para escribir bien los nombres. Solo lo lee en ese momento y nunca lo guarda.",
+      "grammar": "Gramática",
+      "grammarBest": "Mejor",
+      "grammarFast": "Más rápida",
+      "grammarBestHint": "Usa un modelo local más grande que detecta algunos errores gramaticales más. Necesita una tarjeta gráfica de 11 GB o más; en las más pequeñas comparte memoria con el reconocimiento de voz y lo ralentiza todo.",
+      "grammarFastHint": "Casi instantánea. Los errores comunes en inglés (tiempos verbales, concordancia, «since three years», «I am agree») se corrigen primero con reglas integradas y un pequeño modelo local pule el resto.",
+      "format": {
+        "title": "Formato",
+        "smart": "Formato inteligente",
+        "smartHint": "El modelo propio de Voicy ordena lo que dices: párrafos, listas numeradas cuando dices «primero… segundo…» y correos con saludo y despedida.",
+        "layout": "Presentación",
+        "standard": "Estándar",
+        "scannable": "Fácil de ojear",
+        "standardHint": "Párrafos tal como los dices, con listas cuando enumeras cosas.",
+        "scannableHint": "Párrafos cortos con una idea cada uno, y viñetas cuando enumeras tres cosas o más. Más fácil de leer por encima.",
+        "missing": "El modelo de formato de Voicy aún no está instalado, así que se usa el modelo de limpieza general. Se configura solo cuando Ollama está en marcha."
+      },
+      "focus": {
+        "title": "Modo Concentración",
+        "mode": "Modo Concentración",
+        "modeHint": "Un Voicy más tranquilo, diseñado pensando en el TDAH: una cosa cada vez, nada que se mueva solo, sin ventanas emergentes y con los dictados en el formato fácil de ojear.",
+        "calmMotion": "Movimiento tranquilo",
+        "calmMotionHint": "Los elementos aparecen suavemente en vez de deslizarse, y todas las animaciones son cortas.",
+        "shortSettings": "Menos ajustes",
+        "shortSettingsHint": "Muestra solo los ajustes que la gente suele cambiar. El resto está en Más ajustes.",
+        "footer": "Cada parte se puede desactivar por separado. El modo Concentración nunca añade rachas, insignias ni recordatorios.",
+        "use": "Usar el modo Concentración"
+      },
+      "editing": "Edición",
+      "tone": "Tono",
+      "levels": {
+        "title": "Niveles de edición",
+        "none": "Ninguna",
+        "light": "Ligero",
+        "medium": "Medio",
+        "high": "Alto",
+        "noneHint": "Escribe lo que dijiste.",
+        "lightHint": "Corrige muletillas, gramática, puntuación y lapsus. Las enumeraciones se convierten en listas.",
+        "mediumHint": "Además, quita repeticiones y ajusta las frases torpes.",
+        "highHint": "Además, lo reescribe como un texto breve y pulido. Se comprueban los nombres, los números, las fechas y cada «no» y «quizás»; si falta alguno, Voicy usa el nivel Ligero.",
+        "said": "Tú dices",
+        "types": "Voicy escribe",
+        "noneExample": "um so I think we should we should probably move the demo to Thursday no wait Friday because the client the client is travelling on Thursday",
+        "lightExample": "So I think we should probably move the demo to Friday because the client is travelling on Thursday.",
+        "mediumExample": "I think we should probably move the demo to Friday, because the client is travelling on Thursday.",
+        "highExample": "We should probably move the demo to Friday, as the client is travelling on Thursday."
+      }
+    },
+    "dictionary": {
+      "title": "Diccionario",
+      "intro": "Enséñale tus palabras a Voicy. También aprende por su cuenta: corrige una palabra después de que Voicy la escriba y la próxima vez acertará.",
+      "tabs": {
+        "replacements": "Correcciones",
+        "words": "Palabras",
+        "snippets": "Fragmentos"
+      },
+      "add": "Agregar",
+      "remove": "Quitar",
+      "addSnippet": "Añadir fragmento",
+      "wordPlaceholder": "Un nombre, marca o término, p. ej. Deepak",
+      "wordsFooter": "Las palabras de aquí ayudan al modelo de voz a oír bien los nombres y términos desde el principio.",
+      "wordsEmptyTitle": "Aún no hay palabras",
+      "wordsEmptyBody": "Añade nombres, productos y jerga que uses a menudo.",
+      "heardPlaceholder": "Cuando Voicy oiga",
+      "writtenPlaceholder": "Escribirlo como",
+      "replacementsFooter": "Las correcciones aprendidas se activan cuando haces el mismo cambio dos veces. Los nombres se activan enseguida.",
+      "replacementsEmptyTitle": "Aún no hay nada que corregir",
+      "replacementsEmptyBody": "Cuando corriges una palabra después de dictar, Voicy se da cuenta y la muestra aquí.",
+      "learned": "Aprendida",
+      "waiting": "Esperando una repetición",
+      "yours": "Añadida por ti",
+      "triggerPlaceholder": "Cuando digo…  p. ej. «mi dirección»",
+      "expansionPlaceholder": "Escribir esto en su lugar",
+      "snippetsFooter": "Di la frase en cualquier momento de un dictado y Voicy escribirá el texto completo.",
+      "snippetsEmptyTitle": "Aún no hay fragmentos",
+      "snippetsEmptyBody": "Guarda direcciones, enlaces, firmas y respuestas que escribes una y otra vez."
+    },
+    "learning": {
+      "intro": "Voicy mejora cuanto más lo usas. Cada corrección que haces después de que escriba es una lección que se queda en este equipo.",
+      "stats": {
+        "learned": "Palabras aprendidas",
+        "corrections": "Correcciones detectadas",
+        "apps": "Aplicaciones con tu estilo"
+      },
+      "how": "Qué aprende Voicy",
+      "fromCorrections": "Aprender de mis correcciones",
+      "fromCorrectionsHint": "Después de escribir, Voicy vuelve a leer solo el campo en el que escribió, durante 40 segundos como máximo, y anota las palabras que corriges. Nunca lee los campos de contraseña.",
+      "habits": "Adaptar el estilo a cada aplicación",
+      "habitsHint": "Si sueles borrar el punto final en WhatsApp, Voicy deja de ponerlo allí.",
+      "usage": "Tu Voicy",
+      "usageFooter": "La limpieza inteligente solo se usa cuando un dictado la necesita, así Voicy sigue siendo rápido y ligero.",
+      "dictations": "Dictados",
+      "words": "Palabras escritas",
+      "aiShare": "Necesitaron limpieza inteligente",
+      "pending": "Correcciones que esperan una repetición",
+      "reset": "Borrar lo que Voicy ha aprendido",
+      "resetHint": "Olvida las correcciones aprendidas, tus cambios y los hábitos por aplicación. Se quedan las palabras y fragmentos que añadiste.",
+      "resetButton": "Borrar…",
+      "keep": "Cancelar",
+      "confirmReset": "Borrar lo aprendido",
+      "privacy": "Todo esto se guarda en voicy.db, en la carpeta de datos de Voicy. No se sube nada."
+    },
+    "notes": {
+      "intro": "Un bloc para pensar en voz alta. Dicta aquí y copia el texto donde haga falta.",
+      "placeholder": "Mantén pulsado el atajo y empieza a hablar…",
+      "words_one": "{{count}} palabra",
+      "words_other": "{{count}} palabras",
+      "words_many": "{{count}} palabras",
+      "copy": "Copiar",
+      "clear": "Limpiar",
+      "undo": "Deshacer borrado"
+    },
+    "learnedToast": "«{{word}}» aprendida"
   }
 }

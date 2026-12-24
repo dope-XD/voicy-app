@@ -246,8 +246,10 @@ pub enum RecordingRetentionPeriod {
 #[serde(rename_all = "snake_case")]
 pub enum KeyboardImplementation {
     Tauri,
-    HandyKeys,
-    /// No built-in global shortcuts; trigger Handy via CLI flags or signals
+    /// Saved as `handy_keys` before 1.2.
+    #[serde(alias = "handy_keys")]
+    VoicyKeys,
+    /// No built-in global shortcuts; trigger Voicy via CLI flags or signals
     /// (e.g. from a Wayland compositor keybinding).
     None,
 }
@@ -257,14 +259,14 @@ impl Default for KeyboardImplementation {
         #[cfg(target_os = "linux")]
         return KeyboardImplementation::Tauri;
         #[cfg(not(target_os = "linux"))]
-        return KeyboardImplementation::HandyKeys;
+        return KeyboardImplementation::VoicyKeys;
     }
 }
 
 impl Default for PasteMethod {
     fn default() -> Self {
         // Default to CtrlV for macOS and Windows. On Linux, Shift+Insert pastes in
-        // terminals and GUI apps alike (Handy also puts the text on the primary
+        // terminals and GUI apps alike (Voicy also puts the text on the primary
         // selection, which terminals read), and unlike Direct typing it doesn't
         // depend on the keyboard layout.
         #[cfg(target_os = "linux")]
@@ -301,6 +303,8 @@ impl ModelUnloadTimeout {
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Type)]
 #[serde(rename_all = "snake_case")]
 pub enum SoundTheme {
+    /// A tape deck's key going down and coming back up.
+    Deck,
     Marimba,
     Pop,
     Custom,
@@ -309,6 +313,7 @@ pub enum SoundTheme {
 impl SoundTheme {
     fn as_str(&self) -> &'static str {
         match self {
+            SoundTheme::Deck => "deck",
             SoundTheme::Marimba => "marimba",
             SoundTheme::Pop => "pop",
             SoundTheme::Custom => "custom",
@@ -325,7 +330,7 @@ impl SoundTheme {
 }
 
 /// UI appearance mode. `System` follows the OS `prefers-color-scheme`; `Light`
-/// and `Dark` force one of the two palettes Handy already ships.
+/// and `Dark` force one of the two palettes Voicy already ships.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Type)]
 #[serde(rename_all = "snake_case")]
 pub enum Theme {
@@ -363,7 +368,7 @@ pub enum VadBackend {
     Earshot,
 }
 
-/// When Handy's spoken-language detector picks the language for Auto.
+/// When Voicy's spoken-language detector picks the language for Auto.
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Type, Default)]
 #[serde(rename_all = "snake_case")]
 pub enum LanguageDetectionMode {
@@ -403,7 +408,7 @@ impl std::ops::DerefMut for SecretMap {
     }
 }
 
-/* still handy for composing the initial JSON in the store ------------- */
+/* still voicy for composing the initial JSON in the store ------------- */
 /// The container-level `serde(default)` (backed by the `Default` impl below)
 /// guarantees every field — including ones added in the future — falls back to
 /// its `get_default_settings()` value when missing from a stored settings
@@ -594,7 +599,7 @@ fn default_model() -> String {
     "".to_string()
 }
 
-const CURRENT_SETTINGS_SCHEMA_VERSION: u32 = 3;
+const CURRENT_SETTINGS_SCHEMA_VERSION: u32 = 4;
 
 fn default_settings_schema_version() -> u32 {
     CURRENT_SETTINGS_SCHEMA_VERSION
@@ -690,11 +695,16 @@ fn default_word_correction_threshold() -> f64 {
 }
 
 fn default_paste_delay_ms() -> u64 {
+    // On Windows the clipboard is set by the time the call returns, so this
+    // only has to cover apps that react to the change before the keystroke.
+    #[cfg(target_os = "windows")]
+    return 15;
+    #[cfg(not(target_os = "windows"))]
     60
 }
 
 fn default_paste_delay_after_ms() -> u64 {
-    // Linux apps fetch the pasted text from Handy only when they handle the
+    // Linux apps fetch the pasted text from Voicy only when they handle the
     // key, so restoring the old clipboard too soon pastes the old content
     // (#502). Only new installs get this; existing settings keep their value.
     #[cfg(target_os = "linux")]
@@ -720,7 +730,7 @@ fn default_audio_feedback_volume() -> f32 {
 }
 
 fn default_sound_theme() -> SoundTheme {
-    SoundTheme::Marimba
+    SoundTheme::Deck
 }
 
 fn default_theme() -> Theme {
@@ -1417,6 +1427,21 @@ fn apply_settings_migrations(
         settings.settings_schema_version = CURRENT_SETTINGS_SCHEMA_VERSION;
         updated = true;
     }
+    if stored_schema_version < 4 {
+        // Windows' wait before pasting went from 60ms to 15ms. A value someone
+        // chose stays.
+        #[cfg(target_os = "windows")]
+        if settings.paste_delay_ms == 60 {
+            settings.paste_delay_ms = default_paste_delay_ms();
+        }
+        // The default sounds are new too. Anyone who has sounds on keeps the
+        // ones they know.
+        if !settings.audio_feedback && settings.sound_theme == SoundTheme::Marimba {
+            settings.sound_theme = default_sound_theme();
+        }
+        settings.settings_schema_version = CURRENT_SETTINGS_SCHEMA_VERSION;
+        updated = true;
+    }
 
     // The generic GPU choice was removed in favor of Auto or an exact device.
     // Normalize settings created by builds that exposed that short-lived option.
@@ -1540,18 +1565,18 @@ fn self_update_possible() -> bool {
 }
 
 /// Update checks are forced off (without touching the persisted setting) when
-/// `HANDY_DISABLE_UPDATER` is set — e.g. by the Nix package, since self-update
+/// `VOICY_DISABLE_UPDATER` is set — e.g. by the Nix package, since self-update
 /// can't work against an immutable /nix/store install — or when this build
 /// cannot install its own update (see `linux_self_update_possible`).
 pub fn update_checks_forced_disabled() -> bool {
     use std::sync::OnceLock;
     static IS_UPDATER_DISABLED: OnceLock<bool> = OnceLock::new();
     *IS_UPDATER_DISABLED
-        .get_or_init(|| utils::env_flag_enabled("HANDY_DISABLE_UPDATER") || !self_update_possible())
+        .get_or_init(|| utils::env_flag_enabled("VOICY_DISABLE_UPDATER") || !self_update_possible())
 }
 
 /// Effective updater state: the user's stored preference, overridden to `false`
-/// while `HANDY_DISABLE_UPDATER` is set. Callers deciding whether to actually
+/// while `VOICY_DISABLE_UPDATER` is set. Callers deciding whether to actually
 /// check for updates must use this rather than reading `update_checks_enabled`
 /// directly, so the forced-off state never leaks into the persisted setting.
 pub fn update_checks_effectively_enabled(settings: &AppSettings) -> bool {
@@ -1692,7 +1717,7 @@ mod tests {
             "overlay_position": "bottom",
             "debug_mode": false,
             "log_level": 2,
-            "custom_words": ["Handy", "cjpais"],
+            "custom_words": ["Voicy", "Ollama"],
             "model_unload_timeout": "min5",
             "word_correction_threshold": 0.18,
             "history_limit": 5,
@@ -1724,7 +1749,7 @@ mod tests {
             "app_language": "en",
             "experimental_enabled": false,
             "lazy_stream_close": false,
-            "keyboard_implementation": "handy_keys",
+            "keyboard_implementation": "voicy_keys",
             "show_tray_icon": true,
             "paste_delay_ms": 60,
             "typing_tool": "auto",
@@ -1802,14 +1827,14 @@ mod tests {
         let map = stored.as_object_mut().unwrap();
         map.insert("paste_delay_ms".into(), serde_json::json!("sixty"));
         map.insert("sound_theme".into(), serde_json::json!(42));
-        map.insert("custom_words".into(), serde_json::json!(["handy"]));
+        map.insert("custom_words".into(), serde_json::json!(["voicy"]));
 
         assert!(serde_json::from_value::<AppSettings>(stored.clone()).is_err());
 
         let salvaged = salvage_settings(&stored);
         assert_eq!(salvaged.paste_delay_ms, default_paste_delay_ms());
         assert_eq!(salvaged.sound_theme, default_sound_theme());
-        assert_eq!(salvaged.custom_words, vec!["handy".to_string()]);
+        assert_eq!(salvaged.custom_words, vec!["voicy".to_string()]);
     }
 
     #[cfg(target_os = "linux")]

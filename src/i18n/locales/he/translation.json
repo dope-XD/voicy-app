@@ -10,16 +10,29 @@
     "secureInputWarning": "⚠ קיצורי המקשים חסומים על ידי Secure Input",
     "language": "שפה",
     "autoLanguage": "אוטומטי",
-    "otherLanguages": "שפות אחרות"
+    "otherLanguages": "שפות אחרות",
+    "updated": "Voicy עודכן",
+    "updatedBody": "הגרסה שלך עכשיו היא {version}."
   },
   "sidebar": {
-    "general": "כללי",
+    "general": "הגדרות",
     "models": "מודלים",
     "advanced": "מתקדם",
     "postProcessing": "עיבוד משלים",
     "history": "היסטוריה",
     "debug": "ניפוי שגיאות",
-    "about": "אודות"
+    "about": "אודות",
+    "home": "בית",
+    "navigation": "ניווט",
+    "holdToTalk": "לחיצה ארוכה כדי להכתיב בכל מקום",
+    "notes": "פתקים",
+    "dictionary": "מילון",
+    "style": "סגנון",
+    "learning": "למידה",
+    "focusMode": "מצב ריכוז",
+    "focusModeHint": "רגוע יותר, מתאים לבעלי ADHD",
+    "moreSettings": "עוד הגדרות",
+    "fewerSettings": "פחות הגדרות"
   },
   "onboarding": {
     "customModelDescription": "לא נתמך באופן רשמי",
@@ -109,7 +122,8 @@
       "hint": {
         "pickOne": "בחר לפחות שפה אחת",
         "weak_one": "{{languages}}: עדיין אין מודל ששומע אותה היטב",
-        "weak_other": "{{languages}}: עדיין אין מודל ששומע אותן היטב"
+        "weak_other": "{{languages}}: עדיין אין מודל ששומע אותן היטב",
+        "weak_two": "{{languages}}: עדיין אין מודל ששומע אותן היטב"
       }
     },
     "download": {
@@ -170,7 +184,7 @@
     },
     "try": {
       "title": "בוא ננסה!",
-      "subtitle": "Voicy בפינה, ילווה אותך בדרך",
+      "subtitle": "Voicy נמצא בפינה ומדריך אותך צעד אחר צעד",
       "noteLabel": "פתק",
       "placeholder": "פתק חדש",
       "hold": "החזק את <keys/> ודבר.",
@@ -179,12 +193,10 @@
       "tapAgain": "הקש שוב על <keys/> כשתסיים.",
       "watch": "תסתכל על הפתק.",
       "changeKeys": "שנה את קיצור המקשים, {{keys}}",
-      "doneHold": "כיף! ככה מחזיקים.",
+      "doneHold": "ככה מחזיקים.",
       "doneHoldNext": "הלאה, בלי ידיים.",
-      "doneTap": "תן כאן כיף! ככה מקישים.",
+      "doneTap": "ככה מקישים.",
       "doneTapNext": "עכשיו נסה להחזיק אותם בזמן שאתה מדבר.",
-      "giveFive": "הצלחת! תן כיף",
-      "highFive": "כיף",
       "slowLine": "{{name}} לקח {{wait}} במחשב הזה. <faster>נסה מודל מהיר יותר</faster>",
       "nothingTyped": "הממ, שום דבר לא נחת.",
       "nothingTypedSub": "לחץ קודם בתוך הפתק, ואז נסה שוב.",
@@ -194,14 +206,14 @@
       "noWordsSub": "נסה שוב, ואמור משפט שלם.",
       "finish": "סיום",
       "skip": "דלג",
-      "seconds": "{{value}} שנ׳"
+      "seconds": "{{value}} שנ׳",
+      "gotIt": "זה כבר אצלך."
     },
     "done": {
       "title": "הכול מוכן",
       "subMac": "Voicy נמצא עכשיו בשורת התפריטים. החזק או הקש על <keys/> בכל אפליקציה כדי לדבר.",
       "subTray": "Voicy נמצא עכשיו במגש המערכת. החזק או הקש על <keys/> בכל אפליקציה כדי לדבר.",
       "hint": "אפשר לשנות את אלה אחר כך בהגדרות",
-      "highFiveLabel": "כיף",
       "atLogin": "הפעל את Voicy כשאני נכנס למערכת",
       "finish": "סיום",
       "panel": {
@@ -303,7 +315,8 @@
     "addAnother": "הוסף עוד",
     "remove": "הסר את {{language}}",
     "alreadyAdded_one": "{{languages}} כבר נוספה.",
-    "alreadyAdded_other": "{{languages}} כבר נוספו."
+    "alreadyAdded_other": "{{languages}} כבר נוספו.",
+    "alreadyAdded_two": "{{languages}} כבר נוספו."
   },
   "modelSelector": {
     "custom": "מותאם אישית",
@@ -328,7 +341,7 @@
       "title": "הגדרות עבור {{model}}"
     },
     "general": {
-      "title": "כללי",
+      "title": "קיצורי מקשים",
       "shortcut": {
         "title": "קיצורי מקשים של Voicy",
         "description": "הגדר קיצורי מקשים כדי להפעיל הקלטה ותמלול דיבור",
@@ -338,8 +351,8 @@
         "pressKeys": "לחץ על המקשים...",
         "bindings": {
           "transcribe": {
-            "name": "קיצור מקשים לתמלול",
-            "description": "קיצור המקלדת להקלטה ולתמלול הקול שלך."
+            "name": "לחיצה לדיבור",
+            "description": "מחזיקים כדי להכתיב, משחררים כדי להדביק. הקשה אחת ממשיכה את ההקלטה עד ההקשה הבאה."
           },
           "cancel": {
             "name": "קיצור מקשים לביטול",
@@ -348,6 +361,18 @@
           "transcribe_with_post_process": {
             "name": "קיצור לעיבוד משלים",
             "description": "אופציונלי: קיצור מקשים ייעודי שתמיד מפעיל עיבוד AI על התמלול."
+          },
+          "hands_free": {
+            "name": "ללא ידיים",
+            "description": "מתחיל הקלטה שנמשכת גם אחרי שחרור המקש. לחיצה על מקש הדיבור או שוב על המקש הזה תעצור אותה."
+          },
+          "paste_last": {
+            "name": "הדבקת התמלול האחרון",
+            "description": "מדביק שוב את התמלול האחרון במקום שבו נמצא הסמן."
+          },
+          "command_mode": {
+            "name": "מצב פקודה",
+            "description": "בוחרים טקסט, מחזיקים את המקש הזה ואומרים מה לעשות: ״תנסח את זה רשמית״, ״תתרגם להינדי״. אם לא נבחר דבר, Voicy כותב את מה שתבקשו."
           }
         },
         "errors": {
@@ -402,6 +427,7 @@
       "untestedNote": "לא נבדקו עם Voicy. ייתכן שהם איטיים יותר או שיעשו יותר טעויות.",
       "untestedHidden_one": "עוד מודל {{count}} לא מותאם להכתבה. חפש כדי למצוא אותו.",
       "untestedHidden_other": "עוד {{count}} מודלים לא מותאמים להכתבה. חפש כדי למצוא אותם.",
+      "untestedHidden_two": "עוד {{count}} מודלים לא מותאמים להכתבה. חפש כדי למצוא אותם.",
       "emptyYours": "עדיין אין מודלים. בחר אחד למטה: הוא יורד, ואז Voicy משתמש בו.",
       "showMore": "הצג עוד {{count}}",
       "showFewer": "הצג פחות",
@@ -716,7 +742,12 @@
       "showMore": "הצג עוד",
       "showLess": "הצג פחות",
       "dropTitle": "שחררו כדי לתמלל",
-      "dropDescription": "הוא יופיע בהיסטוריה."
+      "dropDescription": "הוא יופיע בהיסטוריה.",
+      "voicyIntro": "כל מה שהכתבת, מהחדש לישן.",
+      "showSpoken": "הצגת מה שאמרת",
+      "showEdited": "הצגת הטקסט הערוך",
+      "listen": "האזנה",
+      "hidePlayer": "הסתרת הנגן"
     },
     "debug": {
       "title": "ניפוי שגיאות",
@@ -742,7 +773,7 @@
       "updateChecks": {
         "label": "בדוק עדכונים",
         "description": "בדוק אוטומטית אם קיימות גרסאות חדשות של Voicy",
-        "lockedDescription": "מושבת על ידי תצורת המערכת (HANDY_DISABLE_UPDATER)"
+        "lockedDescription": "מושבת על ידי תצורת המערכת (VOICY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
         "title": "תצוגה מקדימה של מה חדש",
@@ -775,7 +806,12 @@
       },
       "soundTheme": {
         "label": "ערכת צלילים",
-        "description": "בחר ערכת צלילים להתחלה ולסיום ההקלטה"
+        "description": "בחר ערכת צלילים להתחלה ולסיום ההקלטה",
+        "deck": "טייפ קסטות",
+        "marimba": "מרימבה",
+        "pop": "פופ",
+        "custom": "מותאם אישית",
+        "play": "השמעת שני הצלילים"
       },
       "wordCorrectionThreshold": {
         "title": "סף תיקון מילים",
@@ -882,13 +918,8 @@
       },
       "sourceCode": {
         "title": "קוד מקור",
-        "description": "צפה בקוד המקור ותרום",
+        "description": "הקוד והיסטוריית הגרסאות של Voicy",
         "button": "צפה ב-GitHub"
-      },
-      "supportDevelopment": {
-        "title": "תמיכה בפיתוח",
-        "description": "עזור לנו להמשיך לבנות את Voicy",
-        "button": "תרומה"
       },
       "acknowledgments": {
         "title": "תודות",
@@ -897,7 +928,28 @@
           "description": "הסקה מהירה לביצועים גבוהים עבור מודל זיהוי הדיבור Whisper של OpenAI",
           "details": "Voicy משתמש ב-ggml לתמלול מהיר ומקומי. תודה לעבודה המדהימה של Georgi Gerganov וכל התורמים."
         }
+      },
+      "licences": {
+        "title": "רישיונות",
+        "description": "פרויקטי הקוד הפתוח ש-Voicy בנוי עליהם, עם הנוסח המלא של כל רישיון",
+        "button": "הצגת הרישיונות",
+        "search": "חיפוש חבילות"
       }
+    },
+    "hindiScript": {
+      "title": "כתב הינדי",
+      "description": "איך Voicy כותב את ההינדי שמדברים אליו. הינגליש משתמש באותיות לטיניות, כמו שרוב האנשים כותבים בצ׳אטים.",
+      "options": {
+        "hinglish": "Hinglish",
+        "devanagari": "דוואנאגרי"
+      }
+    },
+    "page": {
+      "general": "כללי",
+      "search": "חיפוש בהגדרות",
+      "clearSearch": "ניקוי החיפוש",
+      "noResults": "אין הגדרות מתאימות",
+      "noResultsHint": "כדאי לנסות פחות מילים, או את השם של מה שרוצים לשנות."
     }
   },
   "footer": {
@@ -987,12 +1039,231 @@
   "secureInput": {
     "blockedWithCulprit_one": "ייתכן ש-{{name}} חוסם קיצור דרך אחד",
     "blockedWithCulprit_other": "ייתכן ש-{{name}} חוסם {{count}} קיצורי דרך",
+    "blockedWithCulprit_two": "ייתכן ש-{{name}} חוסם {{count}} קיצורי דרך",
     "blockedNoCulprit_one": "macOS חוסם זמנית קיצור דרך אחד",
     "blockedNoCulprit_other": "macOS חוסם זמנית {{count}} קיצורי דרך",
+    "blockedNoCulprit_two": "macOS חוסם זמנית {{count}} קיצורי דרך",
     "recorderBlockedWithCulprit": "ייתכן ש-{{name}} חוסם שינויים בקיצורי דרך",
     "recorderBlockedNoCulprit": "macOS חוסם זמנית שינויים בקיצורי דרך",
     "learnMore": "איך לתקן את זה",
     "recorderBlocked": "לא ניתן להקליט קיצורים כרגע — Secure Input של macOS חוסם אירועי מקשים. פתור תחילה את אזהרת Secure Input.",
     "dismiss": "התעלם"
+  },
+  "home": {
+    "greeting": {
+      "morning": "בוקר טוב",
+      "afternoon": "צהריים טובים",
+      "evening": "ערב טוב",
+      "night": "עובדים עד מאוחר"
+    },
+    "subtitleBefore": "לחיצה ארוכה",
+    "subtitleAfter": "בכל אפליקציה ופשוט לדבר.",
+    "stats": {
+      "words": "מילים השבוע",
+      "dictations": "הכתבות השבוע",
+      "saved": "חיסכון לעומת הקלדה"
+    },
+    "minutes_one": "{{count}} דק׳",
+    "minutes_other": "{{count}} דק׳",
+    "minutes_two": "{{count}} דק׳",
+    "hours_one": "{{count}} שע׳",
+    "hours_other": "{{count}} שע׳",
+    "hours_two": "{{count}} שע׳",
+    "keys": {
+      "pushToTalk": "לחיצה לדיבור",
+      "handsFree": "ללא ידיים",
+      "pasteLast": "הדבקת התמלול האחרון",
+      "cancel": "ביטול",
+      "command": "מצב פקודה"
+    },
+    "recent": "אחרונים",
+    "justNow": "ממש עכשיו",
+    "copy": "העתק",
+    "empty": {
+      "title": "עדיין לא הוכתב דבר",
+      "body": "שימו את הסמן בכל מקום, החזיקו את קיצור המקשים ודברו. המילים יופיעו בדיוק במקום שבו מקלידים."
+    },
+    "setup": {
+      "title": "Voicy מתכונן",
+      "body": "מוריד את {{model}}, מודל הדיבור שהכי מתאים למחשב הזה. אפשר להמשיך לעבוד.",
+      "size": "{{done}} מתוך {{total}} MB"
+    },
+    "copied": "הועתק",
+    "focus": {
+      "holdToTalk": "לחיצה ארוכה כדי לדבר",
+      "howItWorks": "מדברים ואז משחררים. המילים יופיעו במקום הסמן.",
+      "last": "ההכתבה האחרונה",
+      "wrongPlace": "הגיע למקום הלא נכון? אפשר להדביק שוב עם",
+      "saved": "השבוע חסכת בערך {{time}} של הקלדה.",
+      "allShortcuts": "כל קיצורי המקשים",
+      "hideShortcuts": "הסתרת קיצורי המקשים"
+    },
+    "shortcuts": "קיצורי מקשים"
+  },
+  "voicy": {
+    "style": {
+      "byApp": "עריכה לפי אפליקציה",
+      "byAppFooter": "Voicy בודק באיזו אפליקציה מקלידים ועורך בהתאם. המילים המקוריות שלך תמיד נשמרות בהיסטוריה.",
+      "categories": {
+        "personal": "הודעות אישיות",
+        "work": "הודעות עבודה",
+        "email": "אימייל",
+        "other": "כל השאר",
+        "code": "עורכי קוד ומסופים"
+      },
+      "tones": {
+        "formal": "רשמי",
+        "casual": "יומיומי",
+        "veryCasual": "יומיומי מאוד"
+      },
+      "cleanup": "ניקוי",
+      "smartCleanup": "ניקוי עם AI",
+      "smartCleanupHint": "מודל מקומי קטן מתקן את מה שזיהוי הדיבור לא יכול: תיקונים תוך כדי דיבור (״בחמש, לא, בשש״), רשימות בעל פה וגלישות מהנושא.",
+      "fillers": "הסרת גמגומים",
+      "fillersHint": "״את את״ הופך ל״את״. חזרות מכוונות כמו ״jaldi jaldi״ נשארות.",
+      "voiceCommands": "עיצוב בדיבור",
+      "voiceCommandsHint": "אומרים ״new line״, ״new paragraph״, ״comma״ או ״question mark״. בהינדי: ״nayi line״, ״naya para״.",
+      "ai": {
+        "title": "AI מקומי",
+        "footer": "פועל על המחשב שלך דרך Ollama. שום דבר ממה שנאמר לא נשלח לשום מקום. המודל מפנה את הזיכרון אחרי שתי דקות של מנוחה.",
+        "engine": "Ollama",
+        "running_one": "פועל, מודלים מותקנים: {{count}}",
+        "running_other": "פועל, מודלים מותקנים: {{count}}",
+        "running_two": "פועל, מודלים מותקנים: {{count}}",
+        "notRunning": "לא פועל. הניקוי החכם ומצב הפקודה צריכים אותו.",
+        "on": "מוכן",
+        "off": "כבוי",
+        "cleanupModel": "מודל לניקוי",
+        "cleanupModelHint": "כאן קטן ומהיר זה הכי טוב.",
+        "commandModel": "מודל למצב פקודה",
+        "commandModelHint": "כאן גדול יותר זה טוב יותר; הוא פועל רק כשמבקשים.",
+        "auto": "אוטומטי ({{model}})",
+        "autoNone": "אוטומטי",
+        "suggest": "לניקוי מהיר יותר שמשאיר מקום למודל הדיבור על ה-GPU, כדאי להוסיף מודל קטן:",
+        "install": "התקינו את Ollama מ-ollama.com ואז הוסיפו מודל קטן:"
+      },
+      "polish": "ליטוש כל הכתבה",
+      "polishHint": "פיסוק, אותיות גדולות ודקדוק בסיסי נכונים בכל מה שנאמר, בפחות משנייה עם מודל קטן.",
+      "recognition": "איך שומעים אותך",
+      "whisperBoost": "הגברת לחישות",
+      "whisperBoostHint": "מגביר דיבור שקט, כך שגם לחישה או מיקרופון רחוק נשמעים היטב. דיבור רגיל נשאר כמו שהוא.",
+      "voiceFocus": "התמקדות בקול שלי",
+      "voiceFocusHint": "Voicy לומד את הקול שלך מההכתבות הראשונות, ואז מסיר אנשים אחרים שמדברים בקרבת מקום. אם מדברים בו-זמנית, הוא שומר הכול ועוקב אחרי הקול הקרוב יותר.",
+      "voiceFocusRelearn": "ללמוד מחדש את הקול שלי",
+      "voiceFocusReset": "נשכח. Voicy ילמד שוב את הקול שלך מההכתבות הבאות.",
+      "contextNames": "שימוש בשמות שעל המסך",
+      "contextNamesHint": "כשמתחילים לדבר, Voicy קורא את כותרת הצ׳אט או החלון ואת הטקסט שעונים עליו, כדי לאיית שמות נכון. הקריאה היא רק באותו רגע, ושום דבר לא נשמר.",
+      "grammar": "דקדוק",
+      "grammarBest": "הטוב ביותר",
+      "grammarFast": "המהיר ביותר",
+      "grammarBestHint": "משתמש במודל מקומי גדול יותר שתופס עוד כמה טעויות דקדוק. דורש כרטיס מסך עם 11 GB ומעלה; בכרטיסים קטנים יותר הוא חולק זיכרון עם זיהוי הדיבור ומאט הכול.",
+      "grammarFastHint": "כמעט מיידי. טעויות נפוצות באנגלית (זמנים, התאמה, ״since three years״, ״I am agree״) מתוקנות קודם בכללים מובנים, ואז מודל מקומי קטן מלטש את השאר.",
+      "format": {
+        "title": "עיצוב",
+        "smart": "עיצוב חכם",
+        "smartHint": "המודל של Voicy מסדר את מה שנאמר: פסקאות, רשימות ממוספרות כשאומרים ״ראשית… שנית…״, ואימיילים עם פתיחה וסיום.",
+        "layout": "פריסה",
+        "standard": "רגילה",
+        "scannable": "נוחה לסריקה",
+        "standardHint": "פסקאות כמו שנאמרו, עם רשימות כשמונים דברים.",
+        "scannableHint": "פסקאות קצרות עם רעיון אחד בכל אחת, ותבליטים כשמונים שלושה דברים ומעלה. קל יותר לעבור עליהן במבט.",
+        "missing": "מודל העיצוב של Voicy עדיין לא מותקן, ולכן נעשה שימוש במודל הניקוי הכללי. הוא מוגדר לבד כש-Ollama פועל."
+      },
+      "focus": {
+        "title": "מצב ריכוז",
+        "mode": "מצב ריכוז",
+        "modeHint": "Voicy רגוע יותר, שתוכנן מתוך מחשבה על ADHD: דבר אחד בכל פעם, שום דבר לא זז מעצמו, בלי חלונות קופצים, והכתבות בפריסה נוחה לסריקה.",
+        "calmMotion": "תנועה רגועה",
+        "calmMotionHint": "דברים מופיעים בהדרגה במקום להחליק, וכל אנימציה קצרה.",
+        "shortSettings": "פחות הגדרות",
+        "shortSettingsHint": "מציג רק הגדרות שאנשים משנים. השאר נמצאות תחת ״עוד הגדרות״.",
+        "footer": "אפשר לכבות כל חלק בנפרד. מצב ריכוז לעולם לא מוסיף רצפים, תגים או תזכורות.",
+        "use": "שימוש במצב ריכוז"
+      },
+      "editing": "עריכה",
+      "tone": "טון",
+      "levels": {
+        "title": "רמות עריכה",
+        "none": "ללא",
+        "light": "קלה",
+        "medium": "בינונית",
+        "high": "גבוהה",
+        "noneHint": "כותב את מה שנאמר.",
+        "lightHint": "מתקן מילות מילוי, דקדוק, פיסוק ופליטות פה. מנייה הופכת לרשימה.",
+        "mediumHint": "גם חותך חזרות ומהדק משפטים מסורבלים.",
+        "highHint": "גם משכתב לטקסט קצר ומלוטש. שמות, מספרים, תאריכים וכל ״לא״ ו״אולי״ נבדקים; אם משהו חסר, Voicy משתמש ברמה הקלה.",
+        "said": "מה שאומרים",
+        "types": "מה ש-Voicy כותב",
+        "noneExample": "um so I think we should we should probably move the demo to Thursday no wait Friday because the client the client is travelling on Thursday",
+        "lightExample": "So I think we should probably move the demo to Friday because the client is travelling on Thursday.",
+        "mediumExample": "I think we should probably move the demo to Friday, because the client is travelling on Thursday.",
+        "highExample": "We should probably move the demo to Friday, as the client is travelling on Thursday."
+      }
+    },
+    "dictionary": {
+      "title": "מילון",
+      "intro": "אפשר ללמד את Voicy את המילים שלך. הוא גם לומד לבד: מתקנים מילה אחרי ש-Voicy כתב אותה, ובפעם הבאה היא תהיה נכונה.",
+      "tabs": {
+        "replacements": "תיקונים",
+        "words": "מילים",
+        "snippets": "קטעים מוכנים"
+      },
+      "add": "הוסף",
+      "remove": "הסרה",
+      "addSnippet": "הוספת קטע מוכן",
+      "wordPlaceholder": "שם, מותג או מונח, למשל Deepak",
+      "wordsFooter": "המילים כאן עוזרות למודל הדיבור לשמוע שמות ומונחים נכון כבר מההתחלה.",
+      "wordsEmptyTitle": "עדיין אין מילים",
+      "wordsEmptyBody": "אפשר להוסיף שמות, מוצרים ומונחים מקצועיים שבשימוש תדיר.",
+      "heardPlaceholder": "כש-Voicy שומע",
+      "writtenPlaceholder": "לכתוב",
+      "replacementsFooter": "תיקונים שנלמדו מופעלים אחרי שמתקנים את אותו הדבר פעמיים. שמות מופעלים מיד.",
+      "replacementsEmptyTitle": "עדיין אין מה לתקן",
+      "replacementsEmptyBody": "כשמתקנים מילה אחרי הכתבה, Voicy שם לב ומציג אותה כאן.",
+      "learned": "נלמד",
+      "waiting": "בהמתנה לחזרה",
+      "yours": "נוסף על ידך",
+      "triggerPlaceholder": "כשאני אומר…  למשל ״הכתובת שלי״",
+      "expansionPlaceholder": "לכתוב את זה במקום",
+      "snippetsFooter": "אומרים את הביטוי בכל מקום בהכתבה ו-Voicy כותב את הטקסט המלא.",
+      "snippetsEmptyTitle": "עדיין אין קטעים מוכנים",
+      "snippetsEmptyBody": "אפשר לשמור כתובות, קישורים, חתימות ותשובות שמקלידים שוב ושוב."
+    },
+    "learning": {
+      "intro": "ככל שמשתמשים ב-Voicy יותר, הוא משתפר. כל תיקון אחרי שהוא כותב הוא שיעור, שנשמר במחשב הזה.",
+      "stats": {
+        "learned": "מילים שנלמדו",
+        "corrections": "תיקונים שזוהו",
+        "apps": "אפליקציות בסגנון שלך"
+      },
+      "how": "מה Voicy לומד",
+      "fromCorrections": "ללמוד מהתיקונים שלי",
+      "fromCorrectionsHint": "אחרי ההקלדה, Voicy קורא בחזרה רק את השדה שבו כתב, למשך 40 שניות לכל היותר, ורושם את המילים שתוקנו. שדות סיסמה לעולם לא נקראים.",
+      "habits": "התאמת הסגנון לכל אפליקציה",
+      "habitsHint": "אם הנקודה בסוף נמחקת תמיד בוואטסאפ, Voicy יפסיק להוסיף אותה שם.",
+      "usage": "ה-Voicy שלך",
+      "usageFooter": "הניקוי החכם פועל רק כשצריך, וכך Voicy נשאר מהיר וקל.",
+      "dictations": "הכתבות",
+      "words": "מילים שנכתבו",
+      "aiShare": "נדרש ניקוי חכם",
+      "pending": "תיקונים שמחכים לחזרה",
+      "reset": "איפוס מה ש-Voicy למד",
+      "resetHint": "שוכח תיקונים שנלמדו, את העריכות שלך ואת ההרגלים בכל אפליקציה. מילים וקטעים שהוספת נשארים.",
+      "resetButton": "איפוס…",
+      "keep": "ביטול",
+      "confirmReset": "איפוס הלמידה",
+      "privacy": "הכול נמצא ב-voicy.db בתיקיית הנתונים של Voicy. שום דבר לא מועלה."
+    },
+    "notes": {
+      "intro": "פנקס טיוטה לחשיבה בקול. מכתיבים כאן ואז מעתיקים לאן שצריך.",
+      "placeholder": "החזיקו את קיצור המקשים והתחילו לדבר…",
+      "words_one": "מילים: {{count}}",
+      "words_other": "מילים: {{count}}",
+      "words_two": "מילים: {{count}}",
+      "copy": "העתק",
+      "clear": "נקה",
+      "undo": "ביטול הניקוי"
+    },
+    "learnedToast": "נלמדה המילה ״{{word}}״"
   }
 }

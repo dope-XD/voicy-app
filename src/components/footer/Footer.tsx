@@ -27,8 +27,8 @@ const Footer: React.FC<FooterProps> = ({ onShowHistory }) => {
   }, []);
 
   return (
-    <div className="w-full h-[38px] shrink-0 border-t border-line bg-background">
-      <div className="h-full flex justify-between items-center text-[12px] px-4 text-ink-2">
+    <div className="w-full h-[36px] shrink-0 border-t border-line bg-sidebar">
+      <div className="h-full flex justify-between items-center px-[18px] text-[12.5px] text-ink-2">
         <div className="flex items-center gap-4">
           <ModelSelector />
           <TranscriptionStatus onShowHistory={onShowHistory} />
@@ -36,7 +36,7 @@ const Footer: React.FC<FooterProps> = ({ onShowHistory }) => {
 
         <div className="flex items-center gap-3">
           {/* eslint-disable-next-line i18next/no-literal-string */}
-          <span className="text-ink-3 tabular-nums">v{version}</span>
+          <span className="tabular-nums">v{version}</span>
           <NoticeChip />
         </div>
       </div>

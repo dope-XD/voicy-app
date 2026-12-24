@@ -30,7 +30,7 @@ export const DebugSettings: React.FC<DebugSettingsProps> = ({
   const { t } = useTranslation();
 
   return (
-    <div className="max-w-3xl w-full mx-auto space-y-6">
+    <div className="w-full max-w-3xl space-y-7">
       <SettingsGroup title={t("settings.debug.title")}>
         <LogLevelSelector grouped={true} />
         <OnboardingPreview

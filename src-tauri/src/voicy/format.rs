@@ -3,19 +3,19 @@
 //! bullet and numbered lists, email layout). It needs no instructions or
 //! examples in the prompt, so it answers in about 0.1-0.2 s.
 //!
-//! The model was trained with two layouts ("mode: normal" / "mode: scannable"),
-//! but Voicy always asks for normal: from v4 on, its scannable mode joins
-//! sentences with commas, while normal writes them apart and makes the same
-//! lists. Focus mode's Scannable layout (short paragraphs) is then done
-//! deterministically by [`layout`].
+//! It was trained on three edit levels ("edit: light", "medium", "high"), so
+//! one model serves every app. Focus mode's Scannable layout (short
+//! paragraphs) is done afterwards, without the model, by [`layout`].
 //!
 //! Training data and scripts live outside the app (voicy-train).
 
 use std::time::{Duration, Instant};
 
 use log::{debug, warn};
+use once_cell::sync::Lazy;
+use regex::Regex;
 
-use super::{context::AppCategory, guard, llm};
+use super::{config::EditLevel, context::AppCategory, guard, llm, passages};
 
 /// The Ollama model name Voicy's formatter is installed under.
 pub const MODEL: &str = "voicy-format";
@@ -33,10 +33,10 @@ pub fn installed(models: &[String]) -> bool {
 
 /// The release of the model below. Bump it with the URL and digest to ship a
 /// retrained model: installs that have an older one fetch it on launch.
-pub const VERSION: u32 = 5;
+pub const VERSION: u32 = 6;
 const GGUF_URL: &str =
-    "https://github.com/dope-XD/voicy-format/releases/download/v5/voicy-format-v5.q8_0.gguf";
-const GGUF_SHA256: &str = "7b7f14378d3e4c6ae4b3da31874bb994f30283dfa8b8c9ade4e4c558056d118c";
+    "https://github.com/dope-XD/voicy-format/releases/download/v6/voicy-format-v6.q4_k_m.gguf";
+const GGUF_SHA256: &str = "16e668e39ee2cab0165d0703ac08403ad14e8002c654aa8643b97820027d73a3";
 
 /// The prompt format the model was trained on: plain ChatML, no thinking
 /// block (Qwen3's own template would add one).
@@ -99,7 +99,7 @@ async fn download(path: &std::path::Path) -> Result<(), String> {
     super::fetch::download(GGUF_URL, GGUF_SHA256, path).await
 }
 
-/// Sends the file to Ollama's blob store in 1 MB pieces (it's ~640 MB, too
+/// Sends the file to Ollama's blob store in 1 MB pieces (it's ~1.1 GB, too
 /// big to hold in memory).
 async fn upload(
     ollama: &reqwest::Client,
@@ -134,8 +134,13 @@ async fn upload(
     }
 }
 
-fn system_prompt(names: &[String]) -> String {
-    let mut system = String::from("Format this dictation. mode: normal");
+fn system_prompt(level: EditLevel, names: &[String]) -> String {
+    let edit = match level {
+        EditLevel::None | EditLevel::Light => "light",
+        EditLevel::Medium => "medium",
+        EditLevel::High => "high",
+    };
+    let mut system = format!("Format this dictation. edit: {edit}");
     if !names.is_empty() {
         system.push_str("\nnames: ");
         system.push_str(&names.join(", "));
@@ -143,38 +148,88 @@ fn system_prompt(names: &[String]) -> String {
     system
 }
 
-/// Formats `text`, or None when the model isn't there, fails, or its output
-/// doesn't pass the guard (then the rules-only text is used).
-pub async fn run(
+/// Formats `text` at the asked level, or None when the model isn't there or
+/// fails, or its output changes what was said (then the rules-only text is
+/// used). A rewrite that fails the meaning check is tried once more as a
+/// light edit, which still removes fillers and lays the text out.
+pub async fn run(base: &str, text: &str, level: EditLevel, names: &[String]) -> Option<String> {
+    run_model(base, MODEL, text, level, names).await.0
+}
+
+/// [`run`] with any model. Also returns each rejected output and the reason,
+/// for the scoring harness.
+pub(crate) async fn run_model(
     base: &str,
+    model: &str,
     text: &str,
-    // The speaker corrected themselves or spoke a list: words may be dropped.
-    rewrite: bool,
+    level: EditLevel,
     names: &[String],
-) -> Option<String> {
-    let system = system_prompt(names);
-    let max_tokens = (text.split_whitespace().count() * 2 + 64).min(1536);
-    let started = Instant::now();
-    match llm::chat(base, MODEL, &system, &[], text, max_tokens, TIMEOUT).await {
-        Ok(out) => {
-            debug!("Formatted with {MODEL} in {:?}", started.elapsed());
-            let ok = if rewrite {
-                guard::accept(text, &out)
-            } else {
-                guard::accept_format(text, &out)
-            };
-            if ok {
-                Some(plain_marks(text, &out))
-            } else {
-                warn!("Formatter output rejected by the guard; keeping the rules-only text");
-                None
-            }
-        }
-        Err(e) => {
-            warn!("Formatter failed: {e}");
-            None
+) -> (Option<String>, Vec<(String, String)>) {
+    let rewrites = level == EditLevel::High && !guard::hinglish(text);
+    if !rewrites {
+        let level = match level {
+            EditLevel::High => EditLevel::Medium,
+            level => level,
+        };
+        if let Some(out) = passages::run(base, model, text, level, names).await {
+            return (Some(out), Vec::new());
         }
     }
+    let (mut out, rejected) = run_whole(base, model, text, level, names).await;
+    if rewrites && out.is_none() {
+        out = passages::run(base, model, text, EditLevel::Light, names).await;
+    }
+    (out, rejected)
+}
+
+/// The whole text in one go.
+pub(super) async fn run_whole(
+    base: &str,
+    model: &str,
+    text: &str,
+    level: EditLevel,
+    names: &[String],
+) -> (Option<String>, Vec<(String, String)>) {
+    let max_tokens = (text.split_whitespace().count() * 2 + 64).min(1536);
+    let mut rejected = Vec::new();
+    // What to ask for, and the check it has to pass.
+    let (light, medium) = (EditLevel::Light, EditLevel::Medium);
+    let tries: &[(EditLevel, EditLevel)] = match level {
+        EditLevel::None => &[],
+        EditLevel::Light =>
+        // A second answer that is still only a light edit beats none.
+        {
+            &[(light, light), (medium, light)]
+        }
+        EditLevel::Medium => &[(medium, medium), (light, light)],
+        // "Polished" Hinglish reads stiff and bends the meaning, so High
+        // stops at tightening it.
+        EditLevel::High if guard::hinglish(text) => &[(medium, medium), (light, light)],
+        // A long text falls back to its Light passages instead (`run_model`).
+        EditLevel::High if passages::split(text).len() > 1 => &[(EditLevel::High, EditLevel::High)],
+        EditLevel::High => &[(EditLevel::High, EditLevel::High), (light, light)],
+    };
+    for (level, strict) in tries {
+        let started = Instant::now();
+        let system = system_prompt(*level, names);
+        match llm::chat(base, model, &system, &[], text, max_tokens, TIMEOUT).await {
+            Ok(out) => {
+                debug!("Formatted ({level:?}) in {:?}", started.elapsed());
+                match guard::check(text, &out, *strict) {
+                    Ok(()) => return (Some(plain_marks(text, &out)), rejected),
+                    Err(why) => {
+                        warn!("Formatter output ({level:?}) rejected by the meaning check");
+                        rejected.push((out, why));
+                    }
+                }
+            }
+            Err(e) => {
+                warn!("Formatter failed: {e}");
+                break;
+            }
+        }
+    }
+    (None, rejected)
 }
 
 /// The model sometimes turns a plain sentence into "Thanks!" or joins two
@@ -220,7 +275,7 @@ pub fn layout(text: &str, category: AppCategory, scannable: bool) -> String {
     render_bullets(&out, category)
 }
 
-const GREETINGS: [&str; 7] = [
+const GREETINGS: &[&str] = &[
     "hi ",
     "hey ",
     "hello ",
@@ -228,12 +283,32 @@ const GREETINGS: [&str; 7] = [
     "hii ",
     "namaste ",
     "good morning ",
+    "hello,",
+    "hi,",
+    "hey,",
 ];
 
 /// A message that ends in a sign-off ("Thanks,\nRahul") is an email: the
 /// greeting gets its own line and the body sits between blank lines. Only
 /// line breaks change.
 fn email_shape(text: &str) -> String {
+    // "Dear sir, the meter is wrong. Regards, Ramesh." on one line.
+    static SIGNED: Lazy<Regex> = Lazy::new(|| {
+        Regex::new(r"[.?!]\s+((?i:thanks|thank you|many thanks|thanks and regards|regards|best|best regards|kind regards|warm regards|cheers|sincerely|yours sincerely|yours faithfully|yours truly)),\s+(\p{Lu}[\p{L}.'-]*(?:\s+\p{Lu}[\p{L}.'-]*){0,2})\s*$").expect("valid regex")
+    });
+    let lower = text.to_lowercase();
+    if !text.contains('\n') && GREETINGS.iter().any(|g| lower.starts_with(g)) {
+        if let Some(end) = SIGNED.captures(text) {
+            let whole = end.get(0).map_or(0, |m| m.start());
+            let split = format!(
+                "{}\n{},\n{}",
+                &text[..=whole],
+                &end[1],
+                end[2].trim_end_matches('.')
+            );
+            return email_shape(&split);
+        }
+    }
     let lines: Vec<&str> = text.lines().collect();
     let n = lines.len();
     if n < 2 {
@@ -254,6 +329,25 @@ fn email_shape(text: &str) -> String {
     }
     if body.is_empty() {
         return text.to_string();
+    }
+    // "Subject: Leave request Hi Meghna," -> the subject on its own line.
+    if body[0].to_lowercase().starts_with("subject: ") {
+        let first = body[0].clone();
+        let at = GREETINGS.iter().find_map(|g| {
+            let mut spoken = capitalize(g);
+            spoken.insert(0, ' ');
+            first.find(&spoken)
+        });
+        if let Some(at) = at.filter(|at| *at > "subject:".len()) {
+            body.splice(
+                0..1,
+                [
+                    first[..at].trim_end_matches(['.', ' ']).to_string(),
+                    String::new(),
+                    first[at + 1..].to_string(),
+                ],
+            );
+        }
     }
     // "Hi Priya, hope you're well." -> "Hi Priya," / "" / "Hope you're well."
     let first = body[0].clone();
@@ -524,6 +618,26 @@ mod tests {
     }
 
     #[test]
+    fn a_subject_gets_its_own_line() {
+        assert_eq!(
+            email_shape("Subject: Leave Request Hi Meghna,\n\nI need Friday off.\n\nThanks,\nSid"),
+            "Subject: Leave Request\n\nHi Meghna,\n\nI need Friday off.\n\nThanks,\nSid"
+        );
+    }
+
+    #[test]
+    fn an_email_on_one_line_gets_its_lines() {
+        assert_eq!(
+            email_shape("Dear sir, the meter shows 6,340. Please check it. Yours faithfully, Ramesh Pillai."),
+            "Dear sir,\n\nThe meter shows 6,340. Please check it.\n\nYours faithfully,\nRamesh Pillai"
+        );
+        assert_eq!(
+            email_shape("Hello, my internet is down.\n\nThank you,\nDaniel"),
+            "Hello,\n\nMy internet is down.\n\nThank you,\nDaniel"
+        );
+    }
+
+    #[test]
     fn email_shape_needs_a_sign_off() {
         // A chat message with a greeting isn't an email.
         let chat = "Hi Priya, are you coming tonight?";
@@ -562,12 +676,15 @@ mod tests {
     }
 
     #[test]
-    fn prompt_names_the_layout_and_the_names() {
+    fn prompt_names_the_edit_level_and_the_names() {
         assert_eq!(
-            system_prompt(&["Priya".into(), "Voicy".into()]),
-            "Format this dictation. mode: normal\nnames: Priya, Voicy"
+            system_prompt(EditLevel::High, &["Priya".into(), "Voicy".into()]),
+            "Format this dictation. edit: high\nnames: Priya, Voicy"
         );
-        assert_eq!(system_prompt(&[]), "Format this dictation. mode: normal");
+        assert_eq!(
+            system_prompt(EditLevel::Light, &[]),
+            "Format this dictation. edit: light"
+        );
     }
 
     #[test]
@@ -593,7 +710,7 @@ mod tests {
     #[test]
     #[ignore]
     fn format_live() {
-        use super::super::{gate, rules};
+        use super::super::rules;
         let cases = [
             (false, "so the agenda for tomorrow is first we review the q3 numbers second we talk about hiring and third we finalize the offsite location"),
             (false, "hey can you send me the deck before 5 thanks"),
@@ -616,9 +733,8 @@ mod tests {
         let rt = tokio::runtime::Runtime::new().unwrap();
         for (scannable, raw) in cases {
             let text = rules::run(raw, true, true);
-            let rewrite = gate::needs_ai(&text).is_some();
             let t = std::time::Instant::now();
-            let out = rt.block_on(run("http://127.0.0.1:11434", &text, rewrite, &[]));
+            let out = rt.block_on(run("http://127.0.0.1:11434", &text, EditLevel::High, &[]));
             let ms = t.elapsed().as_millis();
             let shown = match &out {
                 Some(o) => layout(
@@ -661,7 +777,7 @@ mod install_tests {
             let out = run(
                 base,
                 "so the feedback was first checkout is slow second the font is small",
-                false,
+                EditLevel::Light,
                 &[],
             )
             .await

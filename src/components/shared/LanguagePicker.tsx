@@ -54,7 +54,7 @@ export const LanguageChip: React.FC<LanguageChipProps> = ({
   );
   if (variant === "soft") {
     const soft =
-      "inline-flex h-[26px] shrink-0 items-center gap-1 whitespace-nowrap rounded-md bg-wash text-xs font-medium text-text";
+      "inline-flex h-[26px] shrink-0 items-center gap-1 whitespace-nowrap rounded-control bg-wash text-xs font-medium text-text";
     if (locked) return <span className={`${soft} px-2.5`}>{name}</span>;
     return (
       <button
@@ -115,7 +115,7 @@ export const LanguageOption: React.FC<LanguageOptionProps> = ({
   <button
     type="button"
     onClick={onPick}
-    className={`flex h-[46px] cursor-pointer flex-col justify-center rounded-[9px] px-[12px] text-start leading-[1.25] hover:bg-wash ${
+    className={`flex h-[46px] cursor-pointer flex-col justify-center rounded-control px-[12px] text-start leading-[1.25] hover:bg-wash ${
       highlighted
         ? "border-[1.5px] border-line-strong bg-wash"
         : "border border-transparent"

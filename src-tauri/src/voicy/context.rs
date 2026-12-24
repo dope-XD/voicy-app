@@ -1,6 +1,6 @@
 //! Which app the text is going into, so Voicy can match its style.
 
-use super::config::{Styles, Tone};
+use super::config::{EditLevel, EditLevels, Styles, Tone};
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ForegroundApp {
@@ -141,6 +141,16 @@ pub fn categorize(id: &str, title: &str) -> AppCategory {
         AppCategory::Code
     } else {
         AppCategory::Other
+    }
+}
+
+pub fn edit_level_for(levels: &EditLevels, category: AppCategory) -> EditLevel {
+    match category {
+        AppCategory::Personal => levels.personal,
+        AppCategory::Work => levels.work,
+        AppCategory::Email => levels.email,
+        AppCategory::Code => levels.code,
+        AppCategory::Other => levels.other,
     }
 }
 

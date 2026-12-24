@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Ship the current commit to every installed Voicy:
-#   bash scripts/voicy-release.sh
+#   bash scripts/voicy-release.sh            (waits for the build, ~30 min)
+#   bash scripts/voicy-release.sh --no-wait  (just starts it)
 #
 # Copies this commit's files to the public dope-XD/voicy-app repo as one new
 # commit (the private history stays here), then starts its "Voicy release"
@@ -39,4 +40,27 @@ for try in 1 2 3 4 5 6; do
   sleep 10
 done
 sleep 5
-gh run list --repo "$REPO" --workflow voicy-release.yml --limit 1 --json url --jq '.[0].url'
+run=$(gh run list --repo "$REPO" --workflow voicy-release.yml --limit 1 --json databaseId --jq '.[0].databaseId')
+echo "https://github.com/$REPO/actions/runs/$run"
+
+# Watch it. GitHub sometimes has no Apple Silicon Mac free and gives up on
+# the Mac job ("not acquired"); re-running just that job usually gets one,
+# and the release then publishes as normal.
+[ "${1:-}" = "--no-wait" ] && exit 0
+for attempt in 1 2 3 4; do
+  until s=$(gh run view "$run" --repo "$REPO" --json status,conclusion --jq '.status+" "+.conclusion' 2>/dev/null) \
+    && [ "${s%% *}" = completed ]; do sleep 60; done
+  if [ "$s" = "completed success" ]; then
+    echo "Released: $(curl -sSL "https://github.com/$REPO/releases/latest/download/latest.json" | grep -o '"version": *"[^"]*"')"
+    exit 0
+  fi
+  if ! gh run view "$run" --repo "$REPO" | grep -q "not acquired"; then
+    echo "The release build failed; see the link above." >&2
+    exit 1
+  fi
+  echo "No Mac runner was free (attempt $attempt); retrying the Mac build."
+  gh run rerun "$run" --repo "$REPO" --failed
+  sleep 30
+done
+echo "Still no Mac runner after 4 tries; run: gh run rerun $run --repo $REPO --failed" >&2
+exit 1

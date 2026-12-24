@@ -34,7 +34,7 @@ pub struct Limits {
 }
 
 impl Limits {
-    /// Handy's limits: best accuracy on long recordings and files.
+    /// Voicy's limits: best accuracy on long recordings and files.
     pub const LONG_FORM: Limits = Limits {
         target_seconds: 30.0,
         max: 40 * RATE,

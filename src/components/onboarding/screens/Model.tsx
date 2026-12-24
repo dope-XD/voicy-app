@@ -248,7 +248,7 @@ export const Model: React.FC<ModelProps> = ({
     return (
       <span className="mt-[10px] flex flex-col gap-[5px] self-stretch">
         <ProgressLine value={lineValue} busy={s.state === "checking"} />
-        <span className="flex justify-between gap-[12px] text-label tabular-nums text-ink-3">
+        <span className="flex justify-between gap-[12px] text-label tabular-nums text-ink-2">
           <span className="truncate">{left}</span>
           {right && <span className="shrink-0">{right}</span>}
         </span>
@@ -264,9 +264,9 @@ export const Model: React.FC<ModelProps> = ({
     </span>
   );
 
-  const roleBase = "shrink-0 font-[650] uppercase tracking-[0.04em]";
+  const roleBase = "shrink-0 font-semibold";
   const sizeClass =
-    "ms-auto min-w-[50px] text-end text-label text-ink-3 tabular-nums";
+    "ms-auto min-w-[50px] text-end text-label text-ink-2 tabular-nums";
 
   /** The selected model's card. */
   const fullCard = (row: ModelRow, role: PickRole | "extra") => {
@@ -279,7 +279,7 @@ export const Model: React.FC<ModelProps> = ({
         role="radio"
         aria-checked="true"
         tabIndex={0}
-        className="flex w-full min-w-0 flex-col items-stretch rounded-panel border-[1.5px] border-plum-pick bg-background px-5 py-4 text-start text-small text-text [view-transition-class:mf-row_mf-box]"
+        className="flex w-full min-w-0 flex-col items-stretch rounded-panel border-[1.5px] border-text bg-surface px-5 py-4 text-start text-small text-text [view-transition-class:mf-row_mf-box]"
       >
         <span className="flex min-w-0 items-center gap-[10px] whitespace-nowrap">
           {mark(id, true)}
@@ -402,7 +402,7 @@ export const Model: React.FC<ModelProps> = ({
             {langs.length <= 3 && (
               <span
                 {...vt(id, "d")}
-                className={`min-w-0 flex-[1_1_0] overflow-hidden text-ellipsis text-ink-3 before:me-[8px] before:content-['·'] ${dim ? "opacity-60" : ""}`}
+                className={`min-w-0 flex-[1_1_0] overflow-hidden text-ellipsis text-ink-2 before:me-[8px] before:content-['·'] ${dim ? "opacity-60" : ""}`}
               >
                 {t(`onboarding.model.shorts.${ROLE_KEYS[role]}`)}
               </span>
@@ -438,7 +438,7 @@ export const Model: React.FC<ModelProps> = ({
         {capabilityTags(row.model)}
         <span
           {...vt(id, "d")}
-          className={`min-w-0 flex-[1_1_0] overflow-hidden text-ellipsis text-ink-3 ${row.missing.length ? "opacity-60" : ""}`}
+          className={`min-w-0 flex-[1_1_0] overflow-hidden text-ellipsis text-ink-2 ${row.missing.length ? "opacity-60" : ""}`}
         >
           {role === "extra"
             ? row.model.name

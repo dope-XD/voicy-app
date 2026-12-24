@@ -1,7 +1,7 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { useModelStore } from "@/stores/modelStore";
-import { VoicyMark } from "../brand/VoicyMark";
+import { Meter, Reel } from "../deck";
 
 /**
  * Shown on Home while Voicy downloads the speech model it picked for this
@@ -18,33 +18,22 @@ export const SetupCard: React.FC = () => {
   const mb = (n: number) => Math.round(n / (1024 * 1024));
 
   return (
-    <section className="mt-7 rounded-[14px] bg-surface shadow-[var(--shadow-card)] px-5 py-4 animate-page">
+    <section className="mt-5 rounded-panel bg-deck px-5 py-4 text-deck-ink">
       <div className="flex items-center gap-3">
-        <VoicyMark
-          size={22}
-          status="busy"
-          className="text-text animate-pulse"
-        />
+        <Reel size={22} />
         <div className="min-w-0 flex-1">
-          <p className="text-[14px] font-medium text-text">
-            {t("home.setup.title")}
-          </p>
-          <p className="text-[12px] text-ink-2 truncate">
+          <p className="text-[14px] font-semibold">{t("home.setup.title")}</p>
+          <p className="text-[12.5px] leading-[18px] text-deck-dim">
             {t("home.setup.body", { model: model?.name ?? "" })}
           </p>
         </div>
-        <span className="text-[13px] font-medium tabular-nums text-ink-2">
+        <span className="font-mono text-[15px] font-medium tabular-nums">
           {pct}%
         </span>
       </div>
-      <div className="mt-3 h-[4px] rounded-full bg-wash overflow-hidden">
-        <div
-          className="h-full rounded-full bg-logo-primary transition-[width] duration-500 ease-[var(--ease-glide)]"
-          style={{ width: `${pct}%` }}
-        />
-      </div>
+      <Meter value={pct / 100} busy tone="deck" className="mt-3 h-[8px]" />
       {progress && progress.total > 0 && (
-        <p className="mt-2 text-[11px] text-ink-3 tabular-nums">
+        <p className="mt-2 text-[12px] tabular-nums text-deck-dim">
           {t("home.setup.size", {
             done: mb(progress.downloaded),
             total: mb(progress.total),

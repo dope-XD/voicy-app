@@ -132,7 +132,7 @@ pub(crate) async fn polish(
     .await
     .unwrap_or_default();
     let took = started.elapsed();
-    let ok = guard::accept_polish(&text, &out);
+    let ok = guard::check(&text, &out, super::config::EditLevel::Light).is_ok();
     let chosen = if ok { rules::tidy(&out) } else { text };
     (rules::punctuate(&chosen), ok, took, out)
 }

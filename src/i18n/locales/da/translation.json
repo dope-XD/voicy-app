@@ -10,16 +10,29 @@
     "secureInputWarning": "⚠ Genveje blokeret af Secure Input",
     "language": "Sprog",
     "autoLanguage": "Automatisk",
-    "otherLanguages": "Andre sprog"
+    "otherLanguages": "Andre sprog",
+    "updated": "Voicy er opdateret",
+    "updatedBody": "Du bruger nu version {version}."
   },
   "sidebar": {
-    "general": "Generelt",
+    "general": "Indstillinger",
     "models": "Modeller",
     "advanced": "Avanceret",
     "postProcessing": "Efterbehandling",
     "history": "Historik",
     "debug": "Fejlfinding",
-    "about": "Om"
+    "about": "Om",
+    "home": "Hjem",
+    "navigation": "Navigation",
+    "holdToTalk": "Hold nede for at diktere hvor som helst",
+    "notes": "Noter",
+    "dictionary": "Ordbog",
+    "style": "Stil",
+    "learning": "Læring",
+    "focusMode": "Fokustilstand",
+    "focusModeHint": "Roligere, ADHD-venlig",
+    "moreSettings": "Flere indstillinger",
+    "fewerSettings": "Færre indstillinger"
   },
   "onboarding": {
     "customModelDescription": "Ikke officielt understøttet",
@@ -96,7 +109,7 @@
       "title": "Tal i stedet for at skrive, i enhver app",
       "subtitle": "Vælg de sprog, du vil diktere på",
       "languagesLabel": "Sprog",
-      "noMatch": "Intet sprog matcher »{{query}}«. Handys modeller dækker omkring 100 sprog; flere findes i indstillingerne.",
+      "noMatch": "Intet sprog matcher »{{query}}«. Voicys modeller dækker omkring 100 sprog; flere findes i indstillingerne.",
       "appLanguage": "Appens sprog",
       "menusIn": "Menuer på <b>{{language}}</b>",
       "chinese": {
@@ -170,7 +183,7 @@
     },
     "try": {
       "title": "Giv det et forsøg!",
-      "subtitle": "Voicy er i hjørnet og hjælper dig igennem",
+      "subtitle": "Voicy sidder i hjørnet og viser dig vej",
       "noteLabel": "Note",
       "placeholder": "Ny note",
       "hold": "Hold <keys/> nede, og tal.",
@@ -179,12 +192,10 @@
       "tapAgain": "Tryk på <keys/> igen, når du er færdig.",
       "watch": "Se på noten.",
       "changeKeys": "Skift din genvej, {{keys}}",
-      "doneHold": "Highfive! Det var at holde nede.",
+      "doneHold": "Det var at holde nede.",
       "doneHoldNext": "Nu til den håndfri måde.",
-      "doneTap": "Highfive! Det var at trykke.",
+      "doneTap": "Det var at trykke.",
       "doneTapNext": "Prøv nu at holde dem nede, mens du taler.",
-      "giveFive": "Du fik det til! Highfive",
-      "highFive": "Highfive",
       "slowLine": "{{name}} brugte {{wait}} på denne computer. <faster>Prøv en hurtigere model</faster>",
       "nothingTyped": "Hmm, der kom ikke noget.",
       "nothingTypedSub": "Klik først ind i noten, og prøv så igen.",
@@ -194,14 +205,14 @@
       "noWordsSub": "Prøv igen, og sig en hel sætning.",
       "finish": "Afslut",
       "skip": "Spring over",
-      "seconds": "{{value}} sek."
+      "seconds": "{{value}} sek.",
+      "gotIt": "Du har styr på det."
     },
     "done": {
       "title": "Så er du klar",
       "subMac": "Voicy ligger nu i din menulinje. Hold eller tryk på <keys/> i en vilkårlig app for at tale.",
       "subTray": "Voicy ligger nu i dit meddelelsesområde. Hold eller tryk på <keys/> i en vilkårlig app for at tale.",
       "hint": "Du kan ændre disse senere i Indstillinger",
-      "highFiveLabel": "Highfive",
       "atLogin": "Start Voicy, når jeg logger ind",
       "finish": "Færdig",
       "panel": {
@@ -328,7 +339,7 @@
       "title": "{{model}}-indstillinger"
     },
     "general": {
-      "title": "Generelt",
+      "title": "Genveje",
       "shortcut": {
         "title": "Voicy-genveje",
         "description": "Konfigurer tastaturgenveje til at udløse tale-til-tekst-optagelse",
@@ -338,8 +349,8 @@
         "pressKeys": "Tryk på ønskede taster...",
         "bindings": {
           "transcribe": {
-            "name": "Transskriptionsgenvej",
-            "description": "Tastaturgenvejen til at optage og transskribere din stemme."
+            "name": "Tryk for at tale",
+            "description": "Hold nede for at diktere, slip for at indsætte. Tryk én gang for at blive ved med at optage, til du trykker igen."
           },
           "cancel": {
             "name": "Annulleringsgenvej",
@@ -348,6 +359,18 @@
           "transcribe_with_post_process": {
             "name": "Genvej til efterbehandling",
             "description": "Valgfrit: En dedikeret genvej, der altid anvender AI-efterbehandling på din transskription."
+          },
+          "hands_free": {
+            "name": "Håndfri",
+            "description": "Starter en optagelse, der fortsætter, når du slipper. Tryk på taletasten eller denne igen for at stoppe."
+          },
+          "paste_last": {
+            "name": "Indsæt seneste transskription",
+            "description": "Indsætter din seneste transskription igen, hvor end markøren er."
+          },
+          "command_mode": {
+            "name": "Kommandotilstand",
+            "description": "Markér tekst, hold denne nede, og sig, hvad der skal ske med den: “gør det formelt”, “oversæt til hindi”. Er intet markeret, skriver Voicy det, du beder om."
           }
         },
         "errors": {
@@ -716,7 +739,12 @@
       "showMore": "Vis mere",
       "showLess": "Vis mindre",
       "dropTitle": "Slip for at transskribere",
-      "dropDescription": "Den vises i historikken."
+      "dropDescription": "Den vises i historikken.",
+      "voicyIntro": "Alt, du har dikteret, nyeste først.",
+      "showSpoken": "Vis det, du sagde",
+      "showEdited": "Vis den redigerede tekst",
+      "listen": "Lyt",
+      "hidePlayer": "Skjul afspiller"
     },
     "debug": {
       "title": "Fejlfinding",
@@ -742,7 +770,7 @@
       "updateChecks": {
         "label": "Tjek for opdateringer",
         "description": "Tjek automatisk for nye versioner af Voicy",
-        "lockedDescription": "Deaktiveret af systemkonfiguration (HANDY_DISABLE_UPDATER)"
+        "lockedDescription": "Deaktiveret af systemkonfiguration (VOICY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
         "title": "Forhåndsvisning af nyheder",
@@ -775,7 +803,12 @@
       },
       "soundTheme": {
         "label": "Lydtema",
-        "description": "Vælg et lydtema til feedback ved start og stop af optagelse"
+        "description": "Vælg et lydtema til feedback ved start og stop af optagelse",
+        "deck": "Kassettebåndoptager",
+        "marimba": "Marimba",
+        "pop": "Pop",
+        "custom": "Brugerdefineret",
+        "play": "Afspil begge lyde"
       },
       "wordCorrectionThreshold": {
         "title": "Tærskel for ordkorrektion",
@@ -882,22 +915,38 @@
       },
       "sourceCode": {
         "title": "Kildekode",
-        "description": "Se kildekode og bidrag",
+        "description": "Voicys kode og versionshistorik",
         "button": "Vis på GitHub"
-      },
-      "supportDevelopment": {
-        "title": "Støt udviklingen",
-        "description": "Hjælp os med at fortsætte udviklingen af Voicy",
-        "button": "Donér"
       },
       "acknowledgments": {
         "title": "Anerkendelser",
         "ggml": {
           "title": "ggml",
           "description": "Højtydende tensor-bibliotek til maskinlæringsinferens på enheden",
-          "details": "Handys lokale tale-til-tekst funktionalitet er bygget på transcribe.cpp og ggml. Tak for det fantastiske arbejde af Georgi Gerganov og bidragyderne."
+          "details": "Voicys lokale tale-til-tekst funktionalitet er bygget på transcribe.cpp og ggml. Tak for det fantastiske arbejde af Georgi Gerganov og bidragyderne."
         }
+      },
+      "licences": {
+        "title": "Licenser",
+        "description": "Det open source-arbejde, Voicy bygger på, med hver licens i sin helhed",
+        "button": "Vis licenser",
+        "search": "Søg i pakker"
       }
+    },
+    "hindiScript": {
+      "title": "Hindi-skrift",
+      "description": "Sådan skriver Voicy det hindi, du taler. Hinglish bruger latinske bogstaver, som de fleste skriver hindi i chats.",
+      "options": {
+        "hinglish": "Hinglish",
+        "devanagari": "Devanagari"
+      }
+    },
+    "page": {
+      "general": "Generelt",
+      "search": "Søg i indstillinger",
+      "clearSearch": "Ryd søgning",
+      "noResults": "Ingen indstillinger fundet",
+      "noResultsHint": "Prøv færre ord eller navnet på det, du vil ændre."
     }
   },
   "footer": {
@@ -994,5 +1043,218 @@
     "learnMore": "Sådan løser du det",
     "recorderBlocked": "Genveje kan ikke optages lige nu — macOS Secure Input blokerer tastehændelser. Løs advarslen om Secure Input først.",
     "dismiss": "Afvis"
+  },
+  "home": {
+    "greeting": {
+      "morning": "Godmorgen",
+      "afternoon": "God eftermiddag",
+      "evening": "Godaften",
+      "night": "Arbejder sent"
+    },
+    "subtitleBefore": "Hold",
+    "subtitleAfter": "i en hvilken som helst app, og tal bare.",
+    "stats": {
+      "words": "Ord denne uge",
+      "dictations": "Diktater denne uge",
+      "saved": "Sparet ift. at taste"
+    },
+    "minutes_one": "{{count}} min.",
+    "minutes_other": "{{count}} min.",
+    "hours_one": "{{count}} t.",
+    "hours_other": "{{count}} t.",
+    "keys": {
+      "pushToTalk": "Tryk for at tale",
+      "handsFree": "Håndfri",
+      "pasteLast": "Indsæt seneste transskription",
+      "cancel": "Annuller",
+      "command": "Kommandotilstand"
+    },
+    "recent": "Seneste",
+    "justNow": "Lige nu",
+    "copy": "Kopiér",
+    "empty": {
+      "title": "Intet dikteret endnu",
+      "body": "Sæt markøren hvor som helst, hold genvejen nede, og tal. Dine ord lander lige dér, hvor du skriver."
+    },
+    "setup": {
+      "title": "Gør Voicy klar",
+      "body": "Henter {{model}}, den talemodel, der passer bedst til denne computer. Du kan arbejde videre.",
+      "size": "{{done}} af {{total}} MB"
+    },
+    "copied": "Kopieret",
+    "focus": {
+      "holdToTalk": "Hold nede for at tale",
+      "howItWorks": "Tal, og slip så. Dine ord dukker op ved markøren.",
+      "last": "Seneste diktat",
+      "wrongPlace": "Havnede det forkert? Indsæt det igen med",
+      "saved": "Du har sparet omkring {{time}} skrivning denne uge.",
+      "allShortcuts": "Alle genveje",
+      "hideShortcuts": "Skjul genveje"
+    },
+    "shortcuts": "Genveje"
+  },
+  "voicy": {
+    "style": {
+      "byApp": "Redigering pr. app",
+      "byAppFooter": "Voicy ser, hvilken app du skriver i, og redigerer derefter. Dine egne ord gemmes altid i Historik.",
+      "categories": {
+        "personal": "Personlige beskeder",
+        "work": "Arbejdsbeskeder",
+        "email": "E-mail",
+        "other": "Alt andet",
+        "code": "Kodeeditorer og terminaler"
+      },
+      "tones": {
+        "formal": "Formel",
+        "casual": "Afslappet",
+        "veryCasual": "Meget afslappet"
+      },
+      "cleanup": "Oprydning",
+      "smartCleanup": "AI-oprydning",
+      "smartCleanupHint": "En lille lokal model retter det, talegenkendelsen ikke kan: selvrettelser (“kl. 5, nej, kl. 6”), talte lister og sidespring.",
+      "fillers": "Fjern gentagne ord",
+      "fillersHint": "“den den” bliver til “den”. Bevidste gentagelser som “jaldi jaldi” bliver.",
+      "voiceCommands": "Formatering med stemmen",
+      "voiceCommandsHint": "Sig “new line”, “new paragraph”, “comma” eller “question mark”. Hindi: “nayi line”, “naya para”.",
+      "ai": {
+        "title": "Lokal AI",
+        "footer": "Kører på din computer gennem Ollama. Intet af det, du siger, sendes nogen steder hen. Modellen frigør hukommelsen efter to minutters hvile.",
+        "engine": "Ollama",
+        "running_one": "Kører med {{count}} installeret model",
+        "running_other": "Kører med {{count}} installerede modeller",
+        "notRunning": "Kører ikke. Smart oprydning og Kommandotilstand har brug for den.",
+        "on": "Klar",
+        "off": "Fra",
+        "cleanupModel": "Oprydningsmodel",
+        "cleanupModelHint": "Lille og hurtig er bedst her.",
+        "commandModel": "Model til Kommandotilstand",
+        "commandModelHint": "Større er bedre her; den kører kun, når du beder om det.",
+        "auto": "Automatisk ({{model}})",
+        "autoNone": "Automatisk",
+        "suggest": "Tilføj en lille model for hurtigere oprydning, der giver plads til talemodellen på din GPU:",
+        "install": "Installer Ollama fra ollama.com, og tilføj derefter en lille model:"
+      },
+      "polish": "Puds hvert diktat af",
+      "polishHint": "Korrekt tegnsætning, store bogstaver og let grammatik i alt, du siger, på under et sekund med en lille model.",
+      "recognition": "Sådan hører den dig",
+      "whisperBoost": "Forstærk hvisken",
+      "whisperBoostHint": "Løfter lav tale, så hvisken eller en mikrofon langt væk stadig går tydeligt igennem. Normal tale ændres ikke.",
+      "voiceFocus": "Fokuser på min stemme",
+      "voiceFocusHint": "Voicy lærer din stemme af dine første diktater og klipper derefter andre fra, der taler i nærheden. Taler I i munden på hinanden, beholder den alt og følger den nærmeste stemme.",
+      "voiceFocusRelearn": "Lær min stemme igen",
+      "voiceFocusReset": "Glemt. Voicy lærer din stemme igen af dine næste diktater.",
+      "contextNames": "Brug navne på skærmen",
+      "contextNamesHint": "Når du begynder at tale, læser Voicy chattens eller vinduets titel og den tekst, du svarer på, så navne staves rigtigt. Læses kun i det øjeblik og gemmes aldrig.",
+      "grammar": "Grammatik",
+      "grammarBest": "Bedst",
+      "grammarFast": "Hurtigst",
+      "grammarBestHint": "Bruger en større lokal model, der fanger lidt flere grammatikfejl. Kræver et grafikkort med 11 GB eller mere; på mindre kort deler den hukommelse med talegenkendelsen og gør alt langsommere.",
+      "grammarFastHint": "Næsten øjeblikkelig. Almindelige fejl på engelsk (tider, kongruens, “since three years”, “I am agree”) rettes først af indbyggede regler, og en lille lokal model pudser resten af.",
+      "format": {
+        "title": "Formatering",
+        "smart": "Smart formatering",
+        "smartHint": "Voicys egen model stiller det, du siger, op: afsnit, nummererede lister, når du siger “for det første… for det andet…”, og e-mails med hilsen og afslutning.",
+        "layout": "Opstilling",
+        "standard": "Standard",
+        "scannable": "Let at skimme",
+        "standardHint": "Afsnit, som du siger dem, med lister, når du tæller ting op.",
+        "scannableHint": "Korte afsnit med én idé i hvert og punkter, når du nævner tre eller flere ting. Lettere at skimme.",
+        "missing": "Voicys formateringsmodel er ikke installeret endnu, så den generelle oprydningsmodel bruges. Den sættes op automatisk, når Ollama kører."
+      },
+      "focus": {
+        "title": "Fokustilstand",
+        "mode": "Fokustilstand",
+        "modeHint": "Et roligere Voicy, designet med ADHD i tankerne: én ting ad gangen, intet der bevæger sig af sig selv, ingen pop op-vinduer og diktater, der er lette at skimme.",
+        "calmMotion": "Rolig bevægelse",
+        "calmMotionHint": "Ting toner frem i stedet for at glide, og alle animationer er korte.",
+        "shortSettings": "Færre indstillinger",
+        "shortSettingsHint": "Viser kun de indstillinger, folk ændrer. Resten ligger under Flere indstillinger.",
+        "footer": "Hver del kan slås fra for sig. Fokustilstand tilføjer aldrig streaks, badges eller påmindelser.",
+        "use": "Brug Fokustilstand"
+      },
+      "editing": "Redigering",
+      "tone": "Tone",
+      "levels": {
+        "title": "Redigeringsniveauer",
+        "none": "Ingen",
+        "light": "Let",
+        "medium": "Mellem",
+        "high": "Høj",
+        "noneHint": "Skriver det, du sagde.",
+        "lightHint": "Retter fyldord, grammatik, tegnsætning og fortalelser. Opremsninger bliver til lister.",
+        "mediumHint": "Skærer også gentagelser væk og strammer klodsede sætninger op.",
+        "highHint": "Omskriver også til en kort, poleret tekst. Navne, tal, datoer og hvert “ikke” og “måske” tjekkes; mangler ét, bruger Voicy Let.",
+        "said": "Du siger",
+        "types": "Voicy skriver",
+        "noneExample": "um so I think we should we should probably move the demo to Thursday no wait Friday because the client the client is travelling on Thursday",
+        "lightExample": "So I think we should probably move the demo to Friday because the client is travelling on Thursday.",
+        "mediumExample": "I think we should probably move the demo to Friday, because the client is travelling on Thursday.",
+        "highExample": "We should probably move the demo to Friday, as the client is travelling on Thursday."
+      }
+    },
+    "dictionary": {
+      "title": "Ordbog",
+      "intro": "Lær Voicy dine ord. Den lærer også selv: ret et ord, efter Voicy har skrevet det, så er det rigtigt næste gang.",
+      "tabs": {
+        "replacements": "Rettelser",
+        "words": "Ord",
+        "snippets": "Tekststykker"
+      },
+      "add": "Tilføj",
+      "remove": "Fjern",
+      "addSnippet": "Tilføj tekststykke",
+      "wordPlaceholder": "Et navn, mærke eller udtryk, f.eks. Deepak",
+      "wordsFooter": "Ord her hjælper talemodellen med at høre navne og udtryk rigtigt fra starten.",
+      "wordsEmptyTitle": "Ingen ord endnu",
+      "wordsEmptyBody": "Tilføj navne, produkter og fagudtryk, du bruger tit.",
+      "heardPlaceholder": "Når Voicy hører",
+      "writtenPlaceholder": "Skriv det som",
+      "replacementsFooter": "Lærte rettelser slås til, når du har lavet den samme rettelse to gange. Navne slås til med det samme.",
+      "replacementsEmptyTitle": "Intet at rette endnu",
+      "replacementsEmptyBody": "Når du retter et ord efter et diktat, lægger Voicy mærke til det og viser det her.",
+      "learned": "Lært",
+      "waiting": "Venter på en gentagelse",
+      "yours": "Tilføjet af dig",
+      "triggerPlaceholder": "Når jeg siger…  f.eks. “min adresse”",
+      "expansionPlaceholder": "Skriv dette i stedet",
+      "snippetsFooter": "Sig vendingen hvor som helst i et diktat, så skriver Voicy hele teksten.",
+      "snippetsEmptyTitle": "Ingen tekststykker endnu",
+      "snippetsEmptyBody": "Gem adresser, links, signaturer og svar, du skriver igen og igen."
+    },
+    "learning": {
+      "intro": "Voicy bliver bedre, jo mere du bruger den. Hver rettelse, du laver bagefter, er en lektion, der bliver på denne computer.",
+      "stats": {
+        "learned": "Lærte ord",
+        "corrections": "Bemærkede rettelser",
+        "apps": "Apps med din stil"
+      },
+      "how": "Hvad Voicy lærer",
+      "fromCorrections": "Lær af mine rettelser",
+      "fromCorrectionsHint": "Efter at have skrevet læser Voicy kun det felt, den skrev i, i op til 40 sekunder og noterer de ord, du retter. Adgangskodefelter læses aldrig.",
+      "habits": "Tilpas stilen til hver app",
+      "habitsHint": "Hvis du altid sletter punktummet til sidst i WhatsApp, holder Voicy op med at sætte det dér.",
+      "usage": "Dit Voicy",
+      "usageFooter": "Smart oprydning kører kun, når et diktat har brug for det, så Voicy forbliver hurtig og let.",
+      "dictations": "Diktater",
+      "words": "Skrevne ord",
+      "aiShare": "Krævede smart oprydning",
+      "pending": "Rettelser, der venter på en gentagelse",
+      "reset": "Nulstil det, Voicy har lært",
+      "resetHint": "Glemmer lærte rettelser, dine ændringer og appvaner. Ord og tekststykker, du selv har tilføjet, bliver.",
+      "resetButton": "Nulstil…",
+      "keep": "Annuller",
+      "confirmReset": "Nulstil læring",
+      "privacy": "Alt dette ligger i voicy.db i Voicys datamappe. Intet uploades."
+    },
+    "notes": {
+      "intro": "En kladdeblok til at tænke højt i. Diktér her, og kopiér det derhen, hvor det skal bruges.",
+      "placeholder": "Hold genvejen nede, og begynd at tale…",
+      "words_one": "{{count}} ord",
+      "words_other": "{{count}} ord",
+      "copy": "Kopiér",
+      "clear": "Ryd",
+      "undo": "Fortryd rydning"
+    },
+    "learnedToast": "Lærte “{{word}}”"
   }
 }

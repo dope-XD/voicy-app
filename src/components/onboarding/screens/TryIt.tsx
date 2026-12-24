@@ -10,7 +10,6 @@ import { Button } from "../../ui/Button";
 import { TextLink } from "../../ui/TextLink";
 import { CapturedKeys, captureHintKey, Keycaps } from "../../shared/Keycaps";
 import { Mascot } from "../../shared/Mascot";
-import TrayIcon from "../../icons/TrayIcon";
 import { DesktopBar } from "../DesktopBar";
 import { WindowBar } from "../WindowBar";
 import { OnboardingShell, ScreenSub, ScreenTitle } from "../OnboardingShell";
@@ -26,18 +25,18 @@ import "./tryit.css";
 type Mood = "point" | "listen" | "cheer" | "oops" | "ready" | "windup";
 
 /**
- * Moving into All set: wind up (auto only), high five (not Skip), fly to the
+ * Moving into All set: wind up (auto only), cheer (not Skip), fly to the
  * tray icon, open its panel.
  */
-type Stage = "try" | "windup" | "five" | "fly" | "set";
-/** What started it: the last take, the High five button (or Finish), Skip. */
-type How = "auto" | "five" | "skip";
+type Stage = "try" | "windup" | "cheer" | "fly" | "set";
+/** What started it: the last take, the Finish button, Skip. */
+type How = "auto" | "cheer" | "skip";
 
-/** "Give me five" is up this long, the glove winding up, before it's given. */
+/** "You've got it" is up this long before the tile leaves. */
 const WINDUP_MS = 950;
 /** The flight from the note's corner into the icon. */
 const FLIGHT_MS = 560;
-/** How far through the flight the glove starts fading into the icon. */
+/** How far through the flight the tile starts fading into the icon. */
 const FADE_FROM = 0.7;
 
 /** The bubble's content. A new `id` fades in; the same `id` stays mounted. */
@@ -208,7 +207,7 @@ export const TryIt: React.FC<TryItProps> = ({
 
   // Owned here once mounted: `finished` only says where a fresh mount opens.
   const [stage, setStage] = useState<Stage>(finished ? "set" : "try");
-  const [how, setHow] = useState<How>("five");
+  const [how, setHow] = useState<How>("cheer");
   // Only after the flight, not on a relaunch.
   const [caught, setCaught] = useState(false);
   // Fade the title only after a swap; on arrival Demo's transition carries it.
@@ -216,7 +215,7 @@ export const TryIt: React.FC<TryItProps> = ({
   const [tail, setTail] = useState<number>();
   const screen = useRef<HTMLDivElement>(null);
   const tray = useRef<HTMLSpanElement>(null);
-  const glove = useRef<HTMLButtonElement>(null);
+  const tile = useRef<HTMLSpanElement>(null);
 
   const start = (by: How) => {
     if (stage !== "try") return;
@@ -227,7 +226,7 @@ export const TryIt: React.FC<TryItProps> = ({
       onArrive();
       return;
     }
-    setStage(by === "auto" ? "windup" : "five");
+    setStage(by === "auto" ? "windup" : "cheer");
   };
 
   // The last take finishes it automatically.
@@ -239,20 +238,20 @@ export const TryIt: React.FC<TryItProps> = ({
   }, [finale]);
 
   useEffect(() => {
-    if (stage !== "windup" && stage !== "five") return;
+    if (stage !== "windup" && stage !== "cheer") return;
     const next = setTimeout(
-      () => setStage(stage === "windup" ? "five" : "fly"),
-      // Take off on the slap; its settle plays during the flight.
+      () => setStage(stage === "windup" ? "cheer" : "fly"),
+      // Take off on the pop; its settle plays during the flight.
       stage === "windup" ? WINDUP_MS : how === "skip" ? 220 : 260,
     );
     return () => clearTimeout(next);
   }, [stage, how]);
 
-  // Fly the glove into the tray icon: straight up on macOS, else a hop down.
+  // Fly the tile into the tray icon: straight up on macOS, else a hop down.
   useLayoutEffect(() => {
     if (stage !== "fly") return;
     onArrive();
-    const el = glove.current;
+    const el = tile.current;
     const from = el?.getBoundingClientRect();
     const to = tray.current?.getBoundingClientRect();
     if (!el || !from || !to) {
@@ -321,9 +320,9 @@ export const TryIt: React.FC<TryItProps> = ({
     setTail(Math.max(24, fromEnd - end));
   }, [stage, os]);
 
-  const moving = stage === "windup" || stage === "five" || stage === "fly";
+  const moving = stage === "windup" || stage === "cheer" || stage === "fly";
   const after = stage === "fly" || stage === "set";
-  const fived = (stage === "five" || stage === "fly") && how !== "skip";
+  const cheering = (stage === "cheer" || stage === "fly") && how !== "skip";
 
   /* ---------- changing the shortcut ---------- */
 
@@ -340,14 +339,14 @@ export const TryIt: React.FC<TryItProps> = ({
   const captureHint = captureHintKey(partial);
   const keysLabel = keycapLabel(e.shortcut, os);
 
-  /* ---------- what the glove says ---------- */
+  /* ---------- what the tile says ---------- */
 
   const say = ((): Say => {
     if (moving && how === "auto")
       return {
         shape: "instruction",
-        id: "giveFive",
-        line: t("onboarding.try.giveFive"),
+        id: "gotIt",
+        line: t("onboarding.try.gotIt"),
         mood: "cheer",
       };
     const instruction = (key: string): Say => ({
@@ -463,19 +462,18 @@ export const TryIt: React.FC<TryItProps> = ({
       return {
         shape: "outcome",
         id: "ask",
-        line: t("onboarding.try.giveFive"),
+        line: t("onboarding.try.gotIt"),
         sub: (
           <Button
             variant="primary"
             size="md"
-            className="try-five"
+            className="try-finish"
             // The cursor stays in the note.
             onMouseDown={(ev) => ev.preventDefault()}
-            onClick={() => start("five")}
+            onClick={() => start("cheer")}
             disabled={stage !== "try"}
           >
-            <TrayIcon state="idle" size={16} />
-            {t("onboarding.try.highFive")}
+            {t("onboarding.try.finish")}
           </Button>
         ),
         mood: "ready",
@@ -510,7 +508,7 @@ export const TryIt: React.FC<TryItProps> = ({
     <Button
       variant="outline"
       size="lg"
-      onClick={() => start(anyDone ? "five" : "skip")}
+      onClick={() => start(anyDone ? "cheer" : "skip")}
     >
       {t(anyDone ? "onboarding.try.finish" : "onboarding.try.skip")}
     </Button>
@@ -609,10 +607,10 @@ export const TryIt: React.FC<TryItProps> = ({
 
           {stage !== "set" && (
             <div className="try-guide">
-              <button
-                ref={glove}
-                type="button"
-                className="try-glove"
+              <span
+                ref={tile}
+                aria-hidden="true"
+                className="try-tile"
                 data-mood={
                   stage === "windup"
                     ? "windup"
@@ -622,43 +620,16 @@ export const TryIt: React.FC<TryItProps> = ({
                         ? say.mood
                         : "listen"
                 }
-                data-how={how}
-                aria-label={t("onboarding.done.highFiveLabel")}
-                onMouseDown={(ev) => ev.preventDefault()}
-                // Finishes when both ways are done; otherwise just a slap.
-                onClick={() =>
-                  stage === "try" && !e.todo ? start("five") : e.slap()
-                }
               >
-                <span className="try-pose">
-                  <Mascot
-                    key={fived ? "finale" : e.fives}
-                    size={88}
-                    animation={fived || e.fives ? "slap" : "wave"}
-                  />
-                </span>
-                {(fived || e.fives > 0) && (
-                  <span
-                    key={fived ? "burst-finale" : `burst-${e.fives}`}
-                    aria-hidden="true"
-                    className="pointer-events-none absolute start-1/2 -top-[22px] -ms-[20px] animate-burst opacity-0"
-                  >
-                    <svg
-                      viewBox="0 0 60 60"
-                      width="40"
-                      height="40"
-                      className="block fill-none stroke-background-ui"
-                      strokeWidth="4"
-                      strokeLinecap="round"
-                    >
-                      <path d="M30 22V6M40 26l10-10M20 26 10 16" />
-                    </svg>
-                  </span>
-                )}
-              </button>
+                <Mascot
+                  key={cheering ? "finale" : e.cheers}
+                  size={64}
+                  animation={cheering || e.cheers ? "slap" : "wave"}
+                />
+              </span>
               <div
                 ref={bubble}
-                className={`try-bubble ${stage === "five" || stage === "fly" ? "try-leaving" : ""}`}
+                className={`try-bubble ${stage === "cheer" || stage === "fly" ? "try-leaving" : ""}`}
                 data-shape={say.shape}
                 role="status"
                 aria-live="polite"

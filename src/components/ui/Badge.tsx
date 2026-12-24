@@ -6,23 +6,21 @@ interface BadgeProps {
   className?: string;
 }
 
+/** A printed label: outlined, or filled for the one that matters. */
 const Badge: React.FC<BadgeProps> = ({
   children,
   variant = "primary",
   className = "",
-}) => {
-  const variantClasses = {
-    primary: "bg-logo-primary",
-    secondary: "bg-line text-ink-2",
-  };
-
-  return (
-    <span
-      className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium ${variantClasses[variant]} ${className}`}
-    >
-      {children}
-    </span>
-  );
-};
+}) => (
+  <span
+    className={`inline-flex h-[18px] items-center whitespace-nowrap rounded-chip border px-[6px] text-[11px] font-medium leading-none ${
+      variant === "primary"
+        ? "border-control bg-control text-control-ink"
+        : "border-line-strong text-ink-2"
+    } ${className}`}
+  >
+    {children}
+  </span>
+);
 
 export default Badge;

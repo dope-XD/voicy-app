@@ -52,7 +52,7 @@ export const useTryEngine = ({ os }: { os: OSType }) => {
   const [phase, setPhase] = useState<Phase>("idle");
   const [recordDown, setRecordDown] = useState(false);
   const [result, setResult] = useState<TakeResult>({ kind: "none" });
-  const [fives, setFives] = useState(0);
+  const [cheers, setCheers] = useState(0);
   /** Wait of the last take that was too slow for this model. */
   const [slowWait, setSlowWait] = useState<number | null>(null);
   const [waiting, setWaiting] = useState(false);
@@ -90,7 +90,7 @@ export const useTryEngine = ({ os }: { os: OSType }) => {
     };
   }, []);
 
-  /* ---------- Handy's input ---------- */
+  /* ---------- Voicy's input ---------- */
 
   // Normally done on Permissions; repeated in case that screen was skipped.
   useEffect(() => {
@@ -198,12 +198,12 @@ export const useTryEngine = ({ os }: { os: OSType }) => {
           setResult({ kind: "none" });
           return;
         }
-        // The finale does its own high five, so no fives++ here.
+        // The finale plays its own cheer, so none here.
         if (!WAYS.some((w) => w !== way && !before[w])) {
           setResult({ kind: "finale" });
           return;
         }
-        setFives((n) => n + 1);
+        setCheers((n) => n + 1);
         setResult({ kind: "done", way });
         resultTimer.current = setTimeout(
           () => setResult({ kind: "none" }),
@@ -250,9 +250,8 @@ export const useTryEngine = ({ os }: { os: OSType }) => {
     result,
     dismiss: () => setResult({ kind: "none" }),
     slowWait,
-    fives,
+    cheers,
     capture,
-    slap: () => setFives((n) => n + 1),
     field,
   };
 };

@@ -11,7 +11,7 @@ export const Textarea: React.FC<TextareaProps> = ({
   ...props
 }) => {
   const baseClasses =
-    "px-3 py-2 text-[13px] leading-5 text-text placeholder:text-ink-3 bg-surface border border-line rounded-[8px] text-start transition-[border-color,box-shadow] duration-200 hover:border-line-strong focus:outline-none focus:border-logo-primary/60 focus:ring-[3px] focus:ring-logo-primary/15 resize-y";
+    "px-3 py-2 text-[13px] leading-5 text-text placeholder:text-ink-3 bg-background border border-line-strong rounded-control text-start transition-[border-color,box-shadow] duration-200 hover:border-ink-3 focus:outline-none focus:border-focus focus:ring-1 focus:ring-focus resize-y";
 
   const variantClasses = {
     default: "px-3 py-2 min-h-[100px]",

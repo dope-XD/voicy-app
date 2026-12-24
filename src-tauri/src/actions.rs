@@ -532,12 +532,37 @@ pub(crate) async fn process_transcription_output(
     }
 }
 
+/// Whether the recording's file was written and reads back whole.
+async fn wav_saved(
+    save: tauri::async_runtime::JoinHandle<anyhow::Result<()>>,
+    path: std::path::PathBuf,
+    sample_count: usize,
+) -> bool {
+    match save.await {
+        Ok(Ok(())) => match crate::audio_toolkit::verify_wav_file(&path, sample_count) {
+            Ok(()) => true,
+            Err(e) => {
+                error!("WAV verification failed: {}", e);
+                false
+            }
+        },
+        Ok(Err(e)) => {
+            error!("Failed to save WAV file: {}", e);
+            false
+        }
+        Err(e) => {
+            error!("WAV save task panicked: {}", e);
+            false
+        }
+    }
+}
+
 impl ShortcutAction for TranscribeAction {
     fn start(&self, app: &AppHandle, binding_id: &str, _shortcut_str: &str) {
         let start_time = Instant::now();
         debug!("TranscribeAction::start called for binding: {}", binding_id);
-        // Voicy: warm the cleanup model only if this turns into a long take.
-        crate::voicy::llm::prewarm_if_long(app.clone());
+        // Voicy: get the text model ready while the user talks.
+        crate::voicy::llm::prewarm(app.clone());
         // Voicy: read the names on screen while the mic opens.
         crate::voicy::names::capture_context(app.clone());
 
@@ -660,7 +685,7 @@ impl ShortcutAction for TranscribeAction {
                     // arming animation on hardware that normally starts too fast
                     // to make it visible.
                     #[cfg(debug_assertions)]
-                    if let Ok(delay_ms) = std::env::var("HANDY_DEBUG_MIC_READY_DELAY_MS")
+                    if let Ok(delay_ms) = std::env::var("VOICY_DEBUG_MIC_READY_DELAY_MS")
                         .unwrap_or_default()
                         .parse::<u64>()
                     {
@@ -797,7 +822,7 @@ impl ShortcutAction for TranscribeAction {
                 } else {
                     // Save WAV concurrently with transcription
                     let sample_count = samples.len();
-                    let file_name = format!("handy-{}.wav", chrono::Utc::now().timestamp());
+                    let file_name = format!("voicy-{}.wav", chrono::Utc::now().timestamp());
                     let wav_path = hm.recordings_dir().join(&file_name);
                     let wav_path_for_verify = wav_path.clone();
                     let samples_for_wav = samples.clone();
@@ -812,29 +837,9 @@ impl ShortcutAction for TranscribeAction {
                     let transcription_time = Instant::now();
                     let transcription_result = tm.transcribe_recording(samples);
 
-                    // Await WAV save and verify
-                    let wav_saved = match wav_handle.await {
-                        Ok(Ok(())) => {
-                            match crate::audio_toolkit::verify_wav_file(
-                                &wav_path_for_verify,
-                                sample_count,
-                            ) {
-                                Ok(()) => true,
-                                Err(e) => {
-                                    error!("WAV verification failed: {}", e);
-                                    false
-                                }
-                            }
-                        }
-                        Ok(Err(e)) => {
-                            error!("Failed to save WAV file: {}", e);
-                            false
-                        }
-                        Err(e) => {
-                            error!("WAV save task panicked: {}", e);
-                            false
-                        }
-                    };
+                    // Voicy: the words don't wait for the disk. Whoever saves
+                    // the history entry waits for this first.
+                    let wav_saved = wav_saved(wav_handle, wav_path_for_verify, sample_count);
 
                     if rm.was_cancelled_since(cancel_generation) {
                         debug!("Transcription operation cancelled before output handling");
@@ -881,18 +886,24 @@ impl ShortcutAction for TranscribeAction {
                             }
 
                             // Save to history if WAV was saved
-                            if wav_saved {
+                            let hm = Arc::clone(&hm);
+                            let post_processed_text = processed.post_processed_text.clone();
+                            let post_process_prompt = processed.post_process_prompt.clone();
+                            tauri::async_runtime::spawn(async move {
+                                if !wav_saved.await {
+                                    return;
+                                }
                                 if let Err(err) = hm.save_entry(
                                     file_name,
                                     transcription,
                                     post_process,
-                                    processed.post_processed_text.clone(),
-                                    processed.post_process_prompt.clone(),
+                                    post_processed_text,
+                                    post_process_prompt,
                                     language,
                                 ) {
                                     error!("Failed to save history entry: {}", err);
                                 }
-                            }
+                            });
 
                             // The user's hook only changes what gets pasted;
                             // history above keeps the text as produced.
@@ -919,7 +930,7 @@ impl ShortcutAction for TranscribeAction {
                                 // before the next session can start.
                                 let session = RECORDING_SESSION.load(Ordering::SeqCst);
                                 // Off the main thread: paste sleeps between steps, and a
-                                // paste into Handy's own windows needs the main thread free.
+                                // paste into Voicy's own windows needs the main thread free.
                                 std::thread::Builder::new()
                                     .name("paste".into())
                                     .spawn(move || {
@@ -1039,7 +1050,7 @@ impl ShortcutAction for TranscribeAction {
                                 .with_detail(err.to_string()),
                             );
                             // Save entry with empty text so user can retry
-                            if wav_saved {
+                            if wav_saved.await {
                                 if let Err(save_err) = hm.save_entry(
                                     file_name,
                                     String::new(),

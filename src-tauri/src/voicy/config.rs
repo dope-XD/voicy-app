@@ -1,4 +1,4 @@
-//! Voicy's own preferences, kept apart from Handy's settings store so the two
+//! Voicy's own preferences, kept apart from Voicy's settings store so the two
 //! evolve independently. Saved as `voicy.json` in the app data folder.
 
 use serde::{Deserialize, Serialize};
@@ -37,6 +37,43 @@ impl Default for Styles {
             work: Tone::Formal,
             email: Tone::Formal,
             other: Tone::Formal,
+        }
+    }
+}
+
+/// How much Voicy may change what you said.
+#[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq, Type)]
+#[serde(rename_all = "snake_case")]
+pub enum EditLevel {
+    /// Types what you said.
+    None,
+    /// Fillers, grammar, punctuation, self-corrections and lists.
+    Light,
+    /// Also cuts repetition and tightens clumsy sentences.
+    Medium,
+    /// Also rewrites into concise, polished text.
+    High,
+}
+
+/// The edit level for each kind of app.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq, Type)]
+#[serde(default)]
+pub struct EditLevels {
+    pub personal: EditLevel,
+    pub work: EditLevel,
+    pub email: EditLevel,
+    pub code: EditLevel,
+    pub other: EditLevel,
+}
+
+impl Default for EditLevels {
+    fn default() -> Self {
+        Self {
+            personal: EditLevel::Medium,
+            work: EditLevel::High,
+            email: EditLevel::High,
+            code: EditLevel::None,
+            other: EditLevel::High,
         }
     }
 }
@@ -85,6 +122,8 @@ pub struct VoicyConfig {
     /// Adapt Casual/Very casual per app from your own edits.
     pub learn_habits: bool,
     pub styles: Styles,
+    /// How much Voicy may reword, per kind of app.
+    pub edit_levels: EditLevels,
     /// Which one-time setup step has run (see `setup.rs`).
     pub setup_version: u32,
     /// The grammar model and model-unload time were matched to this
@@ -123,6 +162,7 @@ impl Default for VoicyConfig {
             learning: true,
             learn_habits: true,
             styles: Styles::default(),
+            edit_levels: EditLevels::default(),
             setup_version: 0,
             speed_tuned: false,
             cleanup_model_pulled: false,
@@ -157,8 +197,11 @@ fn path(app: &AppHandle) -> Option<std::path::PathBuf> {
 }
 
 pub fn get(app: &AppHandle) -> VoicyConfig {
-    let mut guard = cache().lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(cfg) = guard.as_ref() {
+    read(app, &mut cache().lock().unwrap_or_else(|e| e.into_inner()))
+}
+
+fn read(app: &AppHandle, cached: &mut Option<VoicyConfig>) -> VoicyConfig {
+    if let Some(cfg) = cached.as_ref() {
         return cfg.clone();
     }
     let mut cfg = path(app)
@@ -171,7 +214,7 @@ pub fn get(app: &AppHandle) -> VoicyConfig {
         Err(_) => cfg.ollama_url = VoicyConfig::default().ollama_url,
     }
     publish(&cfg);
-    *guard = Some(cfg.clone());
+    *cached = Some(cfg.clone());
     cfg
 }
 
@@ -193,7 +236,12 @@ pub fn validate_ollama_url(url: &str) -> Result<String, String> {
     Ok(parsed.as_str().trim_end_matches('/').to_string())
 }
 
-pub fn set(app: &AppHandle, mut cfg: VoicyConfig) -> Result<(), String> {
+/// Changes the config in one step, so two changes made at the same time
+/// both last.
+pub fn update(app: &AppHandle, change: impl FnOnce(&mut VoicyConfig)) -> Result<(), String> {
+    let mut cached = cache().lock().unwrap_or_else(|e| e.into_inner());
+    let mut cfg = read(app, &mut cached);
+    change(&mut cfg);
     cfg.ollama_url = validate_ollama_url(&cfg.ollama_url)?;
     if let Some(p) = path(app) {
         if let Some(dir) = p.parent() {
@@ -203,13 +251,52 @@ pub fn set(app: &AppHandle, mut cfg: VoicyConfig) -> Result<(), String> {
         std::fs::write(&p, json).map_err(|e| format!("Couldn't save voicy.json: {e}"))?;
     }
     publish(&cfg);
-    *cache().lock().unwrap_or_else(|e| e.into_inner()) = Some(cfg);
+    *cached = Some(cfg);
     Ok(())
+}
+
+impl VoicyConfig {
+    /// What the settings window saves: its copy, except for what Voicy keeps
+    /// track of itself. That copy is as old as the window, so saving it whole
+    /// undid setup steps that ran since.
+    pub fn with_choices(&self, window: VoicyConfig) -> VoicyConfig {
+        VoicyConfig {
+            setup_version: self.setup_version,
+            speed_tuned: self.speed_tuned,
+            cleanup_model_pulled: self.cleanup_model_pulled,
+            format_model_version: self.format_model_version,
+            last_version: self.last_version.clone(),
+            ..window
+        }
+    }
 }
 
 #[cfg(test)]
 mod tests {
-    use super::validate_ollama_url;
+    use super::{validate_ollama_url, VoicyConfig};
+
+    #[test]
+    fn a_stale_window_keeps_setup_progress() {
+        let window = VoicyConfig {
+            format_model_version: 5,
+            last_version: "1.1.6".into(),
+            scannable: true,
+            ..Default::default()
+        };
+        let now = VoicyConfig {
+            setup_version: 1,
+            speed_tuned: true,
+            cleanup_model_pulled: true,
+            format_model_version: 6,
+            last_version: "1.2.0".into(),
+            ..Default::default()
+        };
+        let want = VoicyConfig {
+            scannable: true,
+            ..now.clone()
+        };
+        assert_eq!(now.with_choices(window), want);
+    }
 
     #[test]
     fn ollama_must_be_local() {

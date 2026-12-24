@@ -10,16 +10,29 @@
     "secureInputWarning": "⚠ Phím tắt bị Secure Input chặn",
     "language": "Ngôn ngữ",
     "autoLanguage": "Tự động",
-    "otherLanguages": "Ngôn ngữ khác"
+    "otherLanguages": "Ngôn ngữ khác",
+    "updated": "Đã cập nhật Voicy",
+    "updatedBody": "Bạn đang dùng phiên bản {version}."
   },
   "sidebar": {
-    "general": "Chung",
+    "general": "Cài đặt",
     "models": "Mô hình",
     "advanced": "Nâng cao",
     "postProcessing": "Xử lý sau",
     "history": "Lịch sử",
     "debug": "Gỡ lỗi",
-    "about": "Giới thiệu"
+    "about": "Giới thiệu",
+    "home": "Trang chính",
+    "navigation": "Điều hướng",
+    "holdToTalk": "Giữ để đọc chính tả ở bất cứ đâu",
+    "notes": "Ghi chú",
+    "dictionary": "Từ điển",
+    "style": "Phong cách",
+    "learning": "Học hỏi",
+    "focusMode": "Chế độ tập trung",
+    "focusModeHint": "Dịu hơn, thân thiện với người ADHD",
+    "moreSettings": "Thêm cài đặt",
+    "fewerSettings": "Bớt cài đặt"
   },
   "onboarding": {
     "customModelDescription": "Không được hỗ trợ chính thức",
@@ -170,7 +183,7 @@
     },
     "try": {
       "title": "Thử xem nào!",
-      "subtitle": "Voicy ở ngay góc màn hình để hướng dẫn bạn",
+      "subtitle": "Voicy ở góc màn hình và hướng dẫn bạn từng bước",
       "noteLabel": "Ghi chú",
       "placeholder": "Ghi chú mới",
       "hold": "Giữ <keys/> và nói.",
@@ -179,12 +192,10 @@
       "tapAgain": "Nhấn <keys/> lần nữa khi bạn nói xong.",
       "watch": "Nhìn vào ghi chú nhé.",
       "changeKeys": "Đổi phím tắt của bạn, {{keys}}",
-      "doneHold": "Đập tay nào! Đó là cách giữ phím.",
+      "doneHold": "Đó là cách giữ phím.",
       "doneHoldNext": "Tiếp theo, cách rảnh tay.",
-      "doneTap": "Đập tay nào! Đó là cách nhấn phím.",
+      "doneTap": "Đó là cách nhấn phím.",
       "doneTapNext": "Giờ thử giữ phím trong lúc nói nhé.",
-      "giveFive": "Bạn làm được rồi! Đập tay nào",
-      "highFive": "Đập tay",
       "slowLine": "{{name}} mất {{wait}} trên máy tính này. <faster>Thử mô hình nhanh hơn</faster>",
       "nothingTyped": "Ơ, chẳng có gì hiện ra cả.",
       "nothingTypedSub": "Hãy nhấp vào ghi chú trước, rồi thử lại.",
@@ -194,14 +205,14 @@
       "noWordsSub": "Thử lại nhé, và nói cả một câu.",
       "finish": "Hoàn tất",
       "skip": "Bỏ qua",
-      "seconds": "{{value}} giây"
+      "seconds": "{{value}} giây",
+      "gotIt": "Bạn làm được rồi."
     },
     "done": {
       "title": "Mọi thứ đã sẵn sàng",
       "subMac": "Voicy giờ đã ở trên thanh menu. Giữ hoặc nhấn <keys/> trong bất kỳ ứng dụng nào để nói.",
       "subTray": "Voicy giờ đã ở trong khay hệ thống. Giữ hoặc nhấn <keys/> trong bất kỳ ứng dụng nào để nói.",
       "hint": "Bạn có thể thay đổi những mục này sau trong Cài đặt",
-      "highFiveLabel": "Đập tay",
       "atLogin": "Khởi động Voicy khi tôi đăng nhập",
       "finish": "Xong",
       "panel": {
@@ -328,7 +339,7 @@
       "title": "Cài đặt {{model}}"
     },
     "general": {
-      "title": "Chung",
+      "title": "Phím tắt",
       "shortcut": {
         "title": "Phím tắt Voicy",
         "description": "Cấu hình phím tắt để kích hoạt ghi âm chuyển đổi giọng nói thành văn bản",
@@ -338,8 +349,8 @@
         "pressKeys": "Nhấn phím...",
         "bindings": {
           "transcribe": {
-            "name": "Phím tắt chuyển đổi",
-            "description": "Phím tắt để ghi âm và chuyển đổi giọng nói của bạn."
+            "name": "Nhấn để nói",
+            "description": "Giữ để đọc, thả để dán. Nhấn một lần để ghi liên tục cho đến khi bạn nhấn lại."
           },
           "cancel": {
             "name": "Phím tắt hủy",
@@ -348,6 +359,18 @@
           "transcribe_with_post_process": {
             "name": "Phím tắt xử lý sau",
             "description": "Tùy chọn: Phím tắt chuyên dụng luôn áp dụng xử lý sau bằng AI cho bản chuyển đổi của bạn."
+          },
+          "hands_free": {
+            "name": "Rảnh tay",
+            "description": "Bắt đầu ghi âm và tiếp tục sau khi bạn thả phím. Nhấn phím nói hoặc nhấn lại phím này để dừng."
+          },
+          "paste_last": {
+            "name": "Dán bản chép gần nhất",
+            "description": "Dán lại bản chép gần nhất vào vị trí con trỏ."
+          },
+          "command_mode": {
+            "name": "Chế độ lệnh",
+            "description": "Chọn văn bản, giữ phím này và nói điều cần làm: “viết trang trọng hơn”, “dịch sang tiếng Hindi”. Nếu không chọn gì, Voicy sẽ viết điều bạn yêu cầu."
           }
         },
         "errors": {
@@ -716,7 +739,12 @@
       "showMore": "Xem thêm",
       "showLess": "Thu gọn",
       "dropTitle": "Thả để chép lời",
-      "dropDescription": "Nó sẽ xuất hiện trong Lịch sử."
+      "dropDescription": "Nó sẽ xuất hiện trong Lịch sử.",
+      "voicyIntro": "Mọi thứ bạn đã đọc, mới nhất trước.",
+      "showSpoken": "Hiện lời bạn nói",
+      "showEdited": "Hiện văn bản đã chỉnh",
+      "listen": "Nghe",
+      "hidePlayer": "Ẩn trình phát"
     },
     "debug": {
       "title": "Gỡ lỗi",
@@ -742,7 +770,7 @@
       "updateChecks": {
         "label": "Kiểm tra cập nhật",
         "description": "Tự động kiểm tra phiên bản mới của Voicy",
-        "lockedDescription": "Đã bị vô hiệu hóa bởi cấu hình hệ thống (HANDY_DISABLE_UPDATER)"
+        "lockedDescription": "Đã bị vô hiệu hóa bởi cấu hình hệ thống (VOICY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
         "title": "Xem trước điểm mới",
@@ -775,7 +803,12 @@
       },
       "soundTheme": {
         "label": "Chủ đề âm thanh",
-        "description": "Chọn chủ đề âm thanh cho phản hồi bắt đầu và kết thúc ghi âm"
+        "description": "Chọn chủ đề âm thanh cho phản hồi bắt đầu và kết thúc ghi âm",
+        "deck": "Đầu băng cassette",
+        "marimba": "Marimba",
+        "pop": "Pop",
+        "custom": "Tùy chỉnh",
+        "play": "Phát cả hai âm thanh"
       },
       "wordCorrectionThreshold": {
         "title": "Ngưỡng sửa từ",
@@ -882,13 +915,8 @@
       },
       "sourceCode": {
         "title": "Mã nguồn",
-        "description": "Xem mã nguồn và đóng góp",
+        "description": "Mã nguồn và lịch sử phiên bản của Voicy",
         "button": "Xem trên GitHub"
-      },
-      "supportDevelopment": {
-        "title": "Hỗ trợ phát triển",
-        "description": "Giúp chúng tôi tiếp tục xây dựng Voicy",
-        "button": "Quyên góp"
       },
       "acknowledgments": {
         "title": "Lời cảm ơn",
@@ -897,7 +925,28 @@
           "description": "Suy luận hiệu suất cao của mô hình nhận dạng giọng nói tự động Whisper của OpenAI",
           "details": "Voicy sử dụng ggml để xử lý chuyển đổi giọng nói thành văn bản nhanh, cục bộ. Cảm ơn công việc tuyệt vời của Georgi Gerganov và các cộng tác viên."
         }
+      },
+      "licences": {
+        "title": "Giấy phép",
+        "description": "Các dự án mã nguồn mở làm nền cho Voicy, kèm đầy đủ từng giấy phép",
+        "button": "Xem giấy phép",
+        "search": "Tìm gói"
       }
+    },
+    "hindiScript": {
+      "title": "Chữ viết tiếng Hindi",
+      "description": "Cách Voicy viết tiếng Hindi bạn nói. Hinglish dùng chữ Latinh, như cách đa số mọi người gõ tiếng Hindi khi trò chuyện.",
+      "options": {
+        "hinglish": "Hinglish",
+        "devanagari": "Devanagari"
+      }
+    },
+    "page": {
+      "general": "Chung",
+      "search": "Tìm cài đặt",
+      "clearSearch": "Xóa tìm kiếm",
+      "noResults": "Không có cài đặt phù hợp",
+      "noResultsHint": "Hãy thử ít từ hơn, hoặc tên của thứ bạn muốn đổi."
     }
   },
   "footer": {
@@ -994,5 +1043,218 @@
     "learnMore": "Cách khắc phục",
     "recorderBlocked": "Hiện không thể ghi phím tắt — Secure Input của macOS đang chặn các sự kiện phím. Hãy xử lý cảnh báo Secure Input trước.",
     "dismiss": "Bỏ qua"
+  },
+  "home": {
+    "greeting": {
+      "morning": "Chào buổi sáng",
+      "afternoon": "Chào buổi chiều",
+      "evening": "Chào buổi tối",
+      "night": "Làm việc khuya"
+    },
+    "subtitleBefore": "Giữ",
+    "subtitleAfter": "trong bất kỳ ứng dụng nào rồi cứ nói.",
+    "stats": {
+      "words": "Số từ tuần này",
+      "dictations": "Lượt đọc tuần này",
+      "saved": "Tiết kiệm so với gõ"
+    },
+    "minutes_one": "{{count}} phút",
+    "minutes_other": "{{count}} phút",
+    "hours_one": "{{count}} giờ",
+    "hours_other": "{{count}} giờ",
+    "keys": {
+      "pushToTalk": "Nhấn để nói",
+      "handsFree": "Rảnh tay",
+      "pasteLast": "Dán bản chép gần nhất",
+      "cancel": "Hủy",
+      "command": "Chế độ lệnh"
+    },
+    "recent": "Gần đây",
+    "justNow": "Vừa xong",
+    "copy": "Sao chép",
+    "empty": {
+      "title": "Chưa có gì",
+      "body": "Đặt con trỏ ở bất cứ đâu, giữ phím tắt và nói. Lời của bạn xuất hiện ngay chỗ bạn đang gõ."
+    },
+    "setup": {
+      "title": "Đang chuẩn bị Voicy",
+      "body": "Đang tải {{model}}, mô hình giọng nói hợp nhất với máy này. Bạn cứ tiếp tục làm việc.",
+      "size": "{{done}} / {{total}} MB"
+    },
+    "copied": "Đã sao chép",
+    "focus": {
+      "holdToTalk": "Giữ để nói",
+      "howItWorks": "Nói rồi thả ra. Lời của bạn hiện ở vị trí con trỏ.",
+      "last": "Lần đọc gần nhất",
+      "wrongPlace": "Vào nhầm chỗ? Dán lại bằng",
+      "saved": "Tuần này bạn đã tiết kiệm khoảng {{time}} gõ phím.",
+      "allShortcuts": "Tất cả phím tắt",
+      "hideShortcuts": "Ẩn phím tắt"
+    },
+    "shortcuts": "Phím tắt"
+  },
+  "voicy": {
+    "style": {
+      "byApp": "Chỉnh sửa theo ứng dụng",
+      "byAppFooter": "Voicy xem bạn đang gõ trong ứng dụng nào và chỉnh cho phù hợp. Lời gốc của bạn luôn được giữ trong Lịch sử.",
+      "categories": {
+        "personal": "Tin nhắn cá nhân",
+        "work": "Tin nhắn công việc",
+        "email": "Email",
+        "other": "Mọi thứ khác",
+        "code": "Trình soạn mã và terminal"
+      },
+      "tones": {
+        "formal": "Trang trọng",
+        "casual": "Thoải mái",
+        "veryCasual": "Rất thoải mái"
+      },
+      "cleanup": "Dọn dẹp",
+      "smartCleanup": "Dọn dẹp bằng AI",
+      "smartCleanupHint": "Một mô hình nhỏ trên máy sửa những gì nhận dạng giọng nói không làm được: nói lại (“lúc 5 giờ, à không, 6 giờ”), danh sách đọc miệng và lời lan man.",
+      "fillers": "Bỏ từ lắp",
+      "fillersHint": "“là là” thành “là”. Các từ lặp có chủ ý như “jaldi jaldi” được giữ lại.",
+      "voiceCommands": "Định dạng bằng lời",
+      "voiceCommandsHint": "Nói “new line”, “new paragraph”, “comma” hoặc “question mark”. Tiếng Hindi: “nayi line”, “naya para”.",
+      "ai": {
+        "title": "AI trên máy",
+        "footer": "Chạy trên máy của bạn qua Ollama. Không có lời nào của bạn được gửi đi. Mô hình tự giải phóng bộ nhớ sau hai phút nghỉ.",
+        "engine": "Ollama",
+        "running_one": "Đang chạy với {{count}} mô hình đã cài",
+        "running_other": "Đang chạy với {{count}} mô hình đã cài",
+        "notRunning": "Chưa chạy. Dọn dẹp thông minh và Chế độ lệnh cần có nó.",
+        "on": "Sẵn sàng",
+        "off": "Tắt",
+        "cleanupModel": "Mô hình dọn dẹp",
+        "cleanupModelHint": "Ở đây, nhỏ và nhanh là tốt nhất.",
+        "commandModel": "Mô hình cho Chế độ lệnh",
+        "commandModelHint": "Ở đây, lớn hơn thì tốt hơn; nó chỉ chạy khi bạn yêu cầu.",
+        "auto": "Tự động ({{model}})",
+        "autoNone": "Tự động",
+        "suggest": "Để dọn dẹp nhanh hơn và chừa chỗ cho mô hình giọng nói trên GPU, hãy thêm một mô hình nhỏ:",
+        "install": "Cài Ollama từ ollama.com, rồi thêm một mô hình nhỏ:"
+      },
+      "polish": "Trau chuốt mọi lần đọc",
+      "polishHint": "Dấu câu, chữ hoa và ngữ pháp cơ bản đúng cho mọi điều bạn nói, chưa đến một giây với mô hình nhỏ.",
+      "recognition": "Nghe bạn nói",
+      "whisperBoost": "Khuếch đại tiếng thì thầm",
+      "whisperBoostHint": "Nâng giọng nhỏ lên để tiếng thì thầm hoặc micro ở xa vẫn rõ. Giọng bình thường được giữ nguyên.",
+      "voiceFocus": "Tập trung vào giọng tôi",
+      "voiceFocusHint": "Voicy học giọng bạn qua vài lần đọc đầu, rồi cắt bỏ người khác đang nói gần đó. Nếu nói chồng lên nhau, nó giữ lại tất cả và theo giọng gần hơn.",
+      "voiceFocusRelearn": "Học lại giọng tôi",
+      "voiceFocusReset": "Đã quên. Voicy sẽ học lại giọng bạn qua vài lần đọc tới.",
+      "contextNames": "Dùng tên trên màn hình",
+      "contextNamesHint": "Khi bạn bắt đầu nói, Voicy đọc tiêu đề cuộc trò chuyện hoặc cửa sổ và đoạn bạn đang trả lời để viết đúng tên riêng. Chỉ đọc đúng lúc đó, không bao giờ lưu.",
+      "grammar": "Ngữ pháp",
+      "grammarBest": "Tốt nhất",
+      "grammarFast": "Nhanh nhất",
+      "grammarBestHint": "Dùng mô hình lớn hơn trên máy, bắt thêm được vài lỗi ngữ pháp. Cần card đồ họa từ 11 GB; trên card nhỏ hơn, nó chia bộ nhớ với nhận dạng giọng nói và làm mọi thứ chậm lại.",
+      "grammarFastHint": "Gần như tức thì. Lỗi tiếng Anh thường gặp (thì, hòa hợp, “since three years”, “I am agree”) được các quy tắc có sẵn sửa trước, rồi một mô hình nhỏ trên máy trau chuốt phần còn lại.",
+      "format": {
+        "title": "Định dạng",
+        "smart": "Định dạng thông minh",
+        "smartHint": "Mô hình riêng của Voicy sắp xếp lời bạn nói: đoạn văn, danh sách đánh số khi bạn nói “thứ nhất… thứ hai…”, và email có lời chào và lời kết.",
+        "layout": "Bố cục",
+        "standard": "Chuẩn",
+        "scannable": "Dễ đọc lướt",
+        "standardHint": "Các đoạn văn như bạn nói, có danh sách khi bạn liệt kê.",
+        "scannableHint": "Đoạn ngắn, mỗi đoạn một ý, và gạch đầu dòng khi bạn kể từ ba thứ trở lên. Dễ đọc lướt hơn.",
+        "missing": "Mô hình định dạng của Voicy chưa được cài, nên đang dùng mô hình dọn dẹp chung. Nó tự thiết lập khi Ollama đang chạy."
+      },
+      "focus": {
+        "title": "Chế độ tập trung",
+        "mode": "Chế độ tập trung",
+        "modeHint": "Một Voicy dịu hơn, thiết kế cho người ADHD: mỗi lúc một việc, không có gì tự chuyển động, không cửa sổ bật lên, và văn bản dễ đọc lướt.",
+        "calmMotion": "Chuyển động nhẹ",
+        "calmMotionHint": "Mọi thứ hiện dần thay vì trượt, và mỗi hiệu ứng đều ngắn.",
+        "shortSettings": "Bớt cài đặt",
+        "shortSettingsHint": "Chỉ hiện những cài đặt mọi người hay đổi. Phần còn lại nằm trong Thêm cài đặt.",
+        "footer": "Có thể tắt riêng từng phần. Chế độ tập trung không bao giờ thêm chuỗi ngày, huy hiệu hay lời nhắc.",
+        "use": "Dùng Chế độ tập trung"
+      },
+      "editing": "Chỉnh sửa",
+      "tone": "Giọng điệu",
+      "levels": {
+        "title": "Mức chỉnh sửa",
+        "none": "Không có",
+        "light": "Nhẹ",
+        "medium": "Vừa",
+        "high": "Cao",
+        "noneHint": "Gõ đúng lời bạn nói.",
+        "lightHint": "Sửa từ đệm, ngữ pháp, dấu câu và lỗi nói nhịu. Phần liệt kê thành danh sách.",
+        "mediumHint": "Còn cắt bớt lặp lại và làm gọn câu lủng củng.",
+        "highHint": "Còn viết lại thành văn bản ngắn gọn, trau chuốt. Tên, con số, ngày tháng và mọi chữ “không”, “có lẽ” đều được kiểm tra; nếu thiếu, Voicy dùng mức Nhẹ.",
+        "said": "Bạn nói",
+        "types": "Voicy gõ",
+        "noneExample": "um so I think we should we should probably move the demo to Thursday no wait Friday because the client the client is travelling on Thursday",
+        "lightExample": "So I think we should probably move the demo to Friday because the client is travelling on Thursday.",
+        "mediumExample": "I think we should probably move the demo to Friday, because the client is travelling on Thursday.",
+        "highExample": "We should probably move the demo to Friday, as the client is travelling on Thursday."
+      }
+    },
+    "dictionary": {
+      "title": "Từ điển",
+      "intro": "Dạy Voicy những từ của bạn. Nó cũng tự học: sửa một từ sau khi Voicy gõ, lần sau nó sẽ viết đúng.",
+      "tabs": {
+        "replacements": "Sửa lỗi",
+        "words": "Từ",
+        "snippets": "Đoạn mẫu"
+      },
+      "add": "Thêm",
+      "remove": "Xóa",
+      "addSnippet": "Thêm đoạn mẫu",
+      "wordPlaceholder": "Tên, thương hiệu hoặc thuật ngữ, vd. Deepak",
+      "wordsFooter": "Các từ ở đây giúp mô hình giọng nói nghe đúng tên và thuật ngữ ngay từ đầu.",
+      "wordsEmptyTitle": "Chưa có từ nào",
+      "wordsEmptyBody": "Thêm tên, sản phẩm và thuật ngữ bạn hay dùng.",
+      "heardPlaceholder": "Khi Voicy nghe",
+      "writtenPlaceholder": "Viết thành",
+      "replacementsFooter": "Lỗi đã học được bật sau khi bạn sửa giống nhau hai lần. Tên riêng được bật ngay.",
+      "replacementsEmptyTitle": "Chưa có gì để sửa",
+      "replacementsEmptyBody": "Khi bạn sửa một từ sau khi đọc, Voicy nhận ra và ghi lại ở đây.",
+      "learned": "Đã học",
+      "waiting": "Đang chờ lặp lại",
+      "yours": "Bạn đã thêm",
+      "triggerPlaceholder": "Khi tôi nói…  vd. “địa chỉ của tôi”",
+      "expansionPlaceholder": "Gõ nội dung này thay thế",
+      "snippetsFooter": "Nói cụm từ đó ở bất cứ đâu trong lúc đọc, Voicy sẽ gõ toàn bộ nội dung.",
+      "snippetsEmptyTitle": "Chưa có đoạn mẫu",
+      "snippetsEmptyBody": "Lưu địa chỉ, liên kết, chữ ký và câu trả lời bạn phải gõ đi gõ lại."
+    },
+    "learning": {
+      "intro": "Càng dùng Voicy càng tốt hơn. Mỗi lần bạn sửa sau khi nó gõ là một bài học, được giữ trên máy này.",
+      "stats": {
+        "learned": "Từ đã học",
+        "corrections": "Lỗi đã ghi nhận",
+        "apps": "Ứng dụng theo phong cách bạn"
+      },
+      "how": "Voicy học những gì",
+      "fromCorrections": "Học từ các lần tôi sửa",
+      "fromCorrectionsHint": "Sau khi gõ, Voicy chỉ đọc lại ô nó vừa gõ vào, tối đa 40 giây, và ghi lại những từ bạn sửa. Ô mật khẩu không bao giờ được đọc.",
+      "habits": "Điều chỉnh phong cách theo từng ứng dụng",
+      "habitsHint": "Nếu bạn luôn xóa dấu chấm cuối trong WhatsApp, Voicy sẽ thôi thêm nó ở đó.",
+      "usage": "Voicy của bạn",
+      "usageFooter": "Dọn dẹp thông minh chỉ chạy khi cần, nhờ vậy Voicy luôn nhanh và nhẹ.",
+      "dictations": "Lượt đọc",
+      "words": "Từ đã viết",
+      "aiShare": "Cần dọn dẹp thông minh",
+      "pending": "Lỗi đang chờ lặp lại",
+      "reset": "Đặt lại những gì Voicy đã học",
+      "resetHint": "Quên các lỗi đã học, chỉnh sửa của bạn và thói quen theo ứng dụng. Từ và đoạn mẫu bạn thêm vẫn còn.",
+      "resetButton": "Đặt lại…",
+      "keep": "Hủy",
+      "confirmReset": "Đặt lại phần đã học",
+      "privacy": "Tất cả nằm trong voicy.db ở thư mục dữ liệu của Voicy. Không có gì được tải lên."
+    },
+    "notes": {
+      "intro": "Trang nháp để vừa nghĩ vừa nói. Đọc vào đây, rồi chép sang nơi bạn cần.",
+      "placeholder": "Giữ phím tắt và bắt đầu nói…",
+      "words_one": "{{count}} từ",
+      "words_other": "{{count}} từ",
+      "copy": "Sao chép",
+      "clear": "Xóa",
+      "undo": "Hoàn tác xóa"
+    },
+    "learnedToast": "Đã học “{{word}}”"
   }
 }

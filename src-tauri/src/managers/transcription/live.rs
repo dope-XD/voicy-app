@@ -71,6 +71,7 @@ impl<'a> LiveSession<'a> {
                     })),
                     model_id,
                     backend,
+                    crate::voicy::voice::VoiceCheck::begin(&tm.app_handle),
                 )))
             }
         };
@@ -95,6 +96,7 @@ impl<'a> LiveSession<'a> {
                         setup: *setup,
                         text,
                         model_detected_language,
+                        voice_checked: false,
                     }))
             }
             LiveDecoder::Chunked(chunks) => finish_chunks(*chunks, recorded_samples),
@@ -130,6 +132,7 @@ fn finish_chunks(
                 setup,
                 text,
                 model_detected_language,
+                voice_checked: true,
             }))
         }
         Err(EngineError::Cancelled) => Err(EngineError::Cancelled),

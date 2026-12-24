@@ -1,5 +1,5 @@
 import React from "react";
-import { MARK } from "./geometry";
+import { MARK, MARK_SMALL } from "./geometry";
 
 export type MarkStatus = "idle" | "live" | "busy" | "attention";
 
@@ -7,23 +7,23 @@ interface VoicyMarkProps {
   size?: number;
   className?: string;
   /**
-   * The dot is Voicy's status light: ink at rest, ember while recording,
-   * dimmed while transcribing, amber when something needs a look.
+   * The solid stroke is Voicy's status light: ink at rest, orange while
+   * recording, dimmed while transcribing, amber when something needs a look.
    */
   status?: MarkStatus;
-  /** Ember dot even at rest, as on the app icon. */
+  /** Orange stroke even at rest, as on the app icon. */
   accent?: boolean;
   title?: string;
 }
 
-const DOT_FILL: Record<MarkStatus, string> = {
+const SOLID: Record<MarkStatus, string> = {
   idle: "currentColor",
-  live: "var(--color-logo-primary)",
+  live: "var(--color-signal)",
   busy: "currentColor",
   attention: "var(--color-warning)",
 };
 
-/** "V." — the Voicy mark. Inherits `color` for the V. */
+/** The Voicy mark: thin lines of speech in, one solid stroke of text out. */
 export const VoicyMark: React.FC<VoicyMarkProps> = ({
   size = 24,
   className = "",
@@ -31,34 +31,24 @@ export const VoicyMark: React.FC<VoicyMarkProps> = ({
   accent = false,
   title,
 }) => {
-  const fill =
-    accent && status === "idle"
-      ? "var(--color-logo-primary)"
-      : DOT_FILL[status];
+  const cut = size <= 24 ? MARK_SMALL : MARK;
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 100 100"
+      viewBox="6 6 88 88"
       className={className}
       role={title ? "img" : undefined}
       aria-hidden={title ? undefined : true}
       aria-label={title}
     >
+      <path d={cut.lines} fill="currentColor" />
       <path
-        d={MARK.vPath}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={MARK.stroke}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle
-        cx={MARK.dot.cx}
-        cy={MARK.dot.cy}
-        r={MARK.dot.r}
-        fill={fill}
-        className={`voicy-dot voicy-dot-${status}`}
+        d={cut.solid}
+        fill={
+          accent && status === "idle" ? "var(--color-signal)" : SOLID[status]
+        }
+        fillOpacity={status === "busy" ? 0.38 : 1}
       />
     </svg>
   );

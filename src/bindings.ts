@@ -443,6 +443,9 @@ async changeHindiScriptSetting(script: HindiScript) : Promise<Result<null, strin
  * Stops a hands-free recording and pastes it (the Flow bar's stop button).
  * A no-op unless a locked recording is running.
  */
+async voicyStopHandsFree() : Promise<void> {
+    await TAURI_INVOKE("voicy_stop_hands_free");
+},
 async voicyGetConfig() : Promise<VoicyConfig> {
     return await TAURI_INVOKE("voicy_get_config");
 },
@@ -454,6 +457,10 @@ async voicySetConfig(config: VoicyConfig) : Promise<Result<null, string>> {
     else return { status: "error", error: e  as any };
 }
 },
+/**
+ * Forget the learned voice; voice focus learns it again from the next
+ * few dictations.
+ */
 async voicyResetVoiceProfile() : Promise<void> {
     await TAURI_INVOKE("voicy_reset_voice_profile");
 },
@@ -518,9 +525,6 @@ async voicyResetLearning() : Promise<Result<null, string>> {
 },
 async voicyLlmStatus() : Promise<LlmStatus> {
     return await TAURI_INVOKE("voicy_llm_status");
-},
-async voicyStopHandsFree() : Promise<void> {
-    await TAURI_INVOKE("voicy_stop_hands_free");
 },
 async changeAppLanguageSetting(language: string) : Promise<Result<null, string>> {
     try {
@@ -612,9 +616,9 @@ async getAvailableAccelerators() : Promise<AvailableAccelerators> {
 /**
  * Start key recording mode
  */
-async startHandyKeysRecording(bindingId: string) : Promise<Result<null, string>> {
+async startVoicyKeysRecording(bindingId: string) : Promise<Result<null, string>> {
     try {
-    return { status: "ok", data: await TAURI_INVOKE("start_handy_keys_recording", { bindingId }) };
+    return { status: "ok", data: await TAURI_INVOKE("start_voicy_keys_recording", { bindingId }) };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -623,9 +627,9 @@ async startHandyKeysRecording(bindingId: string) : Promise<Result<null, string>>
 /**
  * Stop key recording mode
  */
-async stopHandyKeysRecording() : Promise<Result<null, string>> {
+async stopVoicyKeysRecording() : Promise<Result<null, string>> {
     try {
-    return { status: "ok", data: await TAURI_INVOKE("stop_handy_keys_recording") };
+    return { status: "ok", data: await TAURI_INVOKE("stop_voicy_keys_recording") };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -1087,7 +1091,7 @@ async cancelHistoryEntryTranscription(id: number) : Promise<void> {
 },
 /**
  * Adds an audio or video file to History and queues its transcription.
- * Fails without adding anything if the file has no audio Handy can read.
+ * Fails without adding anything if the file has no audio Voicy can read.
  */
 async transcribeFile(path: string) : Promise<Result<HistoryEntry, string>> {
     try {
@@ -1296,6 +1300,30 @@ export type ChineseScript =
 "traditional_hk"
 export type ClipboardHandling = "dont_modify" | "copy_to_clipboard"
 export type CustomSounds = { start: boolean; stop: boolean }
+/**
+ * How much Voicy may change what you said.
+ */
+export type EditLevel = 
+/**
+ * Types what you said.
+ */
+"none" | 
+/**
+ * Fillers, grammar, punctuation, self-corrections and lists.
+ */
+"light" | 
+/**
+ * Also cuts repetition and tightens clumsy sentences.
+ */
+"medium" | 
+/**
+ * Also rewrites into concise, polished text.
+ */
+"high"
+/**
+ * The edit level for each kind of app.
+ */
+export type EditLevels = { personal: EditLevel; work: EditLevel; email: EditLevel; code: EditLevel; other: EditLevel }
 export type GpuDeviceOption = { id: string; name: string; total_vram_mb: number }
 /**
  * How Hindi is written out. Speech models produce Devanagari; most people
@@ -1310,16 +1338,6 @@ export type HindiScript =
  * Keep Devanagari, e.g. "कल meeting है".
  */
 "devanagari"
-/**
- * Voicy: how a category of apps wants text to look.
- */
-export type Tone = "formal" | "casual" | "very_casual"
-export type Styles = { personal: Tone; work: Tone; email: Tone; other: Tone }
-export type VoicyConfig = { smart_cleanup: boolean; cleanup_model: string; command_model: string; ollama_url: string; polish: boolean; best_grammar: boolean; smart_format: boolean; scannable: boolean; focus_mode: boolean; focus_calm_motion: boolean; focus_short_settings: boolean; whisper_boost: boolean; context_names: boolean; remove_fillers: boolean; voice_commands: boolean; learning: boolean; learn_habits: boolean; styles: Styles; setup_version: number; speed_tuned: boolean; cleanup_model_pulled: boolean; format_model_version: number; voice_focus: boolean; last_version: string }
-export type Replacement = { id: number; heard: string; written: string; source: string; seen: number; active: boolean; hits: number; created: number }
-export type Snippet = { id: number; trigger: string; expansion: string; created: number }
-export type LearningStats = { dictations: number; words: number; ai_cleanups: number; rules_only: number; corrections_seen: number; words_learned: number; pending_words: number; snippets: number; apps_with_habits: number }
-export type LlmStatus = { available: boolean; models: string[]; cleanup_model: string | null; command_model: string | null; suggested_model: string | null; format_model: boolean }
 export type HistoryEntry = { id: number; file_name: string; timestamp: number; saved: boolean; title: string; transcription_text: string; post_processed_text: string | null; post_process_prompt: string | null; post_process_requested: boolean; 
 /**
  * The name of the file this entry was transcribed from; `None` for a
@@ -1348,15 +1366,19 @@ export type KeyboardDiagnosticReport = { secure_input_enabled: boolean; culprit_
  * Counts only — key identity is deliberately never captured.
  */
 key_down: number; key_up: number; flags_changed: number; mouse: number; duration_ms: number }
-export type KeyboardImplementation = "tauri" | "handy_keys" | 
+export type KeyboardImplementation = "tauri" | 
 /**
- * No built-in global shortcuts; trigger Handy via CLI flags or signals
+ * Saved as `handy_keys` before 1.2.
+ */
+"voicy_keys" | 
+/**
+ * No built-in global shortcuts; trigger Voicy via CLI flags or signals
  * (e.g. from a Wayland compositor keybinding).
  */
 "none"
 export type LLMPrompt = { id: string; name: string; prompt: string }
 /**
- * When Handy's spoken-language detector picks the language for Auto.
+ * When Voicy's spoken-language detector picks the language for Auto.
  */
 export type LanguageDetectionMode = 
 /**
@@ -1382,11 +1404,11 @@ export type LanguageSource =
  */
 "model" | 
 /**
- * Handy's detector picked it.
+ * Voicy's detector picked it.
  */
 "detected" | 
 /**
- * Handy had to pick without detecting (too little speech, detection
+ * Voicy had to pick without detecting (too little speech, detection
  * failed or unavailable, or Auto can't work for these languages).
  */
 "fallback"
@@ -1401,11 +1423,11 @@ export type LanguageStatus =
  */
 { kind: "selected"; language: string } | 
 /**
- * Decided per transcription: the model's own detection, or Handy's.
+ * Decided per transcription: the model's own detection, or Voicy's.
  */
 { kind: "auto" } | 
 /**
- * Auto needs Handy's detector, which isn't downloaded; `fallback` (the
+ * Auto needs Voicy's detector, which isn't downloaded; `fallback` (the
  * first preferred language) is used until it is.
  */
 { kind: "detector_missing"; fallback: string } | 
@@ -1413,11 +1435,37 @@ export type LanguageStatus =
  * Auto can't work here; `language` is used instead.
  */
 { kind: "auto_unavailable"; language: string; reason: AutoUnavailableReason }
+export type LearningStats = { dictations: number; words: number; ai_cleanups: number; rules_only: number; corrections_seen: number; words_learned: number; pending_words: number; snippets: number; apps_with_habits: number }
+export type LlmStatus = { 
+/**
+ * Ollama answered.
+ */
+available: boolean; 
+/**
+ * Installed model names.
+ */
+models: string[]; 
+/**
+ * What cleanup will use (None: nothing suitable installed).
+ */
+cleanup_model: string | null; 
+/**
+ * What Command Mode will use.
+ */
+command_model: string | null; 
+/**
+ * A small cleanup model to suggest when only big ones are installed.
+ */
+suggested_model: string | null; 
+/**
+ * Voicy's own formatting model is installed.
+ */
+format_model: boolean }
 export type LogLevel = "trace" | "debug" | "info" | "warn" | "error"
 export type ModelInfo = { id: string; name: string; description: string; filename: string; source: ModelSource; size_mb: number; is_downloaded: boolean; is_downloading: boolean; partial_size: number; accuracy_score: number; speed_score: number; supports_translation: boolean; is_recommended: boolean; supported_languages: string[]; supports_language_selection: boolean; is_custom: boolean; supports_streaming: boolean; supports_language_detection: boolean }
 export type ModelLoadStatus = { is_loaded: boolean; current_model: string | null }
 /**
- * Where a model comes from and how Handy obtains it — the routing discriminant
+ * Where a model comes from and how Voicy obtains it — the routing discriminant
  * for downloading and on-disk resolution.
  */
 export type ModelSource = 
@@ -1452,7 +1500,7 @@ detail: string | null }
 export type NoticeCode = "TranscriptionFailed" | "PasteFailed" | "PasteBlockedElevated" | "NoMicrophone" | "MicrophoneSilent" | "MicPermissionDenied" | "RecordingFailed" | "ModelLoadFailed" | "NoModelSelected" | "PostProcessFailed" | "FileTranscriptionFailed" | "FilePostProcessFailed"
 export type NoticeLevel = 
 /**
- * Nothing came out, or Handy can't do its job.
+ * Nothing came out, or Voicy can't do its job.
  */
 "error" | 
 /**
@@ -1522,6 +1570,31 @@ export type RecordingPhase =
 "cancelled"
 export type RecordingRetentionPeriod = "never" | "preserve_limit" | "days_3" | "weeks_2" | "months_3"
 export type RecordingStateEvent = { phase: RecordingPhase }
+export type Replacement = { id: number; 
+/**
+ * What the speech model wrote.
+ */
+heard: string; 
+/**
+ * What you want instead.
+ */
+written: string; 
+/**
+ * "manual" or "learned".
+ */
+source: string; 
+/**
+ * Times Voicy saw you make this correction.
+ */
+seen: number; 
+/**
+ * Learned entries start inactive until confirmed (seen twice, or a name).
+ */
+active: boolean; 
+/**
+ * Times it has fixed a dictation since.
+ */
+hits: number; created: number }
 /**
  * A retired ONNX model found on disk.
  */
@@ -1578,7 +1651,20 @@ export type ShortcutActivation =
  */
 "hold_or_toggle"
 export type ShortcutBinding = { id: string; name: string; description: string; default_binding: string; current_binding: string }
-export type SoundTheme = "marimba" | "pop" | "custom"
+export type Snippet = { id: number; 
+/**
+ * Spoken trigger, e.g. "my address".
+ */
+trigger: string; 
+/**
+ * What gets typed instead.
+ */
+expansion: string; created: number }
+export type SoundTheme = 
+/**
+ * A tape deck's key going down and coming back up.
+ */
+"deck" | "marimba" | "pop" | "custom"
 /**
  * Phase of the streaming overlay card, emitted to drive its UI state.
  */
@@ -1611,11 +1697,44 @@ export type StreamTextEvent = { committed: string; tentative: string }
  * Semantic kind of "working" phase, used to localize the spinner label.
  */
 export type StreamWorkKind = "transcribing" | "polishing"
+export type Styles = { 
+/**
+ * WhatsApp, Telegram, Messenger, Discord, Signal...
+ */
+personal: Tone; 
+/**
+ * Slack, Teams, Google Chat...
+ */
+work: Tone; 
+/**
+ * Outlook, Gmail, Mail, Thunderbird...
+ */
+email: Tone; 
+/**
+ * Everything else (documents, browsers, notes).
+ */
+other: Tone }
 /**
  * UI appearance mode. `System` follows the OS `prefers-color-scheme`; `Light`
- * and `Dark` force one of the two palettes Handy already ships.
+ * and `Dark` force one of the two palettes Voicy already ships.
  */
 export type Theme = "system" | "light" | "dark"
+/**
+ * How a category of apps wants text to look (Wispr's "Styles").
+ */
+export type Tone = 
+/**
+ * Full capitalization and punctuation.
+ */
+"formal" | 
+/**
+ * Capitalized, but no full stop at the very end (chat-style).
+ */
+"casual" | 
+/**
+ * Lowercase sentence starts and no final full stop.
+ */
+"very_casual"
 export type TranscribeAcceleratorSetting = "auto" | "cpu" | "gpu"
 /**
  * Emitted when a dictation finishes (not on cancel); onboarding uses it to measure speed.
@@ -1660,6 +1779,112 @@ export type TranscriptionOutcome =
 "failed"
 export type TypingTool = "auto" | "wtype" | "kwtype" | "dotool" | "ydotool" | "xdotool"
 export type VadBackend = "silero" | "earshot"
+export type VoicyConfig = { 
+/**
+ * Run the local AI cleanup when the text needs it (self-corrections,
+ * lists, long run-ons). Off = rules only.
+ */
+smart_cleanup: boolean; 
+/**
+ * Ollama model for cleanup; empty picks the best small one installed.
+ */
+cleanup_model: string; 
+/**
+ * Ollama model for Command Mode; empty picks the best one installed.
+ */
+command_model: string; 
+/**
+ * Where Ollama listens.
+ */
+ollama_url: string; 
+/**
+ * Fix punctuation and grammar on every dictation (not only when it
+ * needs a rewrite).
+ */
+polish: boolean; 
+/**
+ * Lay out dictation with Voicy's own formatting model: paragraphs,
+ * bullet and numbered lists, email layout.
+ */
+smart_format: boolean; 
+/**
+ * The scannable layout (short paragraphs, bullets for lists of things).
+ */
+scannable: boolean; 
+/**
+ * Focus mode, Voicy's ADHD-friendly mode (see docs/ADHD-DESIGN.md).
+ */
+focus_mode: boolean; 
+/**
+ * In Focus mode: fades instead of movement.
+ */
+focus_calm_motion: boolean; 
+/**
+ * In Focus mode: only the settings people change; the rest behind
+ * "More settings".
+ */
+focus_short_settings: boolean; 
+/**
+ * Best grammar (an 8B model, ~0.3 s) instead of fastest (1.7B, ~0.1 s).
+ */
+best_grammar: boolean; 
+/**
+ * Amplify quiet speech (whispering, a distant mic) before recognition.
+ */
+whisper_boost: boolean; 
+/**
+ * Use names visible on screen (chat title, the text you're replying to)
+ * as hints, so names are spelled right. Read only at the moment you
+ * start dictating, kept in memory, never stored.
+ */
+context_names: boolean; 
+/**
+ * Remove "um", "uh", "matlab", repeated words...
+ */
+remove_fillers: boolean; 
+/**
+ * "new line", "new paragraph", "comma", "full stop"...
+ */
+voice_commands: boolean; 
+/**
+ * Learn from corrections you make after Voicy types.
+ */
+learning: boolean; 
+/**
+ * Adapt Casual/Very casual per app from your own edits.
+ */
+learn_habits: boolean; styles: Styles; 
+/**
+ * How much Voicy may reword, per kind of app.
+ */
+edit_levels: EditLevels; 
+/**
+ * Which one-time setup step has run (see `setup.rs`).
+ */
+setup_version: number; 
+/**
+ * The grammar model and model-unload time were matched to this
+ * machine's GPU memory (done once, also for existing installs).
+ */
+speed_tuned: boolean; 
+/**
+ * Whether auto setup already tried pulling a cleanup model into Ollama.
+ */
+cleanup_model_pulled: boolean; 
+/**
+ * Which release of Voicy's formatting model is installed in Ollama
+ * (0 = none yet). A newer `format::VERSION` is fetched on launch.
+ */
+format_model_version: number; 
+/**
+ * Cut other people's speech out of dictations, using a voice profile
+ * learned from your own dictations (see `voice.rs`).
+ */
+voice_focus: boolean; 
+/**
+ * The version Voicy last ran as, to announce an update after it lands.
+ */
+last_version: string }
 export type WindowsMicrophonePermissionStatus = { supported: boolean; overall_access: PermissionAccess; device_access: PermissionAccess; app_access: PermissionAccess; desktop_app_access: PermissionAccess }
 
 /** tauri-specta globals **/

@@ -39,7 +39,7 @@ const PermissionRow: React.FC<PermissionRowProps> = ({
   return (
     <div className="grid grid-cols-[46px_1fr_minmax(112px,auto)] items-center gap-[18px] py-[18px] [&+&]:border-t [&+&]:border-line">
       {/* A label, not a key: neutral, and "Allowed" alone shows the grant. */}
-      <span className="grid size-[46px] place-items-center rounded-[11px] bg-wash text-ink-2">
+      <span className="grid size-[46px] place-items-center rounded-control bg-wash text-ink-2">
         {icon}
       </span>
       <div>
@@ -55,12 +55,12 @@ const PermissionRow: React.FC<PermissionRowProps> = ({
         </p>
       </div>
       {status === "granted" ? (
-        <span className="inline-flex items-center justify-self-end gap-[6px] text-small font-semibold text-moss">
+        <span className="inline-flex items-center justify-self-end gap-[6px] text-small font-semibold text-ok">
           <DoneMark />
           {t("onboarding.permissions.allowed")}
         </span>
       ) : waiting ? (
-        <span className="inline-flex items-center justify-self-end gap-[6px] text-small text-ink-3">
+        <span className="inline-flex items-center justify-self-end gap-[6px] text-small text-ink-2">
           <Spinner className="shrink-0" />
           {t("onboarding.permissions.waiting")}
         </span>
@@ -110,7 +110,7 @@ export const Permissions: React.FC<PermissionsProps> = ({
       : "onboarding.permissions.turnOnWindows",
   );
 
-  const relaunchHandy = async () => {
+  const relaunchVoicy = async () => {
     if (preview) return;
     set({ step: "permissions", welcomeBack: true });
     await relaunch();
@@ -148,7 +148,7 @@ export const Permissions: React.FC<PermissionsProps> = ({
           <ScreenHeader
             above={
               welcomeBack && (
-                <div className="flex animate-rise items-center justify-center gap-[10px] text-small font-semibold text-moss">
+                <div className="flex animate-rise items-center justify-center gap-[10px] text-small font-semibold text-ok">
                   <DoneMark />
                   {t("onboarding.permissions.welcomeBack")}
                 </div>
@@ -167,7 +167,7 @@ export const Permissions: React.FC<PermissionsProps> = ({
           />
         }
       >
-        <div className="flex w-full flex-col rounded-panel border border-line-strong px-[22px] py-[4px] text-start">
+        <div className="flex w-full flex-col rounded-panel bg-surface px-[22px] shadow-[var(--shadow-panel)] py-[4px] text-start">
           <PermissionRow
             icon={<Mic size={20} aria-hidden="true" />}
             title={t("onboarding.permissions.microphone.name")}
@@ -199,7 +199,7 @@ export const Permissions: React.FC<PermissionsProps> = ({
           )}
         </div>
         <p
-          className={`mt-[18px] mb-0 text-small text-ink-3 ${
+          className={`mt-[18px] mb-0 text-small text-ink-2 ${
             isMac && permissions.accessibility === "granted"
               ? "visible"
               : "invisible"
@@ -207,7 +207,7 @@ export const Permissions: React.FC<PermissionsProps> = ({
         >
           <Trans
             i18nKey="onboarding.permissions.relaunch"
-            components={{ relaunch: <TextLink onClick={relaunchHandy} /> }}
+            components={{ relaunch: <TextLink onClick={relaunchVoicy} /> }}
           />
         </p>
       </ScreenMain>

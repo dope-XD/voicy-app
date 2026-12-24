@@ -1,138 +1,200 @@
-# Handy
+# Voicy
 
-[![Discord](https://img.shields.io/badge/Discord-%235865F2.svg?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/invite/WVBeWsNXK4)
+Personal, local, unlimited voice dictation for Windows and macOS, in English
+and Hindi/Hinglish. Hold a key, talk, and clean text appears wherever your
+cursor is. Nothing leaves your computer.
 
-**A free, open source, and extensible speech-to-text application that works completely offline.**
+## Setup: there isn't any
 
-Handy is a cross-platform desktop application that provides simple, privacy-focused speech transcription. Press a shortcut, speak, and have your words appear in any text field. This happens on your own computer without sending any information to the cloud.
+Install and open Voicy once. It then:
 
-## Why Handy?
+- starts with your computer, quietly in the tray (turn off in Settings ›
+  Advanced › Launch at startup);
+- checks your hardware and downloads the speech model that fits it best:
+  Qwen3-ASR-1.7B on a GPU with 4 GB+ or a 16 GB+ Apple Silicon Mac,
+  Qwen3-ASR-0.6B otherwise. Home shows the progress;
+- sets English + Hindi, Hinglish output, and Wispr's shortcuts;
+- if Ollama is installed, pulls a small cleanup model (`qwen3:1.7b`).
 
-Handy was created to fill the gap for a truly open source, extensible speech-to-text tool. As stated on [handy.computer](https://handy.computer):
+On a Mac the only clicks are macOS's own Microphone and Accessibility prompts.
 
-- **Free**: Accessibility tooling belongs in everyone's hands, not behind a paywall
-- **Open Source**: Together we can build further. Extend Handy for yourself and contribute to something bigger
-- **Private**: Your voice stays on your computer. Get transcriptions without sending audio to the cloud
-- **Simple**: One tool, one job. Transcribe what you say and put it into a text box
+## Keys (Wispr Flow defaults, all changeable in Settings)
 
-## How It Works
+| Action                           | Windows                             | Mac            |
+| -------------------------------- | ----------------------------------- | -------------- |
+| Push to talk (hold)              | Ctrl + Win                          | Fn             |
+| Tap once                         | keeps recording until you tap again | same           |
+| Hands-free                       | Ctrl + Win + Space                  | Fn + Space     |
+| Command Mode (select text first) | Ctrl + Win + Alt                    | Fn + Ctrl      |
+| Paste last transcript            | Alt + Shift + Z                     | Ctrl + Cmd + V |
+| Cancel while recording           | Esc                                 | Esc            |
 
-1. **Press** a configurable keyboard shortcut: hold it to record and release to stop, or tap it to toggle recording on and off (Hold-only and Toggle-only modes are also available)
-2. **Speak** your words while the shortcut is active
-3. **Release** and Handy processes your speech using Whisper
-4. **Get** your transcribed text pasted directly into whatever app you're using
+Mac: set System Settings › Keyboard › "Press 🌐 key to" → **Do Nothing**, and
+allow Voicy under Privacy › Accessibility and Input Monitoring.
 
-The process is entirely local:
+## What happens to what you say
 
-- Silence is filtered using VAD (Voice Activity Detection) with Silero
-- Transcription uses your choice of models:
-  - **Whisper models** (Small/Medium/Turbo/Large) with GPU acceleration when available
-  - **Parakeet V3** - CPU-optimized model with excellent performance and automatic language detection
-- Works on Windows, macOS, and Linux
+1. **Speech → text** with Qwen3-ASR-1.7B (best measured accuracy for English
+   _and_ Hindi in one model), on your GPU via Vulkan (Windows) or Metal (Mac).
+2. **Hindi → Hinglish**: Devanagari becomes "kal meeting hai" style Latin text
+   (Settings › Languages › Hindi Script to keep Devanagari).
+3. **Rules** (every time, ~1 ms): stutters ("the the"), spoken formatting
+   ("new line", "naya para", "comma", "question mark").
+4. **Edit level** (per app type, on the Style page): Voicy's own small model
+   edits the text as much as you asked for, and the meaning check compares the
+   result with what you said.
+5. **Your dictionary and snippets**, then the **style of the app** you're in
+   (Formal / Casual / Very casual per app type, see the Style page).
 
-## Quick Start
+### Edit levels
 
-### Installation
+| Level  | What Voicy does                                                          | Default for             |
+| ------ | ------------------------------------------------------------------------ | ----------------------- |
+| None   | types what you said                                                      | code editors, terminals |
+| Light  | removes fillers, fixes grammar, applies self-corrections, lays out lists |                         |
+| Medium | also cuts repetition and tightens clumsy sentences                       | personal chats          |
+| High   | also rewrites into concise, polished text                                | email, work, other      |
 
-1. Download the latest release from the [releases page](https://github.com/cjpais/Handy/releases) or the [website](https://handy.computer)
-   - **macOS**: Also available via [Homebrew cask](https://formulae.brew.sh/cask/handy): `brew install --cask handy`
-   - **Windows**: Also available via [winget](https://github.com/microsoft/winget-pkgs): `winget install cjpais.Handy` \
-     **Note:** The Homebrew cask and winget package are not maintained by the Handy developers.
-   - **Debian/Ubuntu**: Install the downloaded `.deb` with APT so required dependencies are installed automatically:
-     ```bash
-     sudo apt install ./Handy_*.deb
-     ```
-     Do not use `dpkg -i` unless the dependencies are already installed. If you already used it, run `sudo apt --fix-broken install`.
-2. Install the application
-3. Launch Handy and grant necessary system permissions (microphone, accessibility)
-4. Configure your preferred keyboard shortcuts in Settings
-5. Start transcribing!
+History keeps your original words, with one click to get them back.
 
-### Development Setup
+**Meaning check** (`voicy/guard.rs`): names, numbers, dates, "not", limits such
+as "probably" or "only", and who does what must survive the edit, and nothing
+may be added. If an edit fails, Voicy tries again at Light, and if that fails
+too it uses the rules-only text from step 3.
 
-For detailed build instructions including platform-specific requirements, see [BUILD.md](BUILD.md).
+**The formatter** is `voicy-format`, a small model trained only to edit
+dictation, so it never answers what you dictate. Voicy installs it by itself:
+on launch, if Ollama is running and doesn't have it, Voicy downloads it once
+from the [voicy-format releases](https://github.com/dope-XD/voicy-format/releases),
+checks its sha256 and creates the model in Ollama. To ship a retrained model,
+publish a new release and bump `VERSION`, `GGUF_URL` and `GGUF_SHA256` in
+`voicy/format.rs`. Training scripts and the test sets live outside this repo
+(`voicy-train/`).
 
-## Sponsors
+## Focus mode (ADHD-friendly)
 
-<div align="center">
-  We're grateful for the support of our sponsors who help make Handy possible:
-  <br><br>
-  <a href="https://wordcab.com">
-    <img src="sponsor-images/wordcab.png" alt="Wordcab" width="120" height="120">
-  </a>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/epicenter-so/epicenter">
-    <img src="sponsor-images/epicenter.png" alt="Epicenter" width="120" height="120">
-  </a>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://boltai.com?utm_source=handy">
-    <img src="sponsor-images/boltai.jpg" alt="Bolt AI" width="120" height="120">
-  </a>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://cantydigital.com.au/">
-    <img src="sponsor-images/cantydigital.png" alt="Canty Digital" width="120" height="120">
-  </a>
-</div>
+One switch in the sidebar, with each part separately switchable on the Style
+page. Why each choice was made, with sources: [docs/ADHD-DESIGN.md](docs/ADHD-DESIGN.md).
 
-## Integrations
+- Home becomes one card per job: the shortcut in big keys, the last
+  dictation with Copy always visible, other shortcuts behind a click.
+- Calm motion: short fades instead of slides; switches turn green, so the
+  orange only means "recording".
+- Fewer settings: rarely changed ones move under More settings.
+- No pop-ups for learned words; the pill shows how long you've been talking.
+- Dictation uses the Scannable layout.
+- Never streaks, badges or reminders.
 
-<a href="https://www.raycast.com/mattiacolombomc/handy" title="Install Handy Raycast Extension"><img src="https://www.raycast.com/mattiacolombomc/handy/install_button@2x.png?v=1.1" height="64" style="height: 64px;" alt="Install handy Raycast Extension" /></a>
+## It learns
 
-Control Handy from [Raycast](https://www.raycast.com) — start/stop recording, browse transcript history, manage dictionary, switch models and languages.
+After Voicy types, it reads back only that text field (up to 40 s, never
+password fields) and learns from what you change:
 
-[Source](https://github.com/mattiacolombomc/raycast-handy) · by [@mattiacolombomc](https://github.com/mattiacolombomc)
+- a corrected word ("deepack" → "Deepak") becomes a dictionary entry: names
+  right away, other words after you make the same fix twice;
+- habits per app (deleting the full stop in WhatsApp → Casual there);
+- your edits become examples that make the smart cleanup write like you.
 
-### Debug Mode
+Everything is stored in `voicy.db` in the app data folder
+(`%APPDATA%\com.voicy.dictation` on Windows). The Learning page shows it and can
+reset it.
 
-Handy includes an advanced debug mode for development and troubleshooting. Access it by pressing:
+## Local AI (Ollama)
 
-- **macOS**: `Cmd+Shift+D`
-- **Windows/Linux**: `Ctrl+Shift+D`
+Smart cleanup and Command Mode use [Ollama](https://ollama.com). Voicy picks
+the best model you have; for cleanup a small one is best:
+
+```
+ollama pull qwen3:1.7b
+```
+
+Command Mode prefers a bigger model (e.g. `qwen3:8b`). Models stay loaded for
+30 minutes after use; for long dictations Voicy warms the cleanup model while
+you are still talking. On GPUs under 11 GB Voicy uses the 4B/1.7B models for
+grammar, because the 8B and the speech model together don't fit and both slow
+down.
+
+## Privacy and security
+
+- Speech, text and learning all stay on the computer. Ollama's address is
+  restricted to `localhost`, even if `voicy.json` is edited by hand.
+- The learning watcher never reads password fields or password managers.
+- The interface runs under a strict Content Security Policy, can only load
+  files from Voicy's recordings folder, and downloads only the
+  models above and signed Voicy updates.
+
+## Building
+
+Windows (Git Bash):
+
+```
+source scripts/voicy-env.sh      # VS-bundled CMake + Vulkan SDK paths
+bun install
+bun run tauri build --bundles nsis
+```
+
+The installer lands in `src-tauri/target/release/bundle/nsis/`.
+
+Mac: push to GitHub and run the **Voicy macOS build** workflow from the
+Actions tab; download the `.dmg` artifact. It's unsigned, so the first time
+right-click Voicy.app → Open.
+
+Tests: `cd src-tauri && cargo test --release --lib`. Live checks against
+Ollama: `cargo test --release --lib live_ -- --ignored --nocapture`.
+
+Brand assets: `python branding/build.py` regenerates every logo/icon SVG;
+`bun tauri icon branding/out/app-icon-macos.svg` rasterizes the app icons.
+
+UI preview without the native app: `bun run dev`, then open
+`http://localhost:1420/preview.html?page=Style` (or `?overlay=1&demo=locked`
+for the recording pill).
+
+## Reference
 
 ### CLI Parameters
 
-Handy supports command-line flags for controlling a running instance and customizing startup behavior. These work on all platforms (macOS, Windows, Linux). Largely this is a beta feature.
+Voicy supports command-line flags for controlling a running instance and customizing startup behavior. These work on all platforms (macOS, Windows, Linux). Largely this is a beta feature.
 
-**Remote control flags** (sent to an already-running instance via the single-instance plugin; if Handy isn't running, the toggle flags start it and begin recording):
+**Remote control flags** (sent to an already-running instance via the single-instance plugin; if Voicy isn't running, the toggle flags start it and begin recording):
 
 ```bash
-handy --toggle-transcription    # Toggle recording on/off
-handy --toggle-post-process     # Toggle recording with post-processing on/off
-handy --cancel                  # Cancel the current operation
+voicy --toggle-transcription    # Toggle recording on/off
+voicy --toggle-post-process     # Toggle recording with post-processing on/off
+voicy --cancel                  # Cancel the current operation
 ```
 
 **Startup flags:**
 
 ```bash
-handy --start-hidden            # Start without showing the main window
-handy --no-tray                 # Start without the system tray icon
-handy --debug                   # Enable debug mode with verbose logging
-handy --help                    # Show all available flags
+voicy --start-hidden            # Start without showing the main window
+voicy --no-tray                 # Start without the system tray icon
+voicy --debug                   # Enable debug mode with verbose logging
+voicy --help                    # Show all available flags
 ```
 
 Flags can be combined for autostart scenarios:
 
 ```bash
-handy --start-hidden --no-tray
+voicy --start-hidden --no-tray
 ```
 
-> **macOS tip:** When Handy is installed as an app bundle, invoke the binary directly:
+> **macOS tip:** When Voicy is installed as an app bundle, invoke the binary directly:
 >
 > ```bash
-> /Applications/Handy.app/Contents/MacOS/Handy --toggle-transcription
+> /Applications/Voicy.app/Contents/MacOS/Voicy --toggle-transcription
 > ```
 
 ### Transcription hook
 
-Advanced users on macOS and Linux can rewrite text right before Handy pastes it. Put an executable at `hooks/transcription` in Handy's app data folder (`~/Library/Application Support/com.pais.handy/` on macOS, `~/.local/share/com.pais.handy/` on Linux). Handy writes the text to its stdin, after any LLM post-processing, and pastes its stdout. One trailing newline is removed, and empty output pastes nothing. If the hook fails or runs longer than 30 seconds, the original text is pasted.
+Advanced users on macOS and Linux can rewrite text right before Voicy pastes it. Put an executable at `hooks/transcription` in Voicy's app data folder (`~/Library/Application Support/com.voicy.dictation/` on macOS, `~/.local/share/com.voicy.dictation/` on Linux). Voicy writes the text to its stdin, after any LLM post-processing, and pastes its stdout. One trailing newline is removed, and empty output pastes nothing. If the hook fails or runs longer than 30 seconds, the original text is pasted.
 
-The hook doesn't get your shell's `PATH`: on macOS, Handy started from the Dock or Finder only sees `/usr/bin:/bin:/usr/sbin:/sbin`. Use absolute paths for anything else, such as `/opt/homebrew/bin/opencc`.
+The hook doesn't get your shell's `PATH`: on macOS, Voicy started from the Dock or Finder only sees `/usr/bin:/bin:/usr/sbin:/sbin`. Use absolute paths for anything else, such as `/opt/homebrew/bin/opencc`.
 
 Example that prefixes `#` when Terminal is the frontmost app (macOS):
 
 ```bash
-mkdir -p ~/Library/Application\ Support/com.pais.handy/hooks
-cd ~/Library/Application\ Support/com.pais.handy/hooks
+mkdir -p ~/Library/Application\ Support/com.voicy.dictation/hooks
+cd ~/Library/Application\ Support/com.voicy.dictation/hooks
 cat > transcription << 'EOF'
 #!/bin/bash
 app=$(osascript -e 'tell application "System Events" to get name of first application process whose frontmost is true')
@@ -141,27 +203,23 @@ EOF
 chmod +x transcription
 ```
 
-## Known Issues & Current Limitations
-
-This project is actively being developed and has some [known issues](https://github.com/cjpais/Handy/issues). We believe in transparency about the current state:
-
 ### Bluetooth Headset Microphones (macOS)
 
-Using a Bluetooth headset microphone on macOS may temporarily reduce playback quality or volume while recording because Bluetooth switches to bidirectional audio. Keep your headphones as the output device and select your Mac's built-in or an external microphone in Handy to avoid this.
+Using a Bluetooth headset microphone on macOS may temporarily reduce playback quality or volume while recording because Bluetooth switches to bidirectional audio. Keep your headphones as the output device and select your Mac's built-in or an external microphone in Voicy to avoid this.
 
 ### fn and Globe Key Shortcuts (macOS)
 
 Shortcuts that include the `fn` (Globe) key **only work on Apple keyboards** — your Mac's built-in keyboard or an Apple external keyboard. They will never trigger on a third-party keyboard, even while it is connected to the same Mac.
 
-This is a hardware limitation rather than a Handy bug. `fn` is not part of the standard USB HID keyboard specification: Apple reports it through a vendor-specific usage that macOS honors only from Apple devices, while third-party keyboards handle their `Fn` key entirely in firmware and send nothing to the computer. There is no event for Handy to listen for.
+This is a hardware limitation rather than a Voicy bug. `fn` is not part of the standard USB HID keyboard specification: Apple reports it through a vendor-specific usage that macOS honors only from Apple devices, while third-party keyboards handle their `Fn` key entirely in firmware and send nothing to the computer. There is no event for Voicy to listen for.
 
 If you switch between a MacBook keyboard and an external one, pick a shortcut built from standard modifiers (`ctrl`, `option`, `shift`, `command`) or a regular key instead.
 
 ### Administrator Apps (Windows)
 
-Windows doesn't let Handy paste into apps that are running as administrator, so Handy shows an error and the transcript is saved in History. With the Handy Keys keyboard implementation, the shortcut also won't work while an administrator app is focused. This is expected. To use Handy with these apps, run Handy as administrator too.
+Windows doesn't let Voicy paste into apps that are running as administrator, so Voicy shows an error and the transcript is saved in History. With the Voicy Keys keyboard implementation, the shortcut also won't work while an administrator app is focused. This is expected. To use Voicy with these apps, run Voicy as administrator too.
 
-### Linux Notes
+### Linux
 
 **Paste Method:**
 
@@ -169,7 +227,7 @@ On Linux, new installs paste with **Shift+Insert** (**Clipboard (Shift+Insert)**
 
 **Text Input Tools:**
 
-Handy needs a tool to send the paste key (or to type, with Direct). Install the appropriate one for your display server:
+Voicy needs a tool to send the paste key (or to type, with Direct). Install the appropriate one for your display server:
 
 | Display Server | Recommended Tool | Install Command                                    |
 | -------------- | ---------------- | -------------------------------------------------- |
@@ -178,21 +236,21 @@ Handy needs a tool to send the paste key (or to type, with Direct). Install the 
 | Both           | `dotool`         | `sudo apt install dotool` (requires `input` group) |
 
 - **X11**: Install `xdotool` for both direct typing and clipboard paste shortcuts
-- **Ubuntu 26.04**: Has Wayland display server by default. `wtype` does not work, you need to install `ydotool` and configure systemd as described [here](https://github.com/cjpais/Handy/pull/557#issuecomment-3781249267).
+- **Ubuntu 26.04**: Has Wayland display server by default. `wtype` does not work, you need to install `ydotool` and configure systemd as described.
 - **Wayland**: Install `wtype` (preferred) or `dotool` for text input to work correctly
 - **dotool setup**: Requires adding your user to the `input` group: `sudo usermod -aG input $USER` (then log out and back in)
 
-Without these tools, Handy falls back to enigo which may have limited compatibility, especially on Wayland.
+Without these tools, Voicy falls back to enigo which may have limited compatibility, especially on Wayland.
 
 **Wayland Support (Linux):**
 
 - Limited support for Wayland display server
-- Requires [`wtype`](https://github.com/atx/wtype) or [`dotool`](https://sr.ht/~geb/dotool/) for text input to work correctly (see [Linux Notes](#linux-notes) below for installation)
+- Requires [`wtype`](https://github.com/atx/wtype) or [`dotool`](https://sr.ht/~geb/dotool/) for text input to work correctly (see [Linux Notes](#linux) below for installation)
 
 **Other Notes:**
 
 - **Runtime library dependency (`libgtk-layer-shell.so.0`)**:
-  - Handy links `gtk-layer-shell` on Linux. If startup fails with `error while loading shared libraries: libgtk-layer-shell.so.0`, install the runtime package for your distro:
+  - Voicy links `gtk-layer-shell` on Linux. If startup fails with `error while loading shared libraries: libgtk-layer-shell.so.0`, install the runtime package for your distro:
 
     | Distro        | Package to install    | Example command                        |
     | ------------- | --------------------- | -------------------------------------- |
@@ -202,31 +260,31 @@ Without these tools, Handy falls back to enigo which may have limited compatibil
 
   - For building from source on Ubuntu/Debian, you may also need `libgtk-layer-shell-dev`.
 
-- The recording overlay is disabled by default on Linux (`Overlay Position: None`) because certain compositors treat it as the active window. When the overlay is visible it can steal focus, which prevents Handy from pasting back into the application that triggered transcription. If you enable the overlay anyway, be aware that clipboard-based pasting might fail or end up in the wrong window.
-- Handy picks the WebKit renderer on Linux from the linked WebKitGTK version: 2.54 and newer keep the compositor on shared memory (`WEBKIT_DMABUF_RENDERER_FORCE_SHM=1`), older releases disable DMA-BUF rendering (`WEBKIT_DISABLE_DMABUF_RENDERER=1`). Explicit values for either variable are preserved. For rendering workarounds, see [Troubleshooting → Configure the WebKit renderer](#3-configure-the-webkit-renderer).
-- If Handy fails to start reliably on Linux, see [Troubleshooting → Linux Startup Crashes or Instability](#linux-startup-crashes-or-instability).
+- The recording overlay is disabled by default on Linux (`Overlay Position: None`) because certain compositors treat it as the active window. When the overlay is visible it can steal focus, which prevents Voicy from pasting back into the application that triggered transcription. If you enable the overlay anyway, be aware that clipboard-based pasting might fail or end up in the wrong window.
+- Voicy picks the WebKit renderer on Linux from the linked WebKitGTK version: 2.54 and newer keep the compositor on shared memory (`WEBKIT_DMABUF_RENDERER_FORCE_SHM=1`), older releases disable DMA-BUF rendering (`WEBKIT_DISABLE_DMABUF_RENDERER=1`). Explicit values for either variable are preserved. For rendering workarounds, see [Troubleshooting → Configure the WebKit renderer](#3-configure-the-webkit-renderer).
+- If Voicy fails to start reliably on Linux, see [Troubleshooting → Linux Startup Crashes or Instability](#linux-startup-crashes-or-instability).
 - **Global keyboard shortcuts (Wayland):** On Wayland, system-level shortcuts must be configured through your desktop environment or window manager. Use the [CLI flags](#cli-parameters) as the command for your custom shortcut.
 
   **GNOME:**
   1. Open **Settings > Keyboard > Keyboard Shortcuts > Custom Shortcuts**
   2. Click the **+** button to add a new shortcut
-  3. Set the **Name** to `Toggle Handy Transcription`
-  4. Set the **Command** to `handy --toggle-transcription`
+  3. Set the **Name** to `Toggle Voicy Transcription`
+  4. Set the **Command** to `voicy --toggle-transcription`
   5. Click **Set Shortcut** and press your desired key combination (e.g., `Super+O`)
 
   **KDE Plasma:**
   1. Open **System Settings > Shortcuts > Custom Shortcuts**
   2. Click **Edit > New > Global Shortcut > Command/URL**
-  3. Name it `Toggle Handy Transcription`
+  3. Name it `Toggle Voicy Transcription`
   4. In the **Trigger** tab, set your desired key combination
-  5. In the **Action** tab, set the command to `handy --toggle-transcription`
+  5. In the **Action** tab, set the command to `voicy --toggle-transcription`
 
   **Sway / i3:**
 
   Add to your config file (`~/.config/sway/config` or `~/.config/i3/config`):
 
   ```ini
-  bindsym $mod+o exec handy --toggle-transcription
+  bindsym $mod+o exec voicy --toggle-transcription
   ```
 
   **Hyprland:**
@@ -234,26 +292,26 @@ Without these tools, Handy falls back to enigo which may have limited compatibil
   Add to your config file (`~/.config/hypr/hyprland.conf`):
 
   ```ini
-  bind = $mainMod, O, exec, handy --toggle-transcription
+  bind = $mainMod, O, exec, voicy --toggle-transcription
   ```
 
-- You can also trigger Handy externally via Unix signals or the CLI flags, which lets Wayland window managers or other hotkey daemons keep ownership of keybindings:
+- You can also trigger Voicy externally via Unix signals or the CLI flags, which lets Wayland window managers or other hotkey daemons keep ownership of keybindings:
 
   | Action                                    | Trigger                                                  |
   | ----------------------------------------- | -------------------------------------------------------- |
-  | Toggle transcription                      | `pkill -USR2 -n handy` or `handy --toggle-transcription` |
-  | Toggle transcription with post-processing | `handy --toggle-post-process`                            |
+  | Toggle transcription                      | `pkill -USR2 -n voicy` or `voicy --toggle-transcription` |
+  | Toggle transcription with post-processing | `voicy --toggle-post-process`                            |
 
   Example Sway config:
 
   ```ini
-  bindsym $mod+o exec pkill -USR2 -n handy
-  bindsym $mod+p exec handy --toggle-post-process
+  bindsym $mod+o exec pkill -USR2 -n voicy
+  bindsym $mod+p exec voicy --toggle-post-process
   ```
 
   `pkill` here simply delivers the signal—it does not terminate the process.
 
-  > **Behavior change:** older releases also accepted `SIGUSR1` for toggling transcription with post-processing. WebKitGTK — the webview engine embedded in Handy on Linux — uses SIGUSR1 internally to coordinate JavaScript garbage collection, so listening for it caused phantom recordings and interrupted dictations every few minutes ([#1660](https://github.com/cjpais/Handy/issues/1660)). Handy no longer listens for SIGUSR1 on Linux; the post-processing toggle is still available via `handy --toggle-post-process`. **Remove any `pkill -USR1` bindings**: the signal is now delivered straight to WebKit's internal handler and can crash the app.
+  > **Behavior change:** older releases also accepted `SIGUSR1` for toggling transcription with post-processing. WebKitGTK — the webview engine embedded in Voicy on Linux — uses SIGUSR1 internally to coordinate JavaScript garbage collection, so listening for it caused phantom recordings and interrupted dictations every few minutes. Voicy no longer listens for SIGUSR1 on Linux; the post-processing toggle is still available via `voicy --toggle-post-process`. **Remove any `pkill -USR1` bindings**: the signal is now delivered straight to WebKit's internal handler and can crash the app.
 
 **Overlay & Pasting Issues (Linux):**
 
@@ -262,60 +320,25 @@ Without these tools, Handy falls back to enigo which may have limited compatibil
 - Enable **"Audio Feedback"** (also in Advanced) if you still want audible confirmation of recording state
 - Users who upgrade from older versions or import settings from other platforms may need to manually apply this change
 
-## Verify Release Signatures
-
-Handy release artifacts are signed with Tauri's updater signature format. The public key is stored in [`src-tauri/tauri.conf.json`](src-tauri/tauri.conf.json) under `plugins.updater.pubkey`.
-
-To verify a release manually, set `ARTIFACT` to the filename you downloaded, save the `pubkey` value from `src-tauri/tauri.conf.json` to `handy.pub.b64`, then decode the public key and matching `.sig` file from base64 and verify the artifact with `minisign`:
-
-```bash
-# Replace with the file you downloaded
-ARTIFACT="Handy_0.8.1_amd64.AppImage"
-
-python3 - "$ARTIFACT" <<'PY'
-import base64, pathlib, sys
-
-artifact = sys.argv[1]
-
-pub = pathlib.Path("handy.pub.b64").read_text().strip()
-pathlib.Path("handy.pub").write_bytes(base64.b64decode(pub))
-
-sig = pathlib.Path(f"{artifact}.sig").read_text().strip()
-pathlib.Path(f"{artifact}.minisig").write_bytes(base64.b64decode(sig))
-PY
-
-minisign -Vm "$ARTIFACT" \
-  -p handy.pub \
-  -x "$ARTIFACT.minisig"
-```
-
-On success, `minisign` prints:
-
-```text
-Signature and comment signature verified
-```
-
-Do not use `gpg` for these `.sig` files.
-
 ## Troubleshooting
 
 ### Previous Clipboard Content Is Pasted Instead of the Transcription
 
-If the transcription is correct in **History** but Handy inserts text you copied earlier, see [issue #502](https://github.com/cjpais/Handy/issues/502). With the standard clipboard paste method, Handy restores your previous clipboard after a fixed delay. Under load, the receiving application may read the clipboard only after that restoration.
+If the transcription is correct in **History** but Voicy inserts text you copied earlier,. With the standard clipboard paste method, Voicy restores your previous clipboard after a fixed delay. Under load, the receiving application may read the clipboard only after that restoration.
 
-1. Open Handy's settings window and press `Cmd+Shift+D` (macOS) or `Ctrl+Shift+D` (Windows/Linux) to reveal **Debug**.
+1. Open Voicy's settings window and press `Cmd+Shift+D` (macOS) or `Ctrl+Shift+D` (Windows/Linux) to reveal **Debug**.
 2. On **macOS and Windows**, try **Reliable Paste (Beta)** in Debug with a clipboard paste method selected. It uses clipboard read notifications to delay restoration instead of relying on the standard fixed delay. Test it in the application where the problem occurs; it is still experimental.
 3. If Reliable Paste is disabled or unavailable, increase **Paste Delay (After)** in Debug and test again. This controls the wait before restoring your previous clipboard. **Paste Delay (Before)** controls the wait before sending the paste keystroke and addresses a different part of the operation. These delay settings apply to the standard paste path, not Reliable Paste.
 
-If the problem persists, add your Handy version, operating system, receiving application, paste method, Reliable Paste setting, and before/after delays to the existing issue. Redact private dictated text before sharing logs.
+If the problem persists, add your Voicy version, operating system, receiving application, paste method, Reliable Paste setting, and before/after delays to the existing issue. Redact private dictated text before sharing logs.
 
 ### Manual Model Installation (For Proxy Users or Network Restrictions)
 
-If you're behind a proxy, firewall, or in a restricted network environment where Handy cannot download models automatically, you can manually download and install them. The URLs are publicly accessible from any browser.
+If you're behind a proxy, firewall, or in a restricted network environment where Voicy cannot download models automatically, you can manually download and install them. The URLs are publicly accessible from any browser.
 
 #### Step 1: Find Your App Data Directory
 
-1. Open Handy settings
+1. Open Voicy settings
 2. Navigate to the **About** section
 3. Copy the "App Data Directory" path shown there, or use the shortcuts:
    - **macOS**: `Cmd+Shift+D` to open debug menu
@@ -323,9 +346,9 @@ If you're behind a proxy, firewall, or in a restricted network environment where
 
 The typical paths are:
 
-- **macOS**: `~/Library/Application Support/com.pais.handy/`
-- **Windows**: `C:\Users\{username}\AppData\Roaming\com.pais.handy\`
-- **Linux**: `~/.config/com.pais.handy/`
+- **macOS**: `~/Library/Application Support/com.voicy.dictation/`
+- **Windows**: `C:\Users\{username}\AppData\Roaming\com.voicy.dictation\`
+- **Linux**: `~/.config/com.voicy.dictation/`
 
 #### Step 2: Create Models Directory
 
@@ -333,10 +356,10 @@ Inside your app data directory, create a `models` folder if it doesn't already e
 
 ```bash
 # macOS/Linux
-mkdir -p ~/Library/Application\ Support/com.pais.handy/models
+mkdir -p ~/Library/Application\ Support/com.voicy.dictation/models
 
 # Windows (PowerShell)
-New-Item -ItemType Directory -Force -Path "$env:APPDATA\com.pais.handy\models"
+New-Item -ItemType Directory -Force -Path "$env:APPDATA\com.voicy.dictation\models"
 ```
 
 #### Step 3: Download Model Files
@@ -370,29 +393,29 @@ Simply place the `.bin` file directly into the `models` directory:
 
 **For GGUF Models (.gguf files):**
 
-Place the `.gguf` file directly into the `models` directory, exactly like the Whisper `.bin` files above. Handy also picks up models already present in the shared Hugging Face cache (`~/.cache/huggingface/hub`), so a copy downloaded by another tool works without being moved.
+Place the `.gguf` file directly into the `models` directory, exactly like the Whisper `.bin` files above. Voicy also picks up models already present in the shared Hugging Face cache (`~/.cache/huggingface/hub`), so a copy downloaded by another tool works without being moved.
 
 **Important Notes:**
 
 - Do not rename the `.bin` or `.gguf` files—use the exact filenames from the download URLs
-- After placing the files, restart Handy to detect the new models
+- After placing the files, restart Voicy to detect the new models
 
 #### Step 5: Verify Installation
 
-1. Restart Handy
+1. Restart Voicy
 2. Open Settings → Models
 3. Your manually installed models should now appear as "Downloaded"
 4. Select the model you want to use and test transcription
 
 ### Custom Whisper Models
 
-Handy can auto-discover custom Whisper GGML models placed in the `models` directory. This is useful for users who want to use fine-tuned or community models not included in the default model list.
+Voicy can auto-discover custom Whisper GGML models placed in the `models` directory. This is useful for users who want to use fine-tuned or community models not included in the default model list.
 
 **How to use:**
 
 1. Obtain a Whisper model in GGML `.bin` format (e.g., from [Hugging Face](https://huggingface.co/models?search=whisper%20ggml))
 2. Place the `.bin` file in your `models` directory (see paths above)
-3. Restart Handy to discover the new model
+3. Restart Voicy to discover the new model
 4. The model will appear in the "Custom Models" section of the Models settings page
 
 **Important:**
@@ -403,11 +426,11 @@ Handy can auto-discover custom Whisper GGML models placed in the `models` direct
 
 ### Linux Startup Crashes or Instability
 
-If Handy fails to start reliably on Linux — for example, it crashes shortly after launch, never shows its window, or reports a Wayland protocol error — try the steps below in order.
+If Voicy fails to start reliably on Linux — for example, it crashes shortly after launch, never shows its window, or reports a Wayland protocol error — try the steps below in order.
 
 **1. Install (or reinstall) `gtk-layer-shell`**
 
-Handy uses `gtk-layer-shell` for its recording overlay and links against it at runtime. A missing or broken installation is the most common cause of startup failures and can manifest as a crash or a hang well before any window is shown. Make sure the runtime package is installed for your distro:
+Voicy uses `gtk-layer-shell` for its recording overlay and links against it at runtime. A missing or broken installation is the most common cause of startup failures and can manifest as a crash or a hang well before any window is shown. Make sure the runtime package is installed for your distro:
 
 | Distro        | Package to install    | Example command                        |
 | ------------- | --------------------- | -------------------------------------- |
@@ -417,114 +440,96 @@ Handy uses `gtk-layer-shell` for its recording overlay and links against it at r
 
 If it is already installed and you still see startup problems, try reinstalling it (e.g. `sudo pacman -S gtk-layer-shell` again) in case the library files were corrupted by a partial upgrade.
 
-**2. Disable the GTK layer shell overlay (`HANDY_NO_GTK_LAYER_SHELL`)**
+**2. Disable the GTK layer shell overlay (`VOICY_NO_GTK_LAYER_SHELL`)**
 
 If installing the library does not help, you can skip `gtk-layer-shell` initialization entirely as a workaround. On some compositors (notably KDE Plasma under Wayland) it has been reported to interact poorly with the recording overlay. With this variable set, the overlay falls back to a regular always-on-top window:
 
 ```bash
-HANDY_NO_GTK_LAYER_SHELL=1 handy
+VOICY_NO_GTK_LAYER_SHELL=1 voicy
 ```
 
 **3. Configure the WebKit renderer (`WEBKIT_DISABLE_DMABUF_RENDERER` / `WEBKIT_DMABUF_RENDERER_FORCE_SHM`)**
 
-Handy picks the renderer at startup from the WebKitGTK build it links, because the DMA-BUF renderer crashes on some GPU/driver combinations but the non-composited fallback loses pixels on the 2.54 series:
+Voicy picks the renderer at startup from the WebKitGTK build it links, because the DMA-BUF renderer crashes on some GPU/driver combinations but the non-composited fallback loses pixels on the 2.54 series:
 
-- **WebKitGTK 2.54 and newer:** the compositor stays enabled and is forced onto shared memory with `WEBKIT_DMABUF_RENDERER_FORCE_SHM=1`. 2.54 composites only the damaged region of every frame, so the previous workaround (`WEBKIT_DISABLE_DMABUF_RENDERER=1`) left transparent windows — such as the recording overlay — showing only their animated parts ([#2166](https://github.com/cjpais/Handy/issues/2166)).
+- **WebKitGTK 2.54 and newer:** the compositor stays enabled and is forced onto shared memory with `WEBKIT_DMABUF_RENDERER_FORCE_SHM=1`. 2.54 composites only the damaged region of every frame, so the previous workaround (`WEBKIT_DISABLE_DMABUF_RENDERER=1`) left transparent windows — such as the recording overlay — showing only their animated parts.
 - **Older releases:** DMA-BUF rendering is disabled with `WEBKIT_DISABLE_DMABUF_RENDERER=1`, which can cause blank windows but matches the previous behavior.
 
 Explicit environment-variable values are preserved, including in the Nix package:
 
 ```bash
 # Force the legacy non-composited renderer (2.54: partial frames may reappear)
-WEBKIT_DISABLE_DMABUF_RENDERER=1 handy
+WEBKIT_DISABLE_DMABUF_RENDERER=1 voicy
 
 # Keep the compositor on shared memory (the 2.54 default below)
-WEBKIT_DMABUF_RENDERER_FORCE_SHM=1 handy
+WEBKIT_DMABUF_RENDERER_FORCE_SHM=1 voicy
 
 # Let WebKit use DMA-BUF when supported (may reintroduce the GPU/driver crashes)
-WEBKIT_DISABLE_DMABUF_RENDERER=0 handy
+WEBKIT_DISABLE_DMABUF_RENDERER=0 voicy
 ```
 
-Fully quit Handy, including its tray instance, before testing a value. Running a second instance with `--toggle-transcription` does not change the running process's environment.
+Fully quit Voicy, including its tray instance, before testing a value. Running a second instance with `--toggle-transcription` does not change the running process's environment.
 
 **Making a workaround permanent**
 
-Set the variable in the environment of the launcher that actually starts Handy. Shell profile exports may not apply to desktop-menu or autostart launches. If you launch Handy from a `.desktop` file, you can prefix the `Exec=` line, e.g.:
+Set the variable in the environment of the launcher that actually starts Voicy. Shell profile exports may not apply to desktop-menu or autostart launches. If you launch Voicy from a `.desktop` file, you can prefix the `Exec=` line, e.g.:
 
 ```ini
-Exec=env HANDY_NO_GTK_LAYER_SHELL=1 handy
+Exec=env VOICY_NO_GTK_LAYER_SHELL=1 voicy
 ```
 
-Handy's built-in autostart rewrites its generated desktop entry, so editing that entry is not a durable workaround. For autostart, use an appropriate session/service environment, or disable Handy's built-in autostart and manage your own startup entry with the required variable.
+Voicy's built-in autostart rewrites its generated desktop entry, so editing that entry is not a durable workaround. For autostart, use an appropriate session/service environment, or disable Voicy's built-in autostart and manage your own startup entry with the required variable.
 
-If a workaround helps you, please [open an issue](https://github.com/cjpais/Handy/issues) describing your distro, desktop environment, and session type — that information helps us narrow down the underlying bug.
+If a workaround helps you, please describing your distro, desktop environment, and session type — that information helps us narrow down the underlying bug.
 
 ### Empty recording overlay on Hyprland / Omarchy
 
-If the recording overlay is empty or bordered, fully quit Handy and launch a
+If the recording overlay is empty or bordered, fully quit Voicy and launch a
 [native installation](BUILD.md#linux-install-from-source) with Wayland enabled:
 
 ```bash
-env -u HANDY_NO_GTK_LAYER_SHELL GDK_BACKEND=wayland handy
+env -u VOICY_NO_GTK_LAYER_SHELL GDK_BACKEND=wayland voicy
 ```
 
-If this works, apply `GDK_BACKEND=wayland` only to Handy's launcher.
+If this works, apply `GDK_BACKEND=wayland` only to Voicy's launcher.
 
 The AppImage forces `GDK_BACKEND=x11` in its launch script, after your environment, so
-`GDK_BACKEND=wayland ./Handy.AppImage` has no effect. Use `HANDY_GDK_BACKEND` instead; Handy copies it
+`GDK_BACKEND=wayland ./Voicy.AppImage` has no effect. Use `VOICY_GDK_BACKEND` instead; Voicy copies it
 into `GDK_BACKEND` before GTK starts:
 
 ```bash
-HANDY_GDK_BACKEND=wayland ./Handy_x.y.z_amd64.AppImage
+VOICY_GDK_BACKEND=wayland ./Voicy_x.y.z_amd64.AppImage
 ```
 
 For a launcher, put the variable in the `.desktop` entry, for example
-`Exec=env HANDY_GDK_BACKEND=wayland /path/to/Handy_x.y.z_amd64.AppImage`.
+`Exec=env VOICY_GDK_BACKEND=wayland /path/to/Voicy_x.y.z_amd64.AppImage`.
 
 Try native Wayland if the AppImage shows a frozen Language dropdown, a black window after closing
-to the tray and relaunching ([#1729](https://github.com/cjpais/Handy/issues/1729)), or exits with
-`Failed to initialize gtk backend` on a Wayland-only compositor such as Niri without XWayland
-([#2034](https://github.com/cjpais/Handy/issues/2034)). The AppImage defaults to X11 because of
+to the tray and relaunching, or exits with
+`Failed to initialize gtk backend` on a Wayland-only compositor such as Niri without XWayland. The AppImage defaults to X11 because of
 [tauri#8541](https://github.com/tauri-apps/tauri/issues/8541), so this stays opt-in.
 
-### Vulkan Overlays and Capture Tools on Windows (`HANDY_KEEP_VULKAN_IMPLICIT_LAYERS`)
+### Vulkan Overlays and Capture Tools on Windows (`VOICY_KEEP_VULKAN_IMPLICIT_LAYERS`)
 
-On Windows, Handy asks the Vulkan loader to skip implicit layers to avoid crashes caused by overlay and capture hooks ([#2049](https://github.com/cjpais/Handy/issues/2049)). GPU acceleration remains enabled; this does not change system-wide settings.
+On Windows, Voicy asks the Vulkan loader to skip implicit layers to avoid crashes caused by overlay and capture hooks. GPU acceleration remains enabled; this does not change system-wide settings.
 
-To opt out for GPU selection or debugging tools, fully quit Handy (including the tray icon), then run both commands in the same PowerShell window:
+To opt out for GPU selection or debugging tools, fully quit Voicy (including the tray icon), then run both commands in the same PowerShell window:
 
 ```powershell
-$env:HANDY_KEEP_VULKAN_IMPLICIT_LAYERS = "1"
-& "$env:ProgramFiles\Handy\handy.exe"
+$env:VOICY_KEEP_VULKAN_IMPLICIT_LAYERS = "1"
+& "$env:ProgramFiles\Voicy\voicy.exe"
 ```
 
-Adjust the executable path if needed. This override only applies to apps launched from that PowerShell session, not the Start menu. Handy also preserves any existing `VK_LOADER_LAYERS_DISABLE` value.
+Adjust the executable path if needed. This override only applies to apps launched from that PowerShell session, not the Start menu. Voicy also preserves any existing `VK_LOADER_LAYERS_DISABLE` value.
 
-### How to Contribute
+### Shortcuts stopped working on macOS
 
-1. **Check existing issues** at [github.com/cjpais/Handy/issues](https://github.com/cjpais/Handy/issues)
-2. **Fork the repository** and create a feature branch
-3. **Test thoroughly** on your target platform
-4. **Submit a pull request** with clear description of changes
-5. **Join the discussion** - reach out at [contact@handy.computer](mailto:contact@handy.computer)
-
-The goal is to create both a useful tool and a foundation for others to build upon—a well-patterned, simple codebase that serves the community.
-
-## Related Projects
-
-- **[Handy CLI](https://github.com/cjpais/handy-cli)** - The original Python command-line version
-- **[handy.computer](https://handy.computer)** - Project website with demos and documentation
+A password field, Terminal's "Secure Keyboard Entry" or a stuck login window
+can turn on Secure Input, which hides key presses from every other app. Close
+the app Voicy names in its warning, turn off Terminal › Secure Keyboard Entry,
+or lock and unlock the screen.
 
 ## License
 
-MIT License - see [LICENSE](LICENSE) file for details.
-
-Handy is open-source software, but the Handy name, logo, icon, and brand assets are not open-source. Unofficial forks, rewrites, and redistributions must use their own branding and must not imply endorsement or affiliation.
-
-## Acknowledgments
-
-- **Whisper** by OpenAI for the speech recognition model
-- **ggml** for an amazing cross-platform tensor library
-- **Silero** for great lightweight VAD
-- **Tauri** team for the excellent Rust-based app framework
-- **Community contributors** helping make Handy better
+MIT, see [LICENSE](LICENSE). Bundled packages keep their own notices in their
+folders under `src-tauri/crates/` and `packages/`.

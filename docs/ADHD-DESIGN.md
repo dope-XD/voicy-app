@@ -20,11 +20,11 @@ is, because a lot of "ADHD design" advice online is opinion presented as fact.
 
 Delay aversion is the motivation to escape or avoid waiting. Sonuga-Barke's
 model treats it as one of the core processes behind ADHD symptoms. Studies find
-that the *experience of waiting itself* drives the preference for immediate
+that the _experience of waiting itself_ drives the preference for immediate
 outcomes, not just the size of the reward. The UK and Hong Kong samples showed
 the same effect.
 
-**For Voicy:** speed *is* the accessibility feature. Every dictation must:
+**For Voicy:** speed _is_ the accessibility feature. Every dictation must:
 
 - respond instantly: the overlay appears the moment the key goes down
 - show that something is happening during any wait: live mic level while
@@ -79,7 +79,7 @@ option and becomes a block.
 
 Studies of adults with ADHD traits found more sensitivity to cues in the far
 edge of vision. The more recent work suggests the difficulty is mainly in
-*letting go* after attention is grabbed, more than in resisting the grab
+_letting go_ after attention is grabbed, more than in resisting the grab
 itself. Either way, motion you didn't ask for costs focus.
 
 **For Voicy:**
@@ -104,7 +104,7 @@ immediate positive feedback and drop anything that can be "lost".
 
 - **Cumulative progress only:** "time saved this week", "words dictated".
 - **Nothing to break:** no streaks, levels or "you missed a day".
-- **No guilt in copy:** text never mentions what you *didn't* do.
+- **No guilt in copy:** text never mentions what you _didn't_ do.
 
 ### 6. Walls of text are hard to read
 
@@ -129,7 +129,7 @@ hold the main idea through a long paragraph.
 - **Explanations on demand:** a single short line of help, never a paragraph.
 - **Readable lines:** at most about 60 characters per line.
 
-### 7. Things that *don't* work, so Voicy doesn't do them
+### 7. Things that _don't_ work, so Voicy doesn't do them
 
 **Bionic Reading (bold word beginnings). Evidence: contradicted.**
 
@@ -173,16 +173,16 @@ most for long hands-free dictations. Focus mode never covers the system clock.
 
 ## Focus mode at a glance
 
-| | Normal | Focus |
-|---|---|---|
-| Home | Stats, recent dictations, tips | One card: the shortcut, your last dictation with Copy, and time saved |
-| Settings | All sections | The settings people change, plus "More settings" |
-| Motion | Short slides and fades (Apple-style easing) | Fades only, 120 ms |
-| Type | 15 px body | 16 px body, more spacing, narrower lines |
-| Accent color | Brand ember for actions and status | Ember only for the one main action and for recording |
-| Learned words | A small toast | Collected silently on the Learning page |
-| Dictated text | Paragraphs, lists when you enumerate | Scannable: short paragraphs, bullets for 3+ things |
-| Overlay | Pill with mic level | Pill with mic level and elapsed time |
+|               | Normal                                      | Focus                                                                 |
+| ------------- | ------------------------------------------- | --------------------------------------------------------------------- |
+| Home          | Stats, recent dictations, tips              | One card: the shortcut, your last dictation with Copy, and time saved |
+| Settings      | All sections                                | The settings people change, plus "More settings"                      |
+| Motion        | Short slides and fades (Apple-style easing) | Fades only, 120 ms                                                    |
+| Type          | 15 px body                                  | 16 px body, more spacing, narrower lines                              |
+| Accent color  | Orange for the main action and recording    | Orange only for the one main action and for recording                 |
+| Learned words | A small toast                               | Collected silently on the Learning page                               |
+| Dictated text | Paragraphs, lists when you enumerate        | Scannable: short paragraphs, bullets for 3+ things                    |
+| Overlay       | Pill with mic level                         | Pill with mic level and elapsed time                                  |
 
 ## Sources
 

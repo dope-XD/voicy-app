@@ -10,16 +10,29 @@
     "secureInputWarning": "⚠ 快捷键被 Secure Input 阻止",
     "language": "语言",
     "autoLanguage": "自动",
-    "otherLanguages": "其他语言"
+    "otherLanguages": "其他语言",
+    "updated": "Voicy 已更新",
+    "updatedBody": "您现在使用的是 {version} 版本。"
   },
   "sidebar": {
-    "general": "通用",
+    "general": "设置",
     "models": "模型",
     "advanced": "高级",
     "postProcessing": "后处理",
     "history": "历史记录",
     "debug": "调试",
-    "about": "关于"
+    "about": "关于",
+    "home": "主页",
+    "navigation": "导航",
+    "holdToTalk": "按住即可在任意位置听写",
+    "notes": "备忘录",
+    "dictionary": "词典",
+    "style": "风格",
+    "learning": "学习",
+    "focusMode": "专注模式",
+    "focusModeHint": "更平静，对 ADHD 更友好",
+    "moreSettings": "更多设置",
+    "fewerSettings": "精简设置"
   },
   "onboarding": {
     "customModelDescription": "非官方支持",
@@ -170,7 +183,7 @@
     },
     "try": {
       "title": "来试一试吧！",
-      "subtitle": "Voicy 就在角落里，带您一步步体验",
+      "subtitle": "Voicy 就在角落里，一步步带您体验",
       "noteLabel": "备忘录",
       "placeholder": "新备忘录",
       "hold": "按住 <keys/> 并说话。",
@@ -179,12 +192,10 @@
       "tapAgain": "说完后再按一下 <keys/>。",
       "watch": "看看备忘录吧。",
       "changeKeys": "更改快捷键，当前为 {{keys}}",
-      "doneHold": "击掌！这就是按住的用法。",
+      "doneHold": "这就是按住的用法。",
       "doneHoldNext": "接下来试试免按住的方式。",
-      "doneTap": "击掌！这就是轻按的用法。",
+      "doneTap": "这就是轻按的用法。",
       "doneTapNext": "现在试试说话时按住它们。",
-      "giveFive": "成功啦！击个掌",
-      "highFive": "击掌",
       "slowLine": "{{name}}在这台电脑上用了 {{wait}}。<faster>试试更快的模型</faster>",
       "nothingTyped": "嗯，什么都没输入进去。",
       "nothingTypedSub": "请先点进备忘录，再试一次。",
@@ -194,14 +205,14 @@
       "noWordsSub": "再试一次，说一整句话。",
       "finish": "完成",
       "skip": "跳过",
-      "seconds": "{{value}} 秒"
+      "seconds": "{{value}} 秒",
+      "gotIt": "您已经会用了。"
     },
     "done": {
       "title": "一切就绪",
       "subMac": "Voicy 现在位于菜单栏中。在任何应用里按住或轻按 <keys/> 即可说话。",
       "subTray": "Voicy 现在位于系统托盘中。在任何应用里按住或轻按 <keys/> 即可说话。",
       "hint": "这些内容以后可以在“设置”中更改",
-      "highFiveLabel": "击掌",
       "atLogin": "登录时启动 Voicy",
       "finish": "完成",
       "panel": {
@@ -328,7 +339,7 @@
       "title": "{{model}} 设置"
     },
     "general": {
-      "title": "通用",
+      "title": "快捷键",
       "shortcut": {
         "title": "Voicy 快捷键",
         "description": "配置启动语音转文字录制的键盘快捷键",
@@ -338,8 +349,8 @@
         "pressKeys": "请按键...",
         "bindings": {
           "transcribe": {
-            "name": "转录快捷键",
-            "description": "用于录制和转录语音的键盘快捷键。"
+            "name": "按键说话",
+            "description": "按住听写，松开粘贴。轻按一次可持续录音，直到再次轻按。"
           },
           "cancel": {
             "name": "取消快捷键",
@@ -348,6 +359,18 @@
           "transcribe_with_post_process": {
             "name": "后处理快捷键",
             "description": "可选：一个专用快捷键，始终对您的转录应用 AI 后处理。"
+          },
+          "hands_free": {
+            "name": "免按住",
+            "description": "开始录音，松手后仍会继续。按“按住说话”键或再按一次此键即可停止。"
+          },
+          "paste_last": {
+            "name": "粘贴上一条转录",
+            "description": "在光标所在处再次粘贴最近一条转录。"
+          },
+          "command_mode": {
+            "name": "命令模式",
+            "description": "选中文字，按住此键，说出要做什么：“改得正式一点”“翻译成印地语”。如果没有选中文字，Voicy 会写出您要的内容。"
           }
         },
         "errors": {
@@ -716,7 +739,12 @@
       "showMore": "显示更多",
       "showLess": "收起",
       "dropTitle": "拖放到此处进行转录",
-      "dropDescription": "它会出现在历史记录中。"
+      "dropDescription": "它会出现在历史记录中。",
+      "voicyIntro": "您听写过的所有内容，最新的在前。",
+      "showSpoken": "显示原话",
+      "showEdited": "显示编辑后的文字",
+      "listen": "试听",
+      "hidePlayer": "隐藏播放器"
     },
     "debug": {
       "title": "调试",
@@ -742,7 +770,7 @@
       "updateChecks": {
         "label": "检查更新",
         "description": "自动检查 Voicy 的新版本",
-        "lockedDescription": "已被系统配置禁用 (HANDY_DISABLE_UPDATER)"
+        "lockedDescription": "已被系统配置禁用 (VOICY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
         "title": "预览新功能",
@@ -775,7 +803,12 @@
       },
       "soundTheme": {
         "label": "声音主题",
-        "description": "选择录制开始和停止反馈的声音主题"
+        "description": "选择录制开始和停止反馈的声音主题",
+        "deck": "磁带机",
+        "marimba": "马林巴",
+        "pop": "啵",
+        "custom": "自定义",
+        "play": "播放两种声音"
       },
       "wordCorrectionThreshold": {
         "title": "词汇修正阈值",
@@ -882,13 +915,8 @@
       },
       "sourceCode": {
         "title": "源代码",
-        "description": "查看源代码并贡献",
+        "description": "Voicy 的代码和发布历史",
         "button": "在 GitHub 上查看"
-      },
-      "supportDevelopment": {
-        "title": "支持开发",
-        "description": "帮助我们继续开发 Voicy",
-        "button": "捐赠"
       },
       "acknowledgments": {
         "title": "致谢",
@@ -897,7 +925,28 @@
           "description": "OpenAI Whisper 自动语音识别模型的高性能推理",
           "details": "Voicy 使用 ggml 进行快速的本地语音转文字处理。感谢 Georgi Gerganov 和贡献者们的出色工作。"
         }
+      },
+      "licences": {
+        "title": "许可证",
+        "description": "Voicy 所依托的开源项目，附每份许可证全文",
+        "button": "查看许可证",
+        "search": "搜索软件包"
       }
+    },
+    "hindiScript": {
+      "title": "印地语文字",
+      "description": "Voicy 如何书写您说的印地语。Hinglish 使用拉丁字母，也是大多数人聊天时的写法。",
+      "options": {
+        "hinglish": "Hinglish",
+        "devanagari": "天城文"
+      }
+    },
+    "page": {
+      "general": "通用",
+      "search": "搜索设置",
+      "clearSearch": "清除搜索",
+      "noResults": "没有匹配的设置",
+      "noResultsHint": "请减少关键词，或输入想更改的设置名称。"
     }
   },
   "footer": {
@@ -994,5 +1043,218 @@
     "learnMore": "如何解决",
     "recorderBlocked": "当前无法录制快捷键——macOS 的 Secure Input 正在阻止按键事件。请先解决 Secure Input 警告。",
     "dismiss": "关闭"
+  },
+  "home": {
+    "greeting": {
+      "morning": "早上好",
+      "afternoon": "下午好",
+      "evening": "晚上好",
+      "night": "这么晚还在忙"
+    },
+    "subtitleBefore": "按住",
+    "subtitleAfter": "在任何应用中直接说话。",
+    "stats": {
+      "words": "本周字数",
+      "dictations": "本周听写",
+      "saved": "比打字节省"
+    },
+    "minutes_one": "{{count}} 分钟",
+    "minutes_other": "{{count}} 分钟",
+    "hours_one": "{{count}} 小时",
+    "hours_other": "{{count}} 小时",
+    "keys": {
+      "pushToTalk": "按键说话",
+      "handsFree": "免按住",
+      "pasteLast": "粘贴上一条转录",
+      "cancel": "取消",
+      "command": "命令模式"
+    },
+    "recent": "最近",
+    "justNow": "刚刚",
+    "copy": "复制",
+    "empty": {
+      "title": "还没有听写内容",
+      "body": "把光标放在任意位置，按住快捷键说话。文字会直接出现在您输入的地方。"
+    },
+    "setup": {
+      "title": "正在准备 Voicy",
+      "body": "正在下载最适合这台电脑的语音模型 {{model}}。您可以继续工作。",
+      "size": "{{done}} / {{total}} MB"
+    },
+    "copied": "已复制",
+    "focus": {
+      "holdToTalk": "按住说话",
+      "howItWorks": "说完松开。文字会出现在光标处。",
+      "last": "上一次听写",
+      "wrongPlace": "放错位置了？再次粘贴请按",
+      "saved": "本周您大约少打了 {{time}} 的字。",
+      "allShortcuts": "所有快捷键",
+      "hideShortcuts": "隐藏快捷键"
+    },
+    "shortcuts": "快捷键"
+  },
+  "voicy": {
+    "style": {
+      "byApp": "按应用编辑",
+      "byAppFooter": "Voicy 会查看您正在哪个应用中输入，并据此编辑。您的原话始终保存在历史记录中。",
+      "categories": {
+        "personal": "私人消息",
+        "work": "工作消息",
+        "email": "电子邮件",
+        "other": "其他所有应用",
+        "code": "代码编辑器和终端"
+      },
+      "tones": {
+        "formal": "正式",
+        "casual": "随意",
+        "veryCasual": "非常随意"
+      },
+      "cleanup": "整理",
+      "smartCleanup": "AI 整理",
+      "smartCleanupHint": "一个小型本地模型会修正语音识别无法处理的内容：改口（“5 点，不对，6 点”）、口述清单和东拉西扯。",
+      "fillers": "去除口吃",
+      "fillersHint": "“的的”会变成“的”。像“jaldi jaldi”这样有意的重复会保留。",
+      "voiceCommands": "语音排版",
+      "voiceCommandsHint": "说“new line”“new paragraph”“comma”或“question mark”。印地语：“nayi line”“naya para”。",
+      "ai": {
+        "title": "本地 AI",
+        "footer": "通过 Ollama 在您的电脑上运行。您说的话不会发送到任何地方。闲置两分钟后模型会释放内存。",
+        "engine": "Ollama",
+        "running_one": "正在运行，已安装 {{count}} 个模型",
+        "running_other": "正在运行，已安装 {{count}} 个模型",
+        "notRunning": "未运行。智能整理和命令模式需要它。",
+        "on": "已就绪",
+        "off": "关闭",
+        "cleanupModel": "整理模型",
+        "cleanupModelHint": "这里小而快的模型最合适。",
+        "commandModel": "命令模式模型",
+        "commandModelHint": "这里模型越大越好；只在您需要时运行。",
+        "auto": "自动（{{model}}）",
+        "autoNone": "自动",
+        "suggest": "想要更快的整理，并在 GPU 上为语音模型留出空间，请添加一个小模型：",
+        "install": "从 ollama.com 安装 Ollama，然后添加一个小模型："
+      },
+      "polish": "润色每次听写",
+      "polishHint": "为您说的每句话加上正确的标点、大小写和基本语法，使用小模型不到一秒。",
+      "recognition": "听清您的声音",
+      "whisperBoost": "耳语增强",
+      "whisperBoostHint": "提高小声说话的音量，让耳语或离麦克风较远的声音也清晰可辨。正常说话不受影响。",
+      "voiceFocus": "专注于我的声音",
+      "voiceFocusHint": "Voicy 会从最初几次听写中学习您的声音，然后去掉附近其他人的说话声。如果同时说话，它会全部保留，并以较近的声音为准。",
+      "voiceFocusRelearn": "重新学习我的声音",
+      "voiceFocusReset": "已忘记。Voicy 会从接下来的几次听写中重新学习您的声音。",
+      "contextNames": "使用屏幕上的名字",
+      "contextNamesHint": "您开始说话时，Voicy 会读取聊天或窗口标题以及您正在回复的文字，以便正确写出名字。只在那一刻读取，绝不保存。",
+      "grammar": "语法",
+      "grammarBest": "最佳",
+      "grammarFast": "最快",
+      "grammarBestHint": "使用更大的本地模型，能多发现一些语法错误。需要 11 GB 或以上显存的显卡；显存较小时会与语音识别争用内存，使一切变慢。",
+      "grammarFastHint": "几乎即时。常见英语错误（时态、一致性、“since three years”、“I am agree”）先由内置规则修正，再由小型本地模型润色其余部分。",
+      "format": {
+        "title": "排版",
+        "smart": "智能排版",
+        "smartHint": "Voicy 自己的模型会为您说的话排版：段落、说“第一……第二……”时的编号列表，以及带称呼和落款的邮件。",
+        "layout": "布局",
+        "standard": "标准",
+        "scannable": "便于浏览",
+        "standardHint": "按您说的分段，逐项列举时使用列表。",
+        "scannableHint": "短段落，每段一个意思；列举三项或以上时使用项目符号，更便于快速浏览。",
+        "missing": "Voicy 的排版模型尚未安装，目前使用通用整理模型。Ollama 运行时会自动设置。"
+      },
+      "focus": {
+        "title": "专注模式",
+        "mode": "专注模式",
+        "modeHint": "为 ADHD 人群设计的更平静的 Voicy：一次只做一件事，没有自己会动的东西，没有弹窗，听写内容采用便于浏览的布局。",
+        "calmMotion": "平静动效",
+        "calmMotionHint": "内容以淡入代替滑动，所有动画都很短。",
+        "shortSettings": "精简设置",
+        "shortSettingsHint": "只显示人们常改的设置，其余在“更多设置”中。",
+        "footer": "每一项都可以单独关闭。专注模式绝不会添加连续打卡、徽章或提醒。",
+        "use": "使用专注模式"
+      },
+      "editing": "编辑",
+      "tone": "语气",
+      "levels": {
+        "title": "编辑级别",
+        "none": "无",
+        "light": "轻度",
+        "medium": "中度",
+        "high": "高度",
+        "noneHint": "按您说的原样输入。",
+        "lightHint": "修正口头禅、语法、标点和口误。列举的内容会变成列表。",
+        "mediumHint": "还会删去重复，精简别扭的句子。",
+        "highHint": "还会改写成简短、精炼的文字。名字、数字、日期以及每个“不”和“也许”都会核对；如有缺失，Voicy 会改用轻度。",
+        "said": "您说的",
+        "types": "Voicy 输入的",
+        "noneExample": "um so I think we should we should probably move the demo to Thursday no wait Friday because the client the client is travelling on Thursday",
+        "lightExample": "So I think we should probably move the demo to Friday because the client is travelling on Thursday.",
+        "mediumExample": "I think we should probably move the demo to Friday, because the client is travelling on Thursday.",
+        "highExample": "We should probably move the demo to Friday, as the client is travelling on Thursday."
+      }
+    },
+    "dictionary": {
+      "title": "词典",
+      "intro": "把您的用词教给 Voicy。它也会自己学习：在 Voicy 输入后改正一个词，下次它就会写对。",
+      "tabs": {
+        "replacements": "更正",
+        "words": "词语",
+        "snippets": "短语模板"
+      },
+      "add": "添加",
+      "remove": "移除",
+      "addSnippet": "添加短语模板",
+      "wordPlaceholder": "名字、品牌或术语，例如 Deepak",
+      "wordsFooter": "这里的词语能帮助语音模型从一开始就听准名字和术语。",
+      "wordsEmptyTitle": "还没有词语",
+      "wordsEmptyBody": "添加您常用的名字、产品和行业术语。",
+      "heardPlaceholder": "当 Voicy 听到",
+      "writtenPlaceholder": "写成",
+      "replacementsFooter": "同样的修改做过两次后，学到的更正才会启用。名字会立即启用。",
+      "replacementsEmptyTitle": "还没有需要更正的内容",
+      "replacementsEmptyBody": "您在听写后改正词语时，Voicy 会注意到并列在这里。",
+      "learned": "已学习",
+      "waiting": "等待再次出现",
+      "yours": "由您添加",
+      "triggerPlaceholder": "当我说…… 例如“我的地址”",
+      "expansionPlaceholder": "改为输入",
+      "snippetsFooter": "在听写中的任何位置说出该短语，Voicy 就会输入完整文字。",
+      "snippetsEmptyTitle": "还没有短语模板",
+      "snippetsEmptyBody": "保存您反复输入的地址、链接、签名和回复。"
+    },
+    "learning": {
+      "intro": "Voicy 越用越好。您在它输入后所做的每次修改都是一课，并保存在这台电脑上。",
+      "stats": {
+        "learned": "已学词语",
+        "corrections": "已发现的更正",
+        "apps": "已适应您风格的应用"
+      },
+      "how": "Voicy 学习什么",
+      "fromCorrections": "从我的更正中学习",
+      "fromCorrectionsHint": "输入后，Voicy 只会回读它刚输入的那个输入框，最长 40 秒，并记下您改正的词。绝不读取密码框。",
+      "habits": "让风格适应每个应用",
+      "habitsHint": "如果您在 WhatsApp 中总是删掉句末的句号，Voicy 就不会再在那里加上。",
+      "usage": "您的 Voicy",
+      "usageFooter": "智能整理只在听写需要时运行，让 Voicy 保持轻快。",
+      "dictations": "听写次数",
+      "words": "已写字数",
+      "aiShare": "需要智能整理",
+      "pending": "等待再次出现的更正",
+      "reset": "重置 Voicy 学到的内容",
+      "resetHint": "忘记学到的更正、您的修改和各应用的习惯。您添加的词语和短语模板会保留。",
+      "resetButton": "重置……",
+      "keep": "取消",
+      "confirmReset": "重置学习内容",
+      "privacy": "这些都保存在 Voicy 数据文件夹的 voicy.db 中。不会上传任何内容。"
+    },
+    "notes": {
+      "intro": "一个边说边想的草稿本。在这里听写，再复制到需要的地方。",
+      "placeholder": "按住快捷键开始说话……",
+      "words_one": "{{count}} 个字",
+      "words_other": "{{count}} 个字",
+      "copy": "复制",
+      "clear": "清除",
+      "undo": "撤销清除"
+    },
+    "learnedToast": "已学习“{{word}}”"
   }
 }

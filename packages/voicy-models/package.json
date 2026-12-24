@@ -1,0 +1,19 @@
+{
+  "name": "@voicy/models",
+  "version": "0.2.3",
+  "description": "Voicy's speech model catalog and the method that recommends one",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./catalog.json": "./catalog.json"
+  },
+  "files": [
+    "lib",
+    "catalog.json"
+  ],
+  "sideEffects": false
+}

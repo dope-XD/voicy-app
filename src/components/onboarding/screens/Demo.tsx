@@ -6,6 +6,7 @@ import React, {
   useState,
 } from "react";
 import { Trans, useTranslation } from "react-i18next";
+import { X } from "lucide-react";
 import { commands } from "@/bindings";
 import { useSettings } from "@/hooks/useSettings";
 import { useShortcutCapture } from "@/hooks/useShortcutCapture";
@@ -14,6 +15,7 @@ import { prefersReducedMotion } from "@/lib/utils/motion";
 import { cjkSubsetFont } from "@/lib/utils/cjkFont";
 import { Button } from "../../ui/Button";
 import { CapturedKeys, captureHintKey, Keycaps } from "../../shared/Keycaps";
+import { Reel } from "../../deck";
 import { DesktopBar } from "../DesktopBar";
 import { WindowBar } from "../WindowBar";
 import { OnboardingShell, ScreenHeader, ScreenMain } from "../OnboardingShell";
@@ -27,7 +29,7 @@ type PillState = "hidden" | "rec" | "work";
 type Pointer = "rest" | "field" | "gone";
 /** The sentence's lit phrase: click, press and talk, the words appear. */
 type Phrase = 0 | 1 | 2;
-/** `lift` is a tap's first key-up, while Handy keeps listening. */
+/** `lift` is a tap's first key-up, while Voicy keeps listening. */
 type Beat = "reset" | "point" | "click" | "press" | "lift" | "release" | "land";
 
 /**
@@ -43,7 +45,7 @@ const CHAPTERS: Record<
       [0, "reset"],
       [300, "point"], //    the glide takes 850ms
       [1200, "click"],
-      [2400, "press"], //   the keys held, Handy listens: 2s
+      [2400, "press"], //   the keys held, Voicy listens: 2s
       [4400, "release"],
       [5200, "land"], //    the words stay 2s
     ],
@@ -56,7 +58,7 @@ const CHAPTERS: Record<
       [300, "point"],
       [1200, "click"],
       [2400, "press"],
-      [2580, "lift"], //    a tap; Handy keeps listening: 2.8s
+      [2580, "lift"], //    a tap; Voicy keeps listening: 2.8s
       [5400, "press"],
       [5580, "release"], // the second tap
       [6180, "land"], //    the words stay 2s
@@ -71,78 +73,65 @@ const STILL_MS = 5000;
 
 /* ---------------- the recording pill ---------------- */
 
-const BARS = 9;
-const STILL_BARS = [5, 9, 14, 18, 12, 16, 10, 7, 4];
+const COLUMNS = 12;
+const STILL_LAMPS = [1, 2, 4, 3, 5, 4, 3, 4, 2, 3, 1, 1];
 
+/** The overlay's compact pill, driven by a made-up voice. */
 const DemoPill: React.FC<{ state: PillState; still: boolean }> = ({
   state,
   still,
 }) => {
   const { t } = useTranslation();
-  const bars = useRef<(HTMLElement | null)[]>([]);
+  const columns = useRef<(HTMLElement | null)[]>([]);
   useEffect(() => {
-    const set = (h: (i: number) => number) =>
-      bars.current.forEach((b, i) => b && (b.style.height = `${h(i)}px`));
-    if (state !== "rec") return set(() => 3);
-    if (still) return set((i) => STILL_BARS[i]);
-    const t0 = performance.now();
-    let raf = 0;
-    const loop = (now: number) => {
-      const s = (now - t0) / 1000;
-      const syllable = Math.max(
-        0,
-        Math.sin(s * 9.1) * 0.5 +
-          Math.sin(s * 3.7 + 1) * 0.35 +
-          (Math.random() - 0.3) * 0.35,
+    const set = (lamps: (i: number) => number) =>
+      columns.current.forEach((c, i) =>
+        c?.style.setProperty("--lamps", String(lamps(i))),
       );
-      const level = Math.min(1, 0.12 + syllable * 0.95);
+    if (state !== "rec") return set(() => 0);
+    if (still) return set((i) => STILL_LAMPS[i]);
+    const t0 = performance.now();
+    // Up at once, down one lamp at a time, as on the real one.
+    const held = new Array<number>(COLUMNS).fill(0);
+    const tick = () => {
+      const s = (performance.now() - t0) / 1000;
+      const voice = Math.max(
+        0.12,
+        0.5 + Math.sin(s * 9.1) * 0.3 + Math.sin(s * 3.7 + 1) * 0.25,
+      );
       set((i) => {
-        const shape = 0.35 + 0.65 * Math.sin(((i + 0.5) / BARS) * Math.PI);
-        return Math.max(3, level * shape * (0.65 + Math.random() * 0.35) * 18);
+        const shape = 0.35 + 0.65 * Math.sin(((i + 1) / 13) * Math.PI);
+        const now = Math.round(voice * shape * (0.6 + Math.random() * 0.6) * 5);
+        held[i] = Math.min(5, Math.max(now, held[i] - 1));
+        return held[i];
       });
-      raf = requestAnimationFrame(loop);
     };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
+    tick();
+    const id = setInterval(tick, 70);
+    return () => clearInterval(id);
   }, [state, still]);
 
-  const close = (
-    <span className="flex items-center justify-self-end">
-      <span className="grid size-[22px] place-items-center rounded-full bg-line text-[14px] leading-none text-ink-3">
-        ×
-      </span>
-    </span>
-  );
   return (
     <div className="demo-pill" data-state={state} aria-hidden="true">
-      <div className="relative h-[40px] flex-none">
-        <span className="demo-pill-layer is-rec">
-          <span className="flex ps-[5px]">
-            <span className="demo-pill-dot" />
-          </span>
-          <span className="flex h-[18px] items-center gap-[3px] pe-[8px]">
-            {Array.from({ length: BARS }, (_, i) => (
-              <i
-                key={i}
-                ref={(el) => {
-                  bars.current[i] = el;
-                }}
-                className="h-[3px] w-[4px] rounded-[2px] bg-logo-primary transition-[height] duration-[80ms] ease-linear"
-              />
-            ))}
-          </span>
-          {close}
+      <span className="demo-pill-layer is-rec">
+        <span className="demo-pill-lamp" />
+        <span className="demo-pill-meter">
+          {Array.from({ length: COLUMNS }, (_, i) => (
+            <i
+              key={i}
+              ref={(el) => {
+                columns.current[i] = el;
+              }}
+            />
+          ))}
         </span>
-        <span className="demo-pill-layer is-work">
-          <span className="flex ps-[5px]">
-            <span className="demo-pill-spin" />
-          </span>
-          <span className="whitespace-nowrap px-[8px] text-ink-2">
-            {t("overlay.transcribing")}
-          </span>
-          {close}
-        </span>
-      </div>
+        <X size={13} className="text-deck-dim" />
+      </span>
+      <span className="demo-pill-layer is-work">
+        <Reel size={16} />
+        <span className="truncate">{t("overlay.transcribing")}</span>
+        <X size={13} className="text-deck-dim" />
+      </span>
     </div>
   );
 };
@@ -570,7 +559,7 @@ export const Demo: React.FC<DemoProps> = ({
           </span>
           {/* The resting keys hold the cell's width while new ones go in,
               so nothing beside them moves. */}
-          <span className="grid rounded-[9px] ring-offset-[6px] ring-offset-background group-focus-visible/keycaps:ring-2 group-focus-visible/keycaps:ring-logo-primary">
+          <span className="grid rounded-control ring-offset-[6px] ring-offset-background group-focus-visible/keycaps:ring-2 group-focus-visible/keycaps:ring-focus">
             <Keycaps
               binding={shortcut}
               osType={os}

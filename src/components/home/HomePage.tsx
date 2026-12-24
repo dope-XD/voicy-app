@@ -4,9 +4,15 @@ import { Check, Copy } from "lucide-react";
 import { commands, events, type HistoryEntry } from "@/bindings";
 import { useSettings } from "@/hooks/useSettings";
 import { useOsType } from "@/hooks/useOsType";
-import { keycapLabels } from "@/lib/utils/keyboard";
+import { useCopy } from "@/hooks/useCopy";
 import { VoicyMark } from "../brand/VoicyMark";
+import { Counter } from "../deck";
+import { Keycaps } from "../shared/Keycaps";
+import { Button } from "../ui/Button";
+import { IconButton } from "../ui/IconButton";
+import { TextLink } from "../ui/TextLink";
 import { SetupCard } from "./SetupCard";
+import { WeekMeter } from "./WeekMeter";
 import { useFocus } from "@/stores/voicyStore";
 
 /** How far back the dashboard reads; a week of heavy use fits easily. */
@@ -34,43 +40,25 @@ function greetingKey(now: Date): string {
   return "home.greeting.night";
 }
 
-const Keys: React.FC<{ binding?: string; large?: boolean }> = ({
+const Keys: React.FC<{ binding?: string; size?: "xs" | "lg" }> = ({
   binding,
-  large,
+  size = "xs",
 }) => {
   const osType = useOsType();
   if (!binding) return <span className="text-ink-3">—</span>;
-  return (
-    <span className="inline-flex items-center gap-1">
-      {keycapLabels(binding, osType).map((label, i) => (
-        <kbd
-          key={i}
-          className={`inline-flex items-center justify-center border border-line bg-surface font-ui font-medium text-text shadow-[0_1px_0_var(--color-line)] ${
-            large
-              ? "h-[34px] min-w-[34px] rounded-[8px] px-[10px] text-[15px]"
-              : "h-[22px] min-w-[22px] rounded-[6px] px-[7px] text-[12px]"
-          }`}
-        >
-          {label}
-        </kbd>
-      ))}
-    </span>
-  );
+  return <Keycaps binding={binding} osType={osType} size={size} />;
 };
 
-const Stat: React.FC<{ value: string; label: string; delay: number }> = ({
+/** A small reading on the deck: number over its name. */
+const Reading: React.FC<{ value: string; label: string }> = ({
   value,
   label,
-  delay,
 }) => (
-  <div
-    className="flex-1 rounded-[14px] bg-surface shadow-[var(--shadow-card)] px-5 py-4 animate-page"
-    style={{ animationDelay: `${delay}ms` }}
-  >
-    <div className="font-display text-[28px] leading-8 font-semibold tracking-[-0.02em] tabular-nums">
+  <div>
+    <dd className="text-[17px] font-semibold leading-6 text-deck-ink tabular-nums">
       {value}
-    </div>
-    <div className="mt-1 text-[12px] text-ink-2">{label}</div>
+    </dd>
+    <dt className="text-[12px] leading-4 text-deck-dim">{label}</dt>
   </div>
 );
 
@@ -79,7 +67,7 @@ export const HomePage: React.FC = () => {
   const { settings } = useSettings();
   const [entries, setEntries] = useState<HistoryEntry[]>([]);
   const [loaded, setLoaded] = useState(false);
-  const [copiedId, setCopiedId] = useState<number | null>(null);
+  const { copied: copiedId, copy: copyText } = useCopy<number>();
 
   const load = useCallback(async () => {
     const result = await commands.getHistoryEntries(null, HISTORY_WINDOW);
@@ -100,8 +88,29 @@ export const HomePage: React.FC = () => {
     const week = entries.filter((e) => msOf(e) >= since && textOf(e));
     const words = week.reduce((n, e) => n + wordCount(textOf(e)), 0);
     const savedMin = words / TYPING_WPM - words / SPEAKING_WPM;
-    return { words, dictations: week.length, savedMin: Math.max(0, savedMin) };
-  }, [entries]);
+    const short = new Intl.DateTimeFormat(i18n.language, { weekday: "narrow" });
+    const long = new Intl.DateTimeFormat(i18n.language, { weekday: "long" });
+    const days = Array.from({ length: 7 }, (_, i) => {
+      const day = new Date();
+      day.setHours(0, 0, 0, 0);
+      day.setDate(day.getDate() - (6 - i));
+      const next = new Date(day);
+      next.setDate(next.getDate() + 1);
+      return {
+        label: short.format(day),
+        long: long.format(day),
+        words: week
+          .filter((e) => msOf(e) >= day.getTime() && msOf(e) < next.getTime())
+          .reduce((n, e) => n + wordCount(textOf(e)), 0),
+      };
+    });
+    return {
+      words,
+      days,
+      dictations: week.length,
+      savedMin: Math.max(0, savedMin),
+    };
+  }, [entries, i18n.language]);
 
   const recent = useMemo(
     () => entries.filter((e) => textOf(e)).slice(0, 6),
@@ -129,37 +138,32 @@ export const HomePage: React.FC = () => {
       ? t("home.hours", { count: Number((stats.savedMin / 60).toFixed(1)) })
       : t("home.minutes", { count: Math.round(stats.savedMin) });
 
-  const copy = async (entry: HistoryEntry) => {
-    await navigator.clipboard.writeText(textOf(entry));
-    setCopiedId(entry.id);
-    setTimeout(() => setCopiedId((id) => (id === entry.id ? null : id)), 1400);
-  };
+  const copy = (entry: HistoryEntry) => copyText(entry.id, textOf(entry));
 
   const b = settings?.bindings;
   const focus = useFocus();
   const [showKeys, setShowKeys] = useState(false);
 
   const shortcuts = (
-    <section
-      className="mt-3 rounded-[14px] bg-surface shadow-[var(--shadow-card)] animate-page"
-      style={focus.on ? undefined : { animationDelay: "210ms" }}
-    >
-      {[
-        ["home.keys.pushToTalk", b?.transcribe?.current_binding],
-        ["home.keys.handsFree", b?.hands_free?.current_binding],
-        ["home.keys.command", b?.command_mode?.current_binding],
-        ["home.keys.pasteLast", b?.paste_last?.current_binding],
-        ["home.keys.cancel", b?.cancel?.current_binding],
-      ].map(([label, binding], i) => (
+    <div className="divide-y divide-line rounded-panel bg-surface shadow-[var(--shadow-panel)]">
+      {(
+        [
+          ["home.keys.pushToTalk", b?.transcribe?.current_binding],
+          ["home.keys.handsFree", b?.hands_free?.current_binding],
+          ["home.keys.command", b?.command_mode?.current_binding],
+          ["home.keys.pasteLast", b?.paste_last?.current_binding],
+          ["home.keys.cancel", b?.cancel?.current_binding],
+        ] as const
+      ).map(([label, binding]) => (
         <div
           key={label}
-          className={`flex items-center justify-between px-5 h-[46px] ${i > 0 ? "border-t border-line" : ""}`}
+          className="flex h-[44px] items-center justify-between px-4"
         >
-          <span className="text-[13px] text-text">{t(label as string)}</span>
-          <Keys binding={binding as string | undefined} />
+          <span className="text-[13.5px] text-text">{t(label)}</span>
+          <Keys binding={binding} />
         </div>
       ))}
-    </section>
+    </div>
   );
 
   // Focus mode: one thing per card, the shortcut always in view, the last
@@ -168,59 +172,58 @@ export const HomePage: React.FC = () => {
   if (focus.on) {
     const last = recent[0];
     return (
-      <div className="w-full max-w-[600px] mx-auto pt-6 pb-10">
-        <h1 className="font-display text-[28px] leading-9 font-semibold tracking-[-0.025em] animate-page">
+      <div className="w-full max-w-[600px] pb-6 pt-6">
+        <h1 className="text-[24px] font-semibold leading-8 tracking-[-0.015em]">
           {t(greetingKey(new Date()))}
         </h1>
 
         <SetupCard />
 
-        <section className="mt-6 rounded-[16px] bg-surface shadow-[var(--shadow-card)] px-7 py-7 animate-page">
-          <p className="text-[13px] font-medium text-ink-2">
+        <section className="mt-5 rounded-panel bg-surface px-6 py-6 shadow-[var(--shadow-panel)]">
+          <p className="text-[13.5px] font-semibold">
             {t("home.focus.holdToTalk")}
           </p>
           <div className="mt-3">
-            <Keys binding={b?.transcribe?.current_binding} large />
+            <Keys binding={b?.transcribe?.current_binding} size="lg" />
           </div>
-          <p className="mt-4 text-[14px] leading-[22px] text-ink-2 max-w-[440px]">
+          <p className="mt-5 max-w-[440px] text-[14px] leading-[22px] text-ink-2">
             {t("home.focus.howItWorks")}
           </p>
         </section>
 
-        <section className="mt-4 rounded-[16px] bg-surface shadow-[var(--shadow-card)] px-7 py-6 animate-page">
-          <div className="flex items-center justify-between gap-4">
-            <h2 className="text-[13px] font-medium text-ink-2">
+        <section className="mt-4 rounded-panel bg-surface px-6 py-5 shadow-[var(--shadow-panel)]">
+          <div className="flex min-h-[32px] items-center justify-between gap-4">
+            <h2 className="text-[13.5px] font-semibold">
               {t("home.focus.last")}
             </h2>
             {last && (
-              <button
-                type="button"
-                onClick={() => copy(last)}
-                className="inline-flex items-center gap-[6px] h-[30px] px-3 rounded-[8px] border border-line text-[13px] font-medium text-text hover:bg-wash cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-logo-primary/40"
-              >
+              <Button variant="secondary" size="sm" onClick={() => copy(last)}>
                 {copiedId === last.id ? (
-                  <Check size={14} strokeWidth={2} className="text-moss" />
+                  <Check size={14} strokeWidth={2.25} className="text-ok" />
                 ) : (
                   <Copy size={14} strokeWidth={1.75} />
                 )}
                 {copiedId === last.id ? t("home.copied") : t("home.copy")}
-              </button>
+              </Button>
             )}
           </div>
           {last ? (
             <>
-              <p className="mt-3 text-[15px] leading-[24px] text-text whitespace-pre-line line-clamp-[10] select-text cursor-text">
+              <p
+                dir="auto"
+                className="mt-2 line-clamp-[10] cursor-text select-text whitespace-pre-line text-[15px] leading-[24px]"
+              >
                 {textOf(last)}
               </p>
               {b?.paste_last?.current_binding && (
-                <p className="mt-4 text-[12px] text-ink-3 flex flex-wrap items-center gap-x-2 gap-y-1">
+                <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] text-ink-2">
                   <span>{t("home.focus.wrongPlace")}</span>
                   <Keys binding={b.paste_last.current_binding} />
                 </p>
               )}
             </>
           ) : (
-            <p className="mt-3 text-[14px] text-ink-2">
+            <p className="mt-2 text-[14px] leading-[22px] text-ink-2">
               {t("home.empty.body")}
             </p>
           )}
@@ -232,28 +235,27 @@ export const HomePage: React.FC = () => {
           </p>
         )}
 
-        <button
-          type="button"
+        <TextLink
           onClick={() => setShowKeys((v) => !v)}
           aria-expanded={showKeys}
-          className="mt-4 px-1 text-[13px] font-medium text-ink-2 hover:text-text cursor-pointer outline-none focus-visible:underline"
+          className="mt-3 px-1"
         >
           {showKeys
             ? t("home.focus.hideShortcuts")
             : t("home.focus.allShortcuts")}
-        </button>
-        {showKeys && shortcuts}
+        </TextLink>
+        {showKeys && <div className="mt-3">{shortcuts}</div>}
       </div>
     );
   }
 
   return (
-    <div className="w-full max-w-[680px] mx-auto pt-6 pb-10">
-      <header className="animate-page">
-        <h1 className="font-display text-[30px] leading-9 font-semibold tracking-[-0.025em]">
+    <div className="w-full max-w-3xl pb-4 pt-6">
+      <header>
+        <h1 className="text-[24px] font-semibold leading-8 tracking-[-0.015em]">
           {t(greetingKey(new Date()))}
         </h1>
-        <p className="mt-1 text-[15px] text-ink-2 flex flex-wrap items-center gap-x-2 gap-y-1">
+        <p className="mt-1 flex flex-wrap items-center gap-x-[9px] gap-y-2 text-[14.5px] leading-7 text-ink-2">
           <span>{t("home.subtitleBefore")}</span>
           <Keys binding={b?.transcribe?.current_binding} />
           <span>{t("home.subtitleAfter")}</span>
@@ -262,70 +264,73 @@ export const HomePage: React.FC = () => {
 
       <SetupCard />
 
-      <section className="mt-7 flex gap-3">
-        <Stat
-          value={nf.format(stats.words)}
-          label={t("home.stats.words")}
-          delay={60}
+      {/* The deck: this week, on a counter and an equalizer of the days. */}
+      <section className="mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-5 rounded-panel bg-deck px-5 pb-[18px] pt-5 text-deck-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.07),0_0_0_1px_var(--color-deck-line)]">
+        <div>
+          <h2 className="text-[12.5px] text-deck-dim">
+            {t("home.stats.words")}
+          </h2>
+          <Counter value={String(stats.words)} digits={5} className="mt-2" />
+          <dl className="mt-4 flex gap-7">
+            <Reading
+              value={nf.format(stats.dictations)}
+              label={t("home.stats.dictations")}
+            />
+            <Reading value={saved} label={t("home.stats.saved")} />
+          </dl>
+        </div>
+        <WeekMeter
+          days={stats.days}
+          describe={(count) => t("voicy.notes.words", { count })}
         />
-        <Stat
-          value={nf.format(stats.dictations)}
-          label={t("home.stats.dictations")}
-          delay={110}
-        />
-        <Stat value={saved} label={t("home.stats.saved")} delay={160} />
       </section>
 
-      {shortcuts}
-
-      <section
-        className="mt-8 animate-page"
-        style={{ animationDelay: "260ms" }}
-      >
-        <h2 className="px-1 text-[13px] font-semibold text-ink-2">
-          {t("home.recent")}
-        </h2>
+      <section className="mt-7">
+        <h2 className="px-1 text-[13px] font-semibold">{t("home.recent")}</h2>
         {loaded && recent.length === 0 ? (
-          <div className="mt-3 rounded-[14px] bg-surface shadow-[var(--shadow-card)] px-6 py-10 flex flex-col items-center text-center">
-            <VoicyMark size={36} accent className="text-text" />
-            <p className="mt-4 text-[15px] font-medium">
+          <div className="mt-2 flex flex-col items-center rounded-panel bg-surface px-6 py-9 text-center shadow-[var(--shadow-panel)]">
+            <VoicyMark size={36} accent />
+            <p className="mt-3 text-[14px] font-semibold">
               {t("home.empty.title")}
             </p>
-            <p className="mt-1 text-[13px] text-ink-2 max-w-[320px]">
+            <p className="mt-1 max-w-[340px] text-[13px] leading-[19px] text-ink-2">
               {t("home.empty.body")}
             </p>
           </div>
         ) : (
-          <ul className="mt-3 rounded-[14px] bg-surface shadow-[var(--shadow-card)] overflow-hidden">
-            {recent.map((entry, i) => (
+          <ul className="mt-2 divide-y divide-line rounded-panel bg-surface shadow-[var(--shadow-panel)]">
+            {recent.map((entry) => (
               <li
                 key={entry.id}
-                className={`group flex items-start gap-4 px-5 py-[14px] transition-colors hover:bg-wash ${i > 0 ? "border-t border-line" : ""}`}
+                className="flex items-start gap-3 py-[10px] pe-2 ps-4"
               >
-                <p className="flex-1 min-w-0 text-[14px] leading-[21px] text-text line-clamp-2 select-text cursor-text">
+                <p
+                  dir="auto"
+                  className="line-clamp-2 min-w-0 flex-1 cursor-text select-text pt-[4px] text-[14px] leading-[21px]"
+                >
                   {textOf(entry)}
                 </p>
-                <div className="shrink-0 flex items-center gap-2 pt-[1px]">
-                  <span className="text-[12px] text-ink-3 tabular-nums">
-                    {ago(msOf(entry))}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => copy(entry)}
-                    aria-label={t("home.copy")}
-                    className="size-7 inline-flex items-center justify-center rounded-[7px] text-ink-2 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:bg-wash hover:text-text transition-[opacity,color,background-color] duration-200 cursor-pointer"
-                  >
-                    {copiedId === entry.id ? (
-                      <Check size={15} strokeWidth={2} className="text-moss" />
-                    ) : (
-                      <Copy size={14} strokeWidth={1.75} />
-                    )}
-                  </button>
-                </div>
+                <span className="shrink-0 pt-[4px] text-[12px] leading-[21px] tabular-nums text-ink-2">
+                  {ago(msOf(entry))}
+                </span>
+                <IconButton label={t("home.copy")} onClick={() => copy(entry)}>
+                  {copiedId === entry.id ? (
+                    <Check size={15} strokeWidth={2.25} className="text-ok" />
+                  ) : (
+                    <Copy size={14} strokeWidth={1.75} />
+                  )}
+                </IconButton>
               </li>
             ))}
           </ul>
         )}
+      </section>
+
+      <section className="mt-7">
+        <h2 className="px-1 text-[13px] font-semibold">
+          {t("home.shortcuts")}
+        </h2>
+        <div className="mt-2">{shortcuts}</div>
       </section>
     </div>
   );

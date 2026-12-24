@@ -30,17 +30,19 @@ const NoticeRow: React.FC<NoticeRowProps> = ({
   const color = level === "error" ? "text-error" : "text-warning";
 
   return (
-    <div className="flex items-start gap-2.5 px-3 py-2.5">
+    <div className="flex items-start gap-2.5 px-3.5 py-3">
       <NoticeBadgeIcon className={`mt-[3px] h-3.5 w-3.5 shrink-0 ${color}`} />
       <div className="min-w-0 flex-1 select-text break-words">
-        <p className="text-sm font-medium text-text">{title}</p>
+        <p className="text-[13.5px] font-semibold leading-5 text-text">
+          {title}
+        </p>
         {explanation && <p className="mt-0.5">{explanation}</p>}
-        {detail && <p className="mt-0.5 text-ink-3">{detail}</p>}
+        {detail && <p className="mt-0.5">{detail}</p>}
         {action && (
           <button
             type="button"
             onClick={action.onClick}
-            className="mt-1 cursor-pointer rounded-sm text-text underline underline-offset-2 focus:outline-none focus-visible:ring-1 focus-visible:ring-logo-primary"
+            className="mt-1 cursor-pointer rounded-chip text-text underline underline-offset-2 focus:outline-none focus-visible:ring-1 focus-visible:ring-focus"
           >
             {action.label}
           </button>
@@ -50,7 +52,7 @@ const NoticeRow: React.FC<NoticeRowProps> = ({
         type="button"
         aria-label={t("common.close")}
         onClick={onDismiss}
-        className="-me-1 -mt-0.5 shrink-0 cursor-pointer rounded-md p-1 text-ink-3 transition-colors hover:text-text focus:outline-none focus-visible:ring-1 focus-visible:ring-logo-primary"
+        className="-me-1 -mt-0.5 shrink-0 cursor-pointer rounded-control p-1 text-ink-3 transition-colors hover:text-text focus:outline-none focus-visible:ring-1 focus-visible:ring-focus"
       >
         <X className="h-3.5 w-3.5" />
       </button>
@@ -92,14 +94,14 @@ const NoticeCard: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
   // Over dialogs. Onboarding has no footer, and its Continue button is where
   // the card would be, so there it sits below the window's top bar.
-  const position = footerShown ? "bottom-9" : "top-14";
+  const position = footerShown ? "bottom-[46px]" : "top-14";
 
   return (
     <div
       data-notices
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={`fixed ${position} end-4 z-[60] max-h-[60vh] w-80 divide-y divide-line overflow-y-auto rounded-lg border border-line bg-background text-xs text-ink-2 shadow-lg motion-safe:animate-rise`}
+      className={`fixed ${position} end-4 z-[60] max-h-[60vh] w-80 divide-y divide-line overflow-y-auto rounded-panel bg-surface text-[12.5px] leading-[18px] text-ink-2 shadow-[var(--shadow-pop)] motion-safe:animate-rise`}
     >
       {children}
     </div>

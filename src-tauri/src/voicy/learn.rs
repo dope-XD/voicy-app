@@ -428,7 +428,7 @@ pub fn watch_after_paste(app: AppHandle, pasted: String) {
     }
     let fg = context::foreground_app();
     // Never watch Voicy's own windows, or apps that hold secrets.
-    if fg.id.contains("handy") || fg.id.contains("voicy") || is_sensitive_app(&fg) {
+    if fg.id.contains("voicy") || is_sensitive_app(&fg) {
         return;
     }
     let spawned = std::thread::Builder::new()

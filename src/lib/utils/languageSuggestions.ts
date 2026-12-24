@@ -1,18 +1,18 @@
-import { languageIdentity } from "@handy-computer/models";
+import { languageIdentity } from "@voicy/models";
 import type { ChineseScript } from "@/bindings";
 import { LANGUAGES } from "@/lib/constants/languages";
 
 declare global {
   interface Window {
     /** Injected before scripts run (`system_languages.rs`); absent in a browser. */
-    __HANDY_SYSTEM_LANGUAGES__?: {
+    __VOICY_SYSTEM_LANGUAGES__?: {
       languages: string[];
       chinese_script: ChineseScript | null;
     };
   }
 }
 
-const system = () => window.__HANDY_SYSTEM_LANGUAGES__;
+const system = () => window.__VOICY_SYSTEM_LANGUAGES__;
 const locale = () => navigator.language || "en-US";
 
 export const isChinese = (code: string) => code === "zh" || code === "yue";
@@ -32,7 +32,7 @@ export const suggestedLanguages = (): string[] => {
   );
 };
 
-/** The Chinese characters Handy writes. */
+/** The Chinese characters Voicy writes. */
 export type ChineseScriptChoice = "zh-Hans" | "zh-Hant" | "zh-HK";
 
 export const CHINESE_SCRIPTS: {

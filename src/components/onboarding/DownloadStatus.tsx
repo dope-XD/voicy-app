@@ -100,7 +100,7 @@ export const DownloadStatus: React.FC<{
     default:
       icon = <DoneMark />;
       one = t("onboarding.download.ready", { name });
-      tone = "text-moss";
+      tone = "text-ok";
   }
 
   return (

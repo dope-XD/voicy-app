@@ -10,16 +10,29 @@
     "secureInputWarning": "⚠ الاختصارات محجوبة بواسطة Secure Input",
     "language": "اللغة",
     "autoLanguage": "تلقائي",
-    "otherLanguages": "لغات أخرى"
+    "otherLanguages": "لغات أخرى",
+    "updated": "تم تحديث Voicy",
+    "updatedBody": "أنت الآن على الإصدار {version}."
   },
   "sidebar": {
-    "general": "عام",
+    "general": "الإعدادات",
     "models": "النماذج",
     "advanced": "متقدم",
     "postProcessing": "معالجة لاحقة",
     "history": "السجل",
     "debug": "تصحيح الأخطاء",
-    "about": "حول"
+    "about": "حول",
+    "home": "الرئيسية",
+    "navigation": "التنقل",
+    "holdToTalk": "اضغط مطوّلًا للإملاء في أي مكان",
+    "notes": "الملاحظات",
+    "dictionary": "القاموس",
+    "style": "الأسلوب",
+    "learning": "التعلّم",
+    "focusMode": "وضع التركيز",
+    "focusModeHint": "أهدأ ومناسب لمن لديهم ADHD",
+    "moreSettings": "إعدادات أكثر",
+    "fewerSettings": "إعدادات أقل"
   },
   "onboarding": {
     "customModelDescription": "غير مدعوم رسميًا",
@@ -109,7 +122,11 @@
       "hint": {
         "pickOne": "اختر لغة واحدة على الأقل",
         "weak_one": "{{languages}}: لا يوجد نموذج يسمعها جيدًا بعد",
-        "weak_other": "{{languages}}: لا يوجد نموذج يسمعها جيدًا بعد"
+        "weak_other": "{{languages}}: لا يوجد نموذج يسمعها جيدًا بعد",
+        "weak_zero": "{{languages}}: لا يوجد نموذج يسمعها جيدًا بعد",
+        "weak_two": "{{languages}}: لا يوجد نموذج يسمعها جيدًا بعد",
+        "weak_few": "{{languages}}: لا يوجد نموذج يسمعها جيدًا بعد",
+        "weak_many": "{{languages}}: لا يوجد نموذج يسمعها جيدًا بعد"
       }
     },
     "download": {
@@ -170,7 +187,7 @@
     },
     "try": {
       "title": "جرّبه الآن!",
-      "subtitle": "Voicy في الزاوية ليرشدك خطوة بخطوة",
+      "subtitle": "يبقى Voicy في الزاوية ويرشدك خطوة بخطوة",
       "noteLabel": "ملاحظة",
       "placeholder": "ملاحظة جديدة",
       "hold": "اضغط مطوّلًا على <keys/> وتحدّث.",
@@ -179,12 +196,10 @@
       "tapAgain": "انقر على <keys/> مرة أخرى عندما تنتهي.",
       "watch": "راقب الملاحظة.",
       "changeKeys": "غيّر اختصارك، {{keys}}",
-      "doneHold": "كفّك! هذا هو الضغط المطوّل.",
+      "doneHold": "هذا هو الضغط المطوّل.",
       "doneHoldNext": "التالي، طريقة بلا استخدام اليدين.",
-      "doneTap": "هات كفّك! هذا هو النقر.",
+      "doneTap": "هذا هو النقر.",
       "doneTapNext": "الآن جرّب الضغط المطوّل أثناء حديثك.",
-      "giveFive": "أحسنت! هات كفّك",
-      "highFive": "كفّك",
       "slowLine": "استغرق {{name}} {{wait}} على هذا الكمبيوتر. <faster>جرّب نموذجًا أسرع</faster>",
       "nothingTyped": "همم، لم يُكتب شيء.",
       "nothingTypedSub": "انقر داخل الملاحظة أولًا، ثم أعد المحاولة.",
@@ -194,14 +209,14 @@
       "noWordsSub": "أعد المحاولة، وقل جملة كاملة.",
       "finish": "إنهاء",
       "skip": "تخطي",
-      "seconds": "{{value}} ث"
+      "seconds": "{{value}} ث",
+      "gotIt": "أصبحت تعرف كيف تستخدمه."
     },
     "done": {
       "title": "كل شيء جاهز",
       "subMac": "Voicy الآن في شريط القوائم. اضغط مطوّلًا أو انقر على <keys/> في أي تطبيق لتتحدث.",
       "subTray": "Voicy الآن في صينية النظام. اضغط مطوّلًا أو انقر على <keys/> في أي تطبيق لتتحدث.",
       "hint": "يمكنك تغيير هذه لاحقًا من الإعدادات",
-      "highFiveLabel": "كفّك",
       "atLogin": "تشغيل Voicy عند تسجيل الدخول",
       "finish": "تم",
       "panel": {
@@ -303,7 +318,11 @@
     "addAnother": "إضافة أخرى",
     "remove": "إزالة {{language}}",
     "alreadyAdded_one": "{{languages}} مُضافة بالفعل.",
-    "alreadyAdded_other": "{{languages}} مُضافة بالفعل."
+    "alreadyAdded_other": "{{languages}} مُضافة بالفعل.",
+    "alreadyAdded_zero": "{{languages}} مُضافة بالفعل.",
+    "alreadyAdded_two": "{{languages}} مُضافة بالفعل.",
+    "alreadyAdded_few": "{{languages}} مُضافة بالفعل.",
+    "alreadyAdded_many": "{{languages}} مُضافة بالفعل."
   },
   "modelSelector": {
     "custom": "مخصص",
@@ -328,7 +347,7 @@
       "title": "إعدادات {{model}}"
     },
     "general": {
-      "title": "عام",
+      "title": "الاختصارات",
       "shortcut": {
         "title": "اختصارات Voicy",
         "description": "إعداد اختصارات لوحة المفاتيح لبدء تسجيل التفريغ الصوتي",
@@ -338,8 +357,8 @@
         "pressKeys": "اضغط على المفاتيح...",
         "bindings": {
           "transcribe": {
-            "name": "اختصار التفريغ الصوتي",
-            "description": ".اختصار لوحة المفاتيح لتسجيل وتفريغ صوتك"
+            "name": "اضغط للتحدث",
+            "description": "اضغط مطوّلًا للإملاء وارفع إصبعك للصق. انقر مرة واحدة ليستمر التسجيل حتى تنقر مرة أخرى."
           },
           "cancel": {
             "name": "اختصار الإلغاء",
@@ -348,6 +367,18 @@
           "transcribe_with_post_process": {
             "name": "مفتاح المعالجة اللاحقة",
             "description": "اختياري: مفتاح اختصار مخصص يطبق دائماً المعالجة اللاحقة بالذكاء الاصطناعي على التفريغ الصوتي."
+          },
+          "hands_free": {
+            "name": "بدون استخدام اليدين",
+            "description": "يبدأ تسجيلًا يستمر بعد رفع إصبعك. اضغط مفتاح التحدث أو هذا المفتاح مرة أخرى للإيقاف."
+          },
+          "paste_last": {
+            "name": "لصق آخر نص مفرّغ",
+            "description": "يلصق أحدث نص مفرّغ مرة أخرى حيث يوجد المؤشر."
+          },
+          "command_mode": {
+            "name": "وضع الأوامر",
+            "description": "حدّد نصًا، واضغط هذا مطوّلًا، ثم قل ما تريد فعله به: «اجعله رسميًا»، «ترجمه إلى الهندية». وإن لم تحدّد شيئًا، يكتب Voicy ما تطلبه."
           }
         },
         "errors": {
@@ -402,6 +433,10 @@
       "untestedNote": "لم تُختبر مع Voicy. قد تكون أبطأ أو ترتكب أخطاء أكثر.",
       "untestedHidden_one": "نموذج آخر ({{count}}) غير مضبوط للإملاء. ابحث للعثور عليه.",
       "untestedHidden_other": "{{count}} من النماذج الأخرى غير مضبوطة للإملاء. ابحث للعثور على أحدها.",
+      "untestedHidden_zero": "{{count}} من النماذج الأخرى غير مضبوطة للإملاء. ابحث للعثور على أحدها.",
+      "untestedHidden_two": "{{count}} من النماذج الأخرى غير مضبوطة للإملاء. ابحث للعثور على أحدها.",
+      "untestedHidden_few": "{{count}} من النماذج الأخرى غير مضبوطة للإملاء. ابحث للعثور على أحدها.",
+      "untestedHidden_many": "{{count}} من النماذج الأخرى غير مضبوطة للإملاء. ابحث للعثور على أحدها.",
       "emptyYours": "لا توجد نماذج بعد. اختر واحدًا أدناه: يُنزَّل ثم يستخدمه Voicy.",
       "showMore": "عرض {{count}} أخرى",
       "showFewer": "عرض أقل",
@@ -716,7 +751,12 @@
       "showMore": "عرض المزيد",
       "showLess": "عرض أقل",
       "dropTitle": "أفلت الملف لنسخه",
-      "dropDescription": "سيظهر في السجل."
+      "dropDescription": "سيظهر في السجل.",
+      "voicyIntro": "كل ما أمليته، الأحدث أولًا.",
+      "showSpoken": "إظهار ما قلته",
+      "showEdited": "إظهار النص المحرَّر",
+      "listen": "استماع",
+      "hidePlayer": "إخفاء المشغّل"
     },
     "debug": {
       "title": "تصحيح الأخطاء",
@@ -742,7 +782,7 @@
       "updateChecks": {
         "label": "التحقق من وجود تحديثات",
         "description": "التحقق تلقائياً من وجود إصدارات جديدة من Voicy",
-        "lockedDescription": "معطّل بواسطة إعدادات النظام (HANDY_DISABLE_UPDATER)"
+        "lockedDescription": "معطّل بواسطة إعدادات النظام (VOICY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
         "title": "معاينة الجديد",
@@ -775,7 +815,12 @@
       },
       "soundTheme": {
         "label": "سمة الصوت",
-        "description": "اختر سمة صوت لتنبيهات بدء وتوقف التسجيل"
+        "description": "اختر سمة صوت لتنبيهات بدء وتوقف التسجيل",
+        "deck": "مسجّل الأشرطة",
+        "marimba": "ماريمبا",
+        "pop": "فرقعة",
+        "custom": "مخصص",
+        "play": "تشغيل الصوتين"
       },
       "wordCorrectionThreshold": {
         "title": "عتبة تصحيح الكلمات",
@@ -882,13 +927,8 @@
       },
       "sourceCode": {
         "title": "كود المصدر",
-        "description": "عرض كود المصدر والمساهمة",
+        "description": "كود Voicy وسجل إصداراته",
         "button": "عرض على GitHub"
-      },
-      "supportDevelopment": {
-        "title": "دعم التطوير",
-        "description": "ساعدنا في مواصلة بناء Voicy",
-        "button": "تبرع"
       },
       "acknowledgments": {
         "title": "شكر وتقدير",
@@ -897,7 +937,28 @@
           "description": "استنتاج عالي الأداء لنموذج التعرف التلقائي على الكلام Whisper من OpenAI",
           "details": ".يستخدم Voicy برنامج ggml لمعالجة سريعة ومحلية لتحويل الكلام إلى نص. شكراً للعمل الرائع الذي قام به Georgi Gerganov والمساهمون"
         }
+      },
+      "licences": {
+        "title": "التراخيص",
+        "description": "الأعمال مفتوحة المصدر التي بُني عليها Voicy، مع النص الكامل لكل ترخيص",
+        "button": "عرض التراخيص",
+        "search": "البحث في الحزم"
       }
+    },
+    "hindiScript": {
+      "title": "كتابة الهندية",
+      "description": "كيف يكتب Voicy الهندية التي تتحدثها. تستخدم الهنغليزية الحروف اللاتينية، كما يكتب معظم الناس الهندية في المحادثات.",
+      "options": {
+        "hinglish": "Hinglish",
+        "devanagari": "الديفاناغارية"
+      }
+    },
+    "page": {
+      "general": "عام",
+      "search": "البحث في الإعدادات",
+      "clearSearch": "مسح البحث",
+      "noResults": "لا توجد إعدادات مطابقة",
+      "noResultsHint": "جرّب كلمات أقل، أو اسم ما تريد تغييره."
     }
   },
   "footer": {
@@ -987,12 +1048,249 @@
   "secureInput": {
     "blockedWithCulprit_one": "قد يحظر {{name}} اختصارًا واحدًا",
     "blockedWithCulprit_other": "قد يحظر {{name}} {{count}} اختصارات",
+    "blockedWithCulprit_zero": "قد يحظر {{name}} {{count}} اختصارات",
+    "blockedWithCulprit_two": "قد يحظر {{name}} {{count}} اختصارات",
+    "blockedWithCulprit_few": "قد يحظر {{name}} {{count}} اختصارات",
+    "blockedWithCulprit_many": "قد يحظر {{name}} {{count}} اختصارات",
     "blockedNoCulprit_one": "يحظر macOS مؤقتًا اختصارًا واحدًا",
     "blockedNoCulprit_other": "يحظر macOS مؤقتًا {{count}} اختصارات",
+    "blockedNoCulprit_zero": "يحظر macOS مؤقتًا {{count}} اختصارات",
+    "blockedNoCulprit_two": "يحظر macOS مؤقتًا {{count}} اختصارات",
+    "blockedNoCulprit_few": "يحظر macOS مؤقتًا {{count}} اختصارات",
+    "blockedNoCulprit_many": "يحظر macOS مؤقتًا {{count}} اختصارات",
     "recorderBlockedWithCulprit": "قد يمنع {{name}} تغيير الاختصارات",
     "recorderBlockedNoCulprit": "يمنع macOS مؤقتًا تغيير الاختصارات",
     "learnMore": "كيفية الإصلاح",
     "recorderBlocked": "لا يمكن تسجيل الاختصارات الآن — يحجب Secure Input في macOS أحداث المفاتيح. عالج تحذير Secure Input أولاً.",
     "dismiss": "تجاهل"
+  },
+  "home": {
+    "greeting": {
+      "morning": "صباح الخير",
+      "afternoon": "طاب نهارك",
+      "evening": "مساء الخير",
+      "night": "ما زلت تعمل في هذا الوقت"
+    },
+    "subtitleBefore": "ضغط مطوّل",
+    "subtitleAfter": "في أي تطبيق ثم تحدّث.",
+    "stats": {
+      "words": "الكلمات هذا الأسبوع",
+      "dictations": "الإملاءات هذا الأسبوع",
+      "saved": "ما وفّرته مقارنة بالكتابة"
+    },
+    "minutes_one": "{{count}} د",
+    "minutes_other": "{{count}} د",
+    "minutes_zero": "{{count}} د",
+    "minutes_two": "{{count}} د",
+    "minutes_few": "{{count}} د",
+    "minutes_many": "{{count}} د",
+    "hours_one": "{{count}} س",
+    "hours_other": "{{count}} س",
+    "hours_zero": "{{count}} س",
+    "hours_two": "{{count}} س",
+    "hours_few": "{{count}} س",
+    "hours_many": "{{count}} س",
+    "keys": {
+      "pushToTalk": "اضغط للتحدث",
+      "handsFree": "بدون استخدام اليدين",
+      "pasteLast": "لصق آخر نص مفرّغ",
+      "cancel": "إلغاء",
+      "command": "وضع الأوامر"
+    },
+    "recent": "الأخيرة",
+    "justNow": "الآن",
+    "copy": "نسخ",
+    "empty": {
+      "title": "لم تُملِ شيئًا بعد",
+      "body": "ضع المؤشر في أي مكان، واضغط الاختصار مطوّلًا، ثم تحدّث. تظهر كلماتك حيث تكتب تمامًا."
+    },
+    "setup": {
+      "title": "يجري تجهيز Voicy",
+      "body": "يجري تنزيل {{model}}، نموذج الكلام الأنسب لهذا الحاسوب. يمكنك متابعة العمل.",
+      "size": "{{done}} من {{total}} م.ب"
+    },
+    "copied": "تم النسخ",
+    "focus": {
+      "holdToTalk": "اضغط مطوّلًا للتحدث",
+      "howItWorks": "تحدّث ثم ارفع إصبعك. تظهر كلماتك عند المؤشر.",
+      "last": "آخر إملاء",
+      "wrongPlace": "ذهب إلى المكان الخطأ؟ ألصقه مرة أخرى باستخدام",
+      "saved": "وفّرت نحو {{time}} من الكتابة هذا الأسبوع.",
+      "allShortcuts": "كل الاختصارات",
+      "hideShortcuts": "إخفاء الاختصارات"
+    },
+    "shortcuts": "الاختصارات"
+  },
+  "voicy": {
+    "style": {
+      "byApp": "التحرير حسب التطبيق",
+      "byAppFooter": "يعرف Voicy التطبيق الذي تكتب فيه ويحرّر بما يناسبه. وتبقى كلماتك الأصلية دائمًا في السجل.",
+      "categories": {
+        "personal": "الرسائل الشخصية",
+        "work": "رسائل العمل",
+        "email": "البريد الإلكتروني",
+        "other": "كل ما عدا ذلك",
+        "code": "محررات الأكواد والطرفيات"
+      },
+      "tones": {
+        "formal": "رسمي",
+        "casual": "غير رسمي",
+        "veryCasual": "غير رسمي جدًا"
+      },
+      "cleanup": "التنقيح",
+      "smartCleanup": "التنقيح بالذكاء الاصطناعي",
+      "smartCleanupHint": "نموذج محلي صغير يصلح ما لا يستطيعه التعرّف على الكلام: تصحيحك لنفسك («الساعة 5، لا، 6») والقوائم المنطوقة والاستطراد.",
+      "fillers": "إزالة التلعثم",
+      "fillersHint": "تصبح «في في» «في». ويبقى التكرار المقصود مثل «jaldi jaldi».",
+      "voiceCommands": "التنسيق بالصوت",
+      "voiceCommandsHint": "قل «new line» أو «new paragraph» أو «comma» أو «question mark». وبالهندية: «nayi line» و«naya para».",
+      "ai": {
+        "title": "ذكاء اصطناعي محلي",
+        "footer": "يعمل على حاسوبك عبر Ollama. لا يُرسل أي مما تقوله إلى أي مكان. ويحرّر النموذج الذاكرة بعد دقيقتين من الخمول.",
+        "engine": "Ollama",
+        "running_one": "يعمل، النماذج المثبّتة: {{count}}",
+        "running_other": "يعمل، النماذج المثبّتة: {{count}}",
+        "running_zero": "يعمل، النماذج المثبّتة: {{count}}",
+        "running_two": "يعمل، النماذج المثبّتة: {{count}}",
+        "running_few": "يعمل، النماذج المثبّتة: {{count}}",
+        "running_many": "يعمل، النماذج المثبّتة: {{count}}",
+        "notRunning": "لا يعمل. يحتاجه التنقيح الذكي ووضع الأوامر.",
+        "on": "جاهز",
+        "off": "إيقاف",
+        "cleanupModel": "نموذج التنقيح",
+        "cleanupModelHint": "الأفضل هنا نموذج صغير وسريع.",
+        "commandModel": "نموذج وضع الأوامر",
+        "commandModelHint": "الأكبر أفضل هنا؛ ولا يعمل إلا عندما تطلب.",
+        "auto": "تلقائي ({{model}})",
+        "autoNone": "تلقائي",
+        "suggest": "لتنقيح أسرع يترك مساحة لنموذج الكلام على معالج الرسومات، أضف نموذجًا صغيرًا:",
+        "install": "ثبّت Ollama من ollama.com، ثم أضف نموذجًا صغيرًا:"
+      },
+      "polish": "صقل كل إملاء",
+      "polishHint": "علامات ترقيم وأحرف كبيرة وقواعد أساسية صحيحة في كل ما تقوله، في أقل من ثانية بنموذج صغير.",
+      "recognition": "سماع صوتك",
+      "whisperBoost": "تقوية الهمس",
+      "whisperBoostHint": "يرفع الصوت الخافت ليصل الهمس أو الميكروفون البعيد بوضوح. ويبقى الكلام العادي كما هو.",
+      "voiceFocus": "التركيز على صوتي",
+      "voiceFocusHint": "يتعلّم Voicy صوتك من إملاءاتك الأولى، ثم يزيل أصوات من يتحدثون بالقرب منك. وإن تحدثتم معًا، يُبقي كل شيء ويتبع الصوت الأقرب.",
+      "voiceFocusRelearn": "إعادة تعلّم صوتي",
+      "voiceFocusReset": "تم النسيان. سيتعلّم Voicy صوتك من جديد من إملاءاتك القادمة.",
+      "contextNames": "استخدام الأسماء الظاهرة على الشاشة",
+      "contextNamesHint": "عندما تبدأ الكلام، يقرأ Voicy عنوان المحادثة أو النافذة والنص الذي ترد عليه ليكتب الأسماء بشكل صحيح. يقرأ في تلك اللحظة فقط ولا يخزّن شيئًا أبدًا.",
+      "grammar": "القواعد",
+      "grammarBest": "الأفضل",
+      "grammarFast": "الأسرع",
+      "grammarBestHint": "يستخدم نموذجًا محليًا أكبر يلتقط أخطاء أكثر قليلًا. يحتاج إلى بطاقة رسومات بذاكرة 11 غ.ب أو أكثر؛ وعلى البطاقات الأصغر يتقاسم الذاكرة مع التعرّف على الكلام فيبطئ كل شيء.",
+      "grammarFastHint": "شبه فوري. تُصلح القواعد المدمجة أولًا الأخطاء الشائعة في الإنجليزية (الأزمنة والمطابقة و«since three years» و«I am agree»)، ثم يصقل نموذج محلي صغير الباقي.",
+      "format": {
+        "title": "التنسيق",
+        "smart": "التنسيق الذكي",
+        "smartHint": "يرتّب نموذج Voicy الخاص ما تقوله: فقرات، وقوائم مرقّمة حين تقول «أولًا… ثانيًا…»، ورسائل بريد بتحية وخاتمة.",
+        "layout": "التخطيط",
+        "standard": "قياسي",
+        "scannable": "سهل التصفّح",
+        "standardHint": "فقرات كما تنطقها، مع قوائم عندما تعدّد أشياء.",
+        "scannableHint": "فقرات قصيرة لكل منها فكرة واحدة، ونقاط كلما ذكرت ثلاثة أشياء أو أكثر. أسهل للقراءة السريعة.",
+        "missing": "نموذج التنسيق الخاص بـ Voicy غير مثبّت بعد، لذا يُستخدم نموذج التنقيح العام. ويُجهَّز تلقائيًا عندما يعمل Ollama."
+      },
+      "focus": {
+        "title": "وضع التركيز",
+        "mode": "وضع التركيز",
+        "modeHint": "نسخة أهدأ من Voicy مصمّمة مع مراعاة ADHD: شيء واحد في كل مرة، ولا شيء يتحرك من تلقاء نفسه، ولا نوافذ منبثقة، وإملاءات سهلة التصفّح.",
+        "calmMotion": "حركة هادئة",
+        "calmMotionHint": "تظهر العناصر تدريجيًا بدل الانزلاق، وكل حركة قصيرة.",
+        "shortSettings": "إعدادات أقل",
+        "shortSettingsHint": "يعرض فقط الإعدادات التي يغيّرها الناس عادة. والباقي ضمن «إعدادات أكثر».",
+        "footer": "يمكن إيقاف كل جزء على حدة. ولا يضيف وضع التركيز أبدًا سلاسل إنجاز أو شارات أو تذكيرات.",
+        "use": "استخدام وضع التركيز"
+      },
+      "editing": "التحرير",
+      "tone": "النبرة",
+      "levels": {
+        "title": "مستويات التحرير",
+        "none": "بلا",
+        "light": "خفيف",
+        "medium": "متوسط",
+        "high": "عالٍ",
+        "noneHint": "يكتب ما قلته.",
+        "lightHint": "يصلح كلمات الحشو والقواعد والترقيم وزلّات اللسان. وتتحول التعدادات إلى قوائم.",
+        "mediumHint": "ويحذف التكرار أيضًا ويُحكم الجمل الركيكة.",
+        "highHint": "ويعيد الكتابة أيضًا في نص قصير ومصقول. تُفحص الأسماء والأرقام والتواريخ وكل «ليس» و«ربما»؛ وإن غاب شيء، يستخدم Voicy المستوى الخفيف.",
+        "said": "أنت تقول",
+        "types": "Voicy يكتب",
+        "noneExample": "um so I think we should we should probably move the demo to Thursday no wait Friday because the client the client is travelling on Thursday",
+        "lightExample": "So I think we should probably move the demo to Friday because the client is travelling on Thursday.",
+        "mediumExample": "I think we should probably move the demo to Friday, because the client is travelling on Thursday.",
+        "highExample": "We should probably move the demo to Friday, as the client is travelling on Thursday."
+      }
+    },
+    "dictionary": {
+      "title": "القاموس",
+      "intro": "علّم Voicy كلماتك. وهو يتعلّم وحده أيضًا: صحّح كلمة بعد أن يكتبها، وسيكتبها صحيحة في المرة القادمة.",
+      "tabs": {
+        "replacements": "التصحيحات",
+        "words": "الكلمات",
+        "snippets": "النصوص الجاهزة"
+      },
+      "add": "إضافة",
+      "remove": "إزالة",
+      "addSnippet": "إضافة نص جاهز",
+      "wordPlaceholder": "اسم أو علامة تجارية أو مصطلح، مثل Deepak",
+      "wordsFooter": "تساعد الكلمات هنا نموذج الكلام على سماع الأسماء والمصطلحات بشكل صحيح من البداية.",
+      "wordsEmptyTitle": "لا توجد كلمات بعد",
+      "wordsEmptyBody": "أضف الأسماء والمنتجات والمصطلحات التي تستخدمها كثيرًا.",
+      "heardPlaceholder": "عندما يسمع Voicy",
+      "writtenPlaceholder": "يكتبها",
+      "replacementsFooter": "تُفعَّل التصحيحات المتعلَّمة بعد أن تجري التصحيح نفسه مرتين. أما الأسماء فتُفعَّل فورًا.",
+      "replacementsEmptyTitle": "لا شيء لتصحيحه بعد",
+      "replacementsEmptyBody": "عندما تصحّح كلمة بعد الإملاء، يلاحظ Voicy ذلك ويعرضها هنا.",
+      "learned": "تم تعلّمها",
+      "waiting": "بانتظار التكرار",
+      "yours": "أضفتها أنت",
+      "triggerPlaceholder": "عندما أقول…  مثل «عنواني»",
+      "expansionPlaceholder": "اكتب هذا بدلًا منه",
+      "snippetsFooter": "قل العبارة في أي موضع من الإملاء، فيكتب Voicy النص الكامل.",
+      "snippetsEmptyTitle": "لا توجد نصوص جاهزة بعد",
+      "snippetsEmptyBody": "احفظ العناوين والروابط والتوقيعات والردود التي تكتبها مرارًا."
+    },
+    "learning": {
+      "intro": "يتحسّن Voicy كلما استخدمته أكثر. كل تصحيح تجريه بعد كتابته درس يُحفظ على هذا الحاسوب.",
+      "stats": {
+        "learned": "الكلمات المتعلَّمة",
+        "corrections": "التصحيحات الملحوظة",
+        "apps": "التطبيقات بأسلوبك"
+      },
+      "how": "ما يتعلّمه Voicy",
+      "fromCorrections": "التعلّم من تصحيحاتي",
+      "fromCorrectionsHint": "بعد الكتابة، يعيد Voicy قراءة الحقل الذي كتب فيه فقط، لمدة 40 ثانية كحد أقصى، ويسجّل الكلمات التي تصحّحها. ولا تُقرأ حقول كلمات المرور أبدًا.",
+      "habits": "ملاءمة الأسلوب لكل تطبيق",
+      "habitsHint": "إن كنت تحذف النقطة الأخيرة في واتساب دائمًا، يتوقف Voicy عن إضافتها هناك.",
+      "usage": "نسختك من Voicy",
+      "usageFooter": "يعمل التنقيح الذكي عند الحاجة فقط، فيبقى Voicy سريعًا وخفيفًا.",
+      "dictations": "الإملاءات",
+      "words": "الكلمات المكتوبة",
+      "aiShare": "احتاجت إلى تنقيح ذكي",
+      "pending": "تصحيحات بانتظار التكرار",
+      "reset": "إعادة ضبط ما تعلّمه Voicy",
+      "resetHint": "ينسى التصحيحات المتعلَّمة وتعديلاتك وعادات التطبيقات. وتبقى الكلمات والنصوص الجاهزة التي أضفتها.",
+      "resetButton": "إعادة الضبط…",
+      "keep": "إلغاء",
+      "confirmReset": "إعادة ضبط التعلّم",
+      "privacy": "كل هذا موجود في voicy.db داخل مجلد بيانات Voicy. لا يُرفع أي شيء."
+    },
+    "notes": {
+      "intro": "مسودة للتفكير بصوت عالٍ. أملِ هنا، ثم انسخ النص إلى حيث تحتاجه.",
+      "placeholder": "اضغط الاختصار مطوّلًا وابدأ الكلام…",
+      "words_one": "الكلمات: {{count}}",
+      "words_other": "الكلمات: {{count}}",
+      "words_zero": "الكلمات: {{count}}",
+      "words_two": "الكلمات: {{count}}",
+      "words_few": "الكلمات: {{count}}",
+      "words_many": "الكلمات: {{count}}",
+      "copy": "نسخ",
+      "clear": "مسح",
+      "undo": "التراجع عن المسح"
+    },
+    "learnedToast": "تم تعلّم «{{word}}»"
   }
 }

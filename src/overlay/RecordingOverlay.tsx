@@ -27,9 +27,11 @@ type OverlayState =
 const isNoticeState = (state: OverlayState) =>
   state === "notice" || state === "live_notice";
 
-// Number of reactive bars in the waveform (the simple, smoothed style shared by
-// every overlay form). Mic levels arrive as 16 FFT buckets; we take the first N.
-const WAVE_BARS = 9;
+// Columns in the spectrum meter. Mic levels arrive as 16 FFT buckets, low to
+// high; the first 12 hold nearly all of a voice.
+const COLUMNS = 12;
+// Lamps in each column.
+const LAMPS = 5;
 
 // Only call out a model load in the Live preview once it has run this long.
 // Warm loads finish in well under this (~0.2s on Apple Silicon, ~1.5s on a
@@ -40,8 +42,34 @@ const SLOW_MODEL_LOAD_MS = 2000;
 // Matches the delay in `hide_recording_overlay`, so a notice can fade out.
 const OVERLAY_FADE_MS = 300;
 
-// 13px padding on each side, the 16px badge and its 7px gap.
-const NOTICE_PILL_CHROME = 49;
+// 13px padding and a 1px border on each side, the 16px badge, its 7px gap.
+const NOTICE_PILL_CHROME = 51;
+
+/** A tape reel, turning while Voicy works. */
+const ReelIcon: React.FC = () => (
+  <svg viewBox="0 0 20 20" className="sreel" aria-hidden="true">
+    <circle
+      cx="10"
+      cy="10"
+      r="8.6"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+    />
+    {[0, 120, 240].map((a) => (
+      <rect
+        key={a}
+        x="8.9"
+        y="3.6"
+        width="2.2"
+        height="4.4"
+        rx="0.6"
+        fill="currentColor"
+        transform={`rotate(${a} 10 10)`}
+      />
+    ))}
+  </svg>
+);
 
 const RecordingOverlay: React.FC = () => {
   const { t } = useTranslation();
@@ -62,7 +90,7 @@ const RecordingOverlay: React.FC = () => {
   // Latched per Live session: once the loading notice has opened the panel, keep
   // it open after the load so it doesn't collapse and reopen when text arrives.
   const [loadNoticeShown, setLoadNoticeShown] = useState(false);
-  const [levels, setLevels] = useState<number[]>(Array(WAVE_BARS).fill(0));
+  const [levels, setLevels] = useState<number[]>(Array(COLUMNS).fill(0));
   const [streamText, setStreamText] = useState<StreamTextEvent>({
     committed: "",
     tentative: "",
@@ -82,7 +110,7 @@ const RecordingOverlay: React.FC = () => {
   const [notice, setNotice] = useState<Notice | null>(null);
   // Hands-free: the recording outlives the key, so offer a stop button.
   const [locked, setLocked] = useState(false);
-  // Command Mode: the recording is an instruction; the pill turns ember.
+  // Command Mode: the recording is an instruction; the pill's edge turns orange.
   const [commandMode, setCommandMode] = useState(false);
   // Focus mode (and hands-free) show how long you've been talking: time is
   // easy to lose track of (docs/ADHD-DESIGN.md).
@@ -116,7 +144,7 @@ const RecordingOverlay: React.FC = () => {
         if (overlayState === "recording" || overlayState === "streaming") {
           setCaptureReady(false);
           smoothedLevelsRef.current = Array(16).fill(0);
-          setLevels(Array(WAVE_BARS).fill(0));
+          setLevels(Array(COLUMNS).fill(0));
           setStreamText({ committed: "", tentative: "" });
         }
 
@@ -163,14 +191,15 @@ const RecordingOverlay: React.FC = () => {
 
       const unlistenLevel = await listen<number[]>("mic-level", (event) => {
         const newLevels = event.payload as number[];
-        // Exponential smoothing across the 16 buckets, then take the first N
-        // bars for the shared waveform.
+        // A meter's ballistics: up at once, down slowly.
         const smoothed = smoothedLevelsRef.current.map((prev, i) => {
           const target = newLevels[i] || 0;
-          return prev * 0.7 + target * 0.3;
+          return target > prev
+            ? prev * 0.35 + target * 0.65
+            : prev * 0.8 + target * 0.2;
         });
         smoothedLevelsRef.current = smoothed;
-        setLevels(smoothed.slice(0, WAVE_BARS));
+        setLevels(smoothed.slice(0, COLUMNS));
       });
 
       const unlistenPhaseState = await events.recordingStateEvent.listen(
@@ -286,13 +315,18 @@ const RecordingOverlay: React.FC = () => {
     ? t(noticeDisplay(shownNotice.code).title)
     : "";
 
-  // CSS can't animate to an intrinsic width, so a notice pill gets a measured one.
+  // CSS can't animate to an intrinsic width, so a notice pill gets a measured
+  // one, taken again once its font is in.
   useLayoutEffect(() => {
-    const probe = noticeProbeRef.current;
-    if (!probe) return;
-    setNoticeWidth(
-      Math.ceil(probe.getBoundingClientRect().width) + NOTICE_PILL_CHROME,
-    );
+    const measure = () => {
+      const probe = noticeProbeRef.current;
+      if (!probe) return;
+      setNoticeWidth(
+        Math.ceil(probe.getBoundingClientRect().width) + NOTICE_PILL_CHROME,
+      );
+    };
+    measure();
+    void document.fonts?.ready.then(measure);
   }, [noticeTitle, isVisible]);
 
   if (!isVisible && !shownNotice) return null;
@@ -317,9 +351,15 @@ const RecordingOverlay: React.FC = () => {
       {levels.map((v, i) => (
         <i
           key={i}
-          style={{
-            height: `${Math.max(3, Math.min(18, 3 + Math.pow(v, 0.7) * 15))}px`,
-          }}
+          style={
+            {
+              "--i": i,
+              "--lamps": Math.min(
+                LAMPS,
+                Math.round(Math.pow(v, 0.7) * LAMPS + 0.2),
+              ),
+            } as React.CSSProperties
+          }
         />
       ))}
     </div>
@@ -377,12 +417,12 @@ const RecordingOverlay: React.FC = () => {
     </div>
   );
 
-  // spinner (left) | label (center) | cancel (right) — same 3-zone grid as the
+  // reel (left) | label (center) | cancel (right) — same 3-zone grid as the
   // listening row, so the label is centered.
   const workingRow = (label: string, showCancel: boolean) => (
     <div className="sbase">
       <div className="sbase-l">
-        <span className="sspinner" />
+        <ReelIcon />
       </div>
       <span className="swork-label">{label}</span>
       <div className="sbase-r">{showCancel && cancelBtn}</div>

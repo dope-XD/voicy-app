@@ -11,8 +11,9 @@ interface KeycapsProps {
   /** The binding to draw, e.g. "option+space". */
   binding: string;
   osType: OSType;
-  /** sm: standalone; screen: Demo's drawn screen; line: inline in body text. */
-  size?: "sm" | "screen" | "line";
+  /** xs: in a list; sm: standalone; lg: the one to press; screen: Demo's
+   *  drawn screen; line: inline in body text. */
+  size?: "xs" | "sm" | "lg" | "screen" | "line";
   /** Draw every key as held down. */
   pressed?: boolean;
   /** A combination still being captured: dashed, no drop. */
@@ -23,9 +24,11 @@ interface KeycapsProps {
 }
 
 const SIZES = {
-  sm: "h-[30px] min-w-[30px] px-[9px] rounded-[7px] text-small",
-  screen: "h-[24px] min-w-[24px] px-[7px] rounded-[6px] text-[11px]",
-  line: "h-[25px] min-w-[25px] px-[7px] rounded-[6px] text-[13px]",
+  xs: "h-[21px] min-w-[21px] px-[6px] rounded-chip text-[11.5px]",
+  lg: "h-[40px] min-w-[40px] px-[13px] rounded-control text-[15px]",
+  sm: "h-[30px] min-w-[30px] px-[9px] rounded-control text-small",
+  screen: "h-[24px] min-w-[24px] px-[7px] rounded-chip text-[11px]",
+  line: "h-[25px] min-w-[25px] px-[7px] rounded-chip text-[13px]",
 };
 
 /** A shortcut binding drawn as physical keycaps. */
@@ -39,21 +42,20 @@ export const Keycaps: React.FC<KeycapsProps> = ({
   className = "",
 }) => {
   const labels = keycapLabels(binding, osType);
-  // Crisp physical keys: white cap, hairline edge, a 2px base that the key
-  // sinks into when pressed.
+  // Physical keys: a raised cap on a darker lower edge that it sinks onto.
   const state = pressed
-    ? "translate-y-[2px] shadow-[0_0_0_var(--color-line)] bg-text text-background border-text"
+    ? "translate-y-[2px] bg-control text-control-ink shadow-[var(--shadow-key-down)]"
     : partial
-      ? "translate-y-[2px] shadow-none border-dashed bg-surface text-ink-2 border-line-strong"
-      : `shadow-[0_2px_0_0_var(--color-line-strong)] bg-surface text-text border-line ${
+      ? "translate-y-[2px] border border-dashed border-line-strong text-ink-2"
+      : `bg-key text-text shadow-[var(--shadow-key)] ${
           lift
-            ? "group-hover/keycaps:-translate-y-[1px] group-hover/keycaps:shadow-[0_3px_0_0_var(--color-line-strong)] group-focus-visible/keycaps:-translate-y-[1px] group-focus-visible/keycaps:shadow-[0_3px_0_0_var(--color-line-strong)]"
+            ? "group-hover/keycaps:-translate-y-px group-focus-visible/keycaps:-translate-y-px"
             : ""
         }`;
 
   return (
     <span
-      className={`inline-flex items-center gap-[4px] align-middle ${className}`}
+      className={`inline-flex items-center gap-[7px] align-middle ${className}`}
       role="img"
       aria-label={keycapLabel(binding, osType)}
     >
@@ -61,7 +63,7 @@ export const Keycaps: React.FC<KeycapsProps> = ({
         <span
           key={i}
           aria-hidden="true"
-          className={`relative inline-flex items-center justify-center border font-ui font-medium leading-none select-none transition-[transform,box-shadow,background-color,color] duration-[90ms] ease-out ${SIZES[size]} ${state}`}
+          className={`relative inline-flex items-center justify-center font-ui font-medium leading-none select-none transition-[transform,box-shadow] duration-[60ms] ease-linear ${SIZES[size]} ${state}`}
         >
           {label}
         </span>
@@ -71,8 +73,8 @@ export const Keycaps: React.FC<KeycapsProps> = ({
 };
 
 const SLOT_SIZES = {
-  sm: "h-[30px] min-w-[88px] px-[9px] rounded-[7px] text-small",
-  line: "h-[25px] min-w-[64px] px-[8px] rounded-[6px] text-[13px]",
+  sm: "h-[30px] min-w-[88px] px-[9px] rounded-control text-small",
+  line: "h-[25px] min-w-[64px] px-[8px] rounded-chip text-[13px]",
 };
 
 /** Placeholder key shown while a shortcut is being captured. */
@@ -82,7 +84,7 @@ export const KeySlot: React.FC<
   <span
     aria-hidden={children ? undefined : true}
     {...rest}
-    className={`inline-flex translate-y-[3px] items-center justify-center whitespace-nowrap border border-dashed border-plum-pick font-display font-semibold leading-none text-ink-2 animate-key-slot motion-reduce:animate-none ${SLOT_SIZES[size]} ${className}`}
+    className={`inline-flex translate-y-[3px] items-center justify-center whitespace-nowrap border border-dashed border-text font-display font-semibold leading-none text-ink-2 animate-key-slot motion-reduce:animate-none ${SLOT_SIZES[size]} ${className}`}
   >
     {children}
   </span>

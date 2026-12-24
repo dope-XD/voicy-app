@@ -7,22 +7,17 @@ import { useSettings } from "@/hooks/useSettings";
 import { Input } from "../ui/Input";
 import { Textarea } from "../ui/Textarea";
 import { Button } from "../ui/Button";
+import { IconButton } from "../ui/IconButton";
 import { Empty, Group, Segmented, Tag } from "./ui";
 
 type Tab = "words" | "replacements" | "snippets";
 
-const RemoveButton: React.FC<{ label: string; onClick: () => void }> = ({
-  label,
-  onClick,
-}) => (
-  <button
-    type="button"
-    onClick={onClick}
-    aria-label={label}
-    className="size-7 shrink-0 inline-flex items-center justify-center rounded-[7px] text-ink-3 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:bg-wash hover:text-text transition-[opacity,color,background-color] cursor-pointer"
-  >
-    <X size={14} strokeWidth={2} />
-  </button>
+const RemoveButton: React.FC<{ label: string; onClick: () => void }> = (
+  props,
+) => (
+  <IconButton {...props}>
+    <X size={15} strokeWidth={1.75} />
+  </IconButton>
 );
 
 const Words: React.FC = () => {
@@ -67,7 +62,7 @@ const Words: React.FC = () => {
           {words.map((w) => (
             <span
               key={w}
-              className="group inline-flex items-center gap-1 h-[26px] rounded-full bg-background pl-[11px] pr-[3px] text-[12px] text-text"
+              className="inline-flex h-[28px] items-center gap-1 rounded-chip border border-line-strong ps-[10px] pe-[3px] text-[13px] text-text"
             >
               {w}
               <button
@@ -79,7 +74,7 @@ const Words: React.FC = () => {
                     words.filter((x) => x !== w),
                   )
                 }
-                className="size-5 inline-flex items-center justify-center rounded-full text-ink-3 hover:bg-wash hover:text-text cursor-pointer"
+                className="size-5 inline-flex items-center justify-center rounded-chip text-ink-2 hover:bg-line hover:text-text cursor-pointer"
               >
                 <X size={11} strokeWidth={2.2} />
               </button>
@@ -157,19 +152,19 @@ const Replacements: React.FC = () => {
         items.map((r) => (
           <div
             key={r.id}
-            className={`group flex items-center gap-3 px-4 min-h-[44px] ${r.active ? "" : "opacity-60"}`}
+            className="flex min-h-[46px] items-center gap-3 pe-2 ps-4"
           >
-            <span className="min-w-0 flex-1 truncate text-[13px] text-ink-2 line-through decoration-ink-3/60">
+            <span className="min-w-0 flex-1 truncate text-[13.5px] text-ink-2">
               {r.heard}
             </span>
             <ArrowRight size={13} className="shrink-0 text-ink-3" />
-            <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-text">
+            <span className="min-w-0 flex-1 truncate text-[13.5px] font-medium text-text">
               {r.written}
             </span>
-            <span className="shrink-0 w-[118px] flex justify-end">
+            <span className="shrink-0 w-[132px] flex justify-end">
               {r.source === "learned" ? (
                 r.active ? (
-                  <Tag tone="accent">{t("voicy.dictionary.learned")}</Tag>
+                  <Tag>{t("voicy.dictionary.learned")}</Tag>
                 ) : (
                   <Tag tone="muted">{t("voicy.dictionary.waiting")}</Tag>
                 )
@@ -250,12 +245,12 @@ const Snippets: React.FC = () => {
         />
       ) : (
         items.map((s) => (
-          <div key={s.id} className="group flex items-start gap-3 px-4 py-3">
+          <div key={s.id} className="flex items-start gap-3 py-3 pe-2 ps-4">
             <div className="min-w-0 flex-1">
-              <div className="text-[13px] font-medium text-text">
+              <div className="text-[13.5px] font-medium text-text">
                 “{s.trigger}”
               </div>
-              <div className="mt-[2px] text-[12px] leading-[18px] text-ink-2 whitespace-pre-wrap line-clamp-3">
+              <div className="mt-[2px] text-[13px] leading-[19px] text-ink-2 whitespace-pre-wrap line-clamp-3">
                 {s.expansion}
               </div>
             </div>
@@ -278,7 +273,7 @@ export const DictionaryPage: React.FC = () => {
   const [tab, setTab] = useState<Tab>("replacements");
   return (
     <div className="w-full max-w-3xl flex flex-col gap-5">
-      <p className="-mt-2 text-[13px] leading-5 text-ink-2">
+      <p className="-mt-3 text-[13.5px] leading-5 text-ink-2">
         {t("voicy.dictionary.intro")}
       </p>
       <div className="self-start">

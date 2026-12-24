@@ -89,6 +89,21 @@ function loadTranslationFile(lang: string): TranslationData | null {
   }
 }
 
+/**
+ * Every plural form the language has, for each text English counts
+ * ("words_other"). Russian needs "words_few" and "words_many"; without them
+ * the app shows English for 3 or 5 words.
+ */
+function pluralKeyPaths(lang: string, reference: string[][]): string[][] {
+  const forms = new Intl.PluralRules(lang).resolvedOptions().pluralCategories;
+  return reference
+    .filter((keyPath) => keyPath[keyPath.length - 1].endsWith("_other"))
+    .flatMap((keyPath) => {
+      const base = keyPath[keyPath.length - 1].slice(0, -"_other".length);
+      return forms.map((form) => [...keyPath.slice(0, -1), `${base}_${form}`]);
+    });
+}
+
 function validateTranslations(): void {
   console.log(colorize("\n🌍 Translation Consistency Check\n", "blue"));
 
@@ -122,14 +137,17 @@ function validateTranslations(): void {
     }
 
     // Find missing keys
-    const missing = referenceKeyPaths.filter(
+    const plurals = pluralKeyPaths(lang, referenceKeyPaths);
+    const isPlural = new Set(plurals.map((keyPath) => keyPath.join(".")));
+    const missing = [...referenceKeyPaths, ...plurals].filter(
       (keyPath) => !hasKeyPath(langData, keyPath),
     );
 
     // Find extra keys (keys in language but not in reference)
     const langKeyPaths = getAllKeyPaths(langData);
     const extra = langKeyPaths.filter(
-      (keyPath) => !hasKeyPath(referenceData, keyPath),
+      (keyPath) =>
+        !hasKeyPath(referenceData, keyPath) && !isPlural.has(keyPath.join(".")),
     );
 
     results[lang] = {

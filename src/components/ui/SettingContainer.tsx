@@ -14,6 +14,7 @@ interface SettingContainerProps {
   grow?: boolean;
 }
 
+/** One setting: its name on the left, its control on the right (or below). */
 export const SettingContainer: React.FC<SettingContainerProps> = ({
   title,
   description,
@@ -25,97 +26,55 @@ export const SettingContainer: React.FC<SettingContainerProps> = ({
   tooltipPosition = "top",
   grow = false,
 }) => {
-  const info = (
-    <InfoTooltip
-      text={description}
-      placement={tooltipPosition === "bottom" ? "below" : "above"}
-    />
+  const stacked = layout === "stacked";
+  const dim = disabled ? "opacity-70" : "";
+  const name = (
+    <h3 className={`text-[13.5px] font-medium leading-5 text-text ${dim}`}>
+      {title}
+    </h3>
   );
 
-  const containerClasses = grouped
-    ? "px-4 py-[10px]"
-    : "px-4 py-[10px] rounded-[12px] bg-surface shadow-[var(--shadow-card)]";
-
-  if (layout === "stacked") {
-    if (descriptionMode === "tooltip") {
-      return (
-        <div className={containerClasses}>
-          <div className="flex items-center gap-2 mb-2">
-            <h3
-              className={`text-[13px] font-normal text-text ${disabled ? "opacity-50" : ""}`}
-            >
-              {title}
-            </h3>
-            {info}
-          </div>
-          <div className="w-full">{children}</div>
-        </div>
-      );
-    }
-
-    return (
-      <div className={containerClasses}>
-        <div className="mb-2">
-          <h3
-            className={`text-[13px] font-normal text-text ${disabled ? "opacity-50" : ""}`}
-          >
-            {title}
-          </h3>
-          <p
-            className={`text-[12px] leading-[18px] text-ink-2 ${disabled ? "opacity-50" : ""}`}
-          >
-            {description}
-          </p>
-        </div>
-        <div className="w-full">{children}</div>
+  const heading =
+    descriptionMode === "tooltip" ? (
+      <div className="flex items-center gap-[7px]">
+        {name}
+        <InfoTooltip
+          text={description}
+          placement={tooltipPosition === "bottom" ? "below" : "above"}
+        />
       </div>
-    );
-  }
-
-  // Horizontal layout (default)
-  const horizontalContainerClasses = `${
-    grouped
-      ? "flex items-center justify-between min-h-[46px] px-4 py-[7px]"
-      : "flex items-center justify-between min-h-[46px] px-4 py-[7px] rounded-[12px] bg-surface shadow-[var(--shadow-card)]"
-  }${grow ? " gap-4" : ""}`;
-  const titleClasses = grow ? "max-w-2/3 shrink-0" : "max-w-2/3";
-  const controlClasses = grow
-    ? "relative flex min-w-0 flex-1 justify-end"
-    : "relative";
-
-  if (descriptionMode === "tooltip") {
-    return (
-      <div className={horizontalContainerClasses}>
-        <div className={titleClasses}>
-          <div className="flex items-center gap-2">
-            <h3
-              className={`text-[13px] font-normal text-text ${disabled ? "opacity-50" : ""}`}
-            >
-              {title}
-            </h3>
-            {info}
-          </div>
-        </div>
-        <div className={controlClasses}>{children}</div>
-      </div>
-    );
-  }
-
-  return (
-    <div className={horizontalContainerClasses}>
-      <div className={titleClasses}>
-        <h3
-          className={`text-[13px] font-normal text-text ${disabled ? "opacity-50" : ""}`}
-        >
-          {title}
-        </h3>
-        <p
-          className={`text-[12px] leading-[18px] text-ink-2 ${disabled ? "opacity-50" : ""}`}
-        >
+    ) : (
+      <>
+        {name}
+        <p className={`text-[12.5px] leading-[18px] text-ink-2 ${dim}`}>
           {description}
         </p>
+      </>
+    );
+
+  return (
+    <div
+      data-setting={title}
+      className={`px-4 ${
+        stacked
+          ? "py-3"
+          : "flex min-h-[50px] items-center justify-between gap-4 py-[9px]"
+      } ${grouped ? "" : "rounded-panel bg-surface shadow-[var(--shadow-panel)]"}`}
+    >
+      <div className={stacked ? "mb-2" : `max-w-2/3 ${grow ? "shrink-0" : ""}`}>
+        {heading}
       </div>
-      <div className={controlClasses}>{children}</div>
+      <div
+        className={
+          stacked
+            ? "w-full"
+            : grow
+              ? "relative flex min-w-0 flex-1 justify-end"
+              : "relative"
+        }
+      >
+        {children}
+      </div>
     </div>
   );
 };

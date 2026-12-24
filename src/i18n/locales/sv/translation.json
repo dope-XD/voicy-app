@@ -10,16 +10,29 @@
     "secureInputWarning": "⚠ Kortkommandon blockeras av Secure Input",
     "language": "Språk",
     "autoLanguage": "Automatiskt",
-    "otherLanguages": "Andra språk"
+    "otherLanguages": "Andra språk",
+    "updated": "Voicy har uppdaterats",
+    "updatedBody": "Du har nu version {version}."
   },
   "sidebar": {
-    "general": "Allmänt",
+    "general": "Inställningar",
     "models": "Modeller",
     "advanced": "Avancerat",
     "postProcessing": "Efterbearbetning",
     "history": "Historik",
     "debug": "Felsökning",
-    "about": "Om"
+    "about": "Om",
+    "home": "Hem",
+    "navigation": "Navigering",
+    "holdToTalk": "Håll ned för att diktera var som helst",
+    "notes": "Anteckningar",
+    "dictionary": "Ordlista",
+    "style": "Stil",
+    "learning": "Inlärning",
+    "focusMode": "Fokusläge",
+    "focusModeHint": "Lugnare, ADHD-vänligt",
+    "moreSettings": "Fler inställningar",
+    "fewerSettings": "Färre inställningar"
   },
   "onboarding": {
     "customModelDescription": "Stöds inte officiellt",
@@ -96,7 +109,7 @@
       "title": "Tala i stället för att skriva, i vilken app som helst",
       "subtitle": "Välj språken du kommer att diktera på",
       "languagesLabel": "Språk",
-      "noMatch": "Inget språk matchar ”{{query}}”. Handys modeller täcker cirka 100 språk, fler finns i inställningarna.",
+      "noMatch": "Inget språk matchar ”{{query}}”. Voicys modeller täcker cirka 100 språk, fler finns i inställningarna.",
       "appLanguage": "Appspråk",
       "menusIn": "Menyer på <b>{{language}}</b>",
       "chinese": {
@@ -170,7 +183,7 @@
     },
     "try": {
       "title": "Testa nu!",
-      "subtitle": "Voicy finns i hörnet och guidar dig",
+      "subtitle": "Voicy sitter i hörnet och visar dig steg för steg",
       "noteLabel": "Anteckning",
       "placeholder": "Ny anteckning",
       "hold": "Håll in <keys/> och tala.",
@@ -179,12 +192,10 @@
       "tapAgain": "Tryck på <keys/> igen när du är klar.",
       "watch": "Titta på anteckningen.",
       "changeKeys": "Ändra din genväg, {{keys}}",
-      "doneHold": "Femman! Så fungerar det att hålla in.",
+      "doneHold": "Så är det att hålla ned.",
       "doneHoldNext": "Nu till det handsfree-sättet.",
-      "doneTap": "Klappa till! Så fungerar det att trycka.",
+      "doneTap": "Så är det att trycka.",
       "doneTapNext": "Prova nu att hålla in dem medan du talar.",
-      "giveFive": "Du klarade det! Ge mig en femma",
-      "highFive": "Femman",
       "slowLine": "{{name}} tog {{wait}} på den här datorn. <faster>Prova en snabbare modell</faster>",
       "nothingTyped": "Hmm, ingenting dök upp.",
       "nothingTypedSub": "Klicka i anteckningen först och försök sedan igen.",
@@ -194,14 +205,14 @@
       "noWordsSub": "Försök igen och säg en hel mening.",
       "finish": "Slutför",
       "skip": "Hoppa över",
-      "seconds": "{{value}} s"
+      "seconds": "{{value}} s",
+      "gotIt": "Nu kan du det."
     },
     "done": {
       "title": "Nu är allt klart",
       "subMac": "Voicy finns nu i menyraden. Håll in eller tryck på <keys/> i valfri app för att tala.",
       "subTray": "Voicy finns nu i systemfältet. Håll in eller tryck på <keys/> i valfri app för att tala.",
       "hint": "Du kan ändra detta senare i Inställningar",
-      "highFiveLabel": "Femman",
       "atLogin": "Starta Voicy när jag loggar in",
       "finish": "Klar",
       "panel": {
@@ -328,7 +339,7 @@
       "title": "{{model}}-inställningar"
     },
     "general": {
-      "title": "Allmänt",
+      "title": "Kortkommandon",
       "shortcut": {
         "title": "Voicy-kortkommandon",
         "description": "Konfigurera kortkommandon för att starta tal-till-text-inspelning",
@@ -338,8 +349,8 @@
         "pressKeys": "Tryck på tangenter...",
         "bindings": {
           "transcribe": {
-            "name": "Kortkommando för transkribering",
-            "description": "Kortkommandot för att spela in och transkribera din röst."
+            "name": "Tryck för att tala",
+            "description": "Håll ned för att diktera, släpp för att klistra in. Tryck en gång för att fortsätta spela in tills du trycker igen."
           },
           "cancel": {
             "name": "Kortkommando för att avbryta",
@@ -348,6 +359,18 @@
           "transcribe_with_post_process": {
             "name": "Snabbkommando för efterbearbetning",
             "description": "Valfritt: En dedikerad snabbknapp som alltid tillämpar AI-efterbearbetning på din transkription."
+          },
+          "hands_free": {
+            "name": "Handsfree",
+            "description": "Startar en inspelning som fortsätter när du släpper. Tryck på taltangenten eller den här igen för att stoppa."
+          },
+          "paste_last": {
+            "name": "Klistra in senaste transkriberingen",
+            "description": "Klistrar in din senaste transkribering igen, där markören står."
+          },
+          "command_mode": {
+            "name": "Kommandoläge",
+            "description": "Markera text, håll ned den här och säg vad som ska göras: ”gör det formellt”, ”översätt till hindi”. Om inget är markerat skriver Voicy det du ber om."
           }
         },
         "errors": {
@@ -716,7 +739,12 @@
       "showMore": "Visa mer",
       "showLess": "Visa mindre",
       "dropTitle": "Släpp för att transkribera",
-      "dropDescription": "Den visas i historiken."
+      "dropDescription": "Den visas i historiken.",
+      "voicyIntro": "Allt du har dikterat, senaste först.",
+      "showSpoken": "Visa vad du sa",
+      "showEdited": "Visa den redigerade texten",
+      "listen": "Lyssna",
+      "hidePlayer": "Dölj spelaren"
     },
     "debug": {
       "title": "Felsökning",
@@ -742,7 +770,7 @@
       "updateChecks": {
         "label": "Sök efter uppdateringar",
         "description": "Sök automatiskt efter nya versioner av Voicy",
-        "lockedDescription": "Inaktiverad av systemkonfiguration (HANDY_DISABLE_UPDATER)"
+        "lockedDescription": "Inaktiverad av systemkonfiguration (VOICY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
         "title": "Förhandsvisa nyheter",
@@ -775,7 +803,12 @@
       },
       "soundTheme": {
         "label": "Ljudtema",
-        "description": "Välj ett ljudtema för återkoppling vid start och stopp av inspelning"
+        "description": "Välj ett ljudtema för återkoppling vid start och stopp av inspelning",
+        "deck": "Kassettdäck",
+        "marimba": "Marimba",
+        "pop": "Pop",
+        "custom": "Anpassad",
+        "play": "Spela båda ljuden"
       },
       "wordCorrectionThreshold": {
         "title": "Tröskelvärde för ordkorrigering",
@@ -882,13 +915,8 @@
       },
       "sourceCode": {
         "title": "Källkod",
-        "description": "Visa källkod och bidra",
+        "description": "Voicys kod och versionshistorik",
         "button": "Visa på GitHub"
-      },
-      "supportDevelopment": {
-        "title": "Stöd utvecklingen",
-        "description": "Hjälp oss att fortsätta bygga Voicy",
-        "button": "Donera"
       },
       "acknowledgments": {
         "title": "Tack till",
@@ -897,7 +925,28 @@
           "description": "Högpresterande inferens av OpenAI:s Whisper-modell för automatisk taligenkänning",
           "details": "Voicy använder ggml för snabb, lokal tal-till-text-behandling. Tack till det fantastiska arbete som utförts av Georgi Gerganov med medarbetare."
         }
+      },
+      "licences": {
+        "title": "Licenser",
+        "description": "Det öppna källkodsarbete som Voicy bygger på, med varje licens i sin helhet",
+        "button": "Visa licenser",
+        "search": "Sök paket"
       }
+    },
+    "hindiScript": {
+      "title": "Skrift för hindi",
+      "description": "Hur Voicy skriver den hindi du talar. Hinglish använder latinska bokstäver, så som de flesta skriver hindi i chattar.",
+      "options": {
+        "hinglish": "Hinglish",
+        "devanagari": "Devanagari"
+      }
+    },
+    "page": {
+      "general": "Allmänt",
+      "search": "Sök inställningar",
+      "clearSearch": "Rensa sökningen",
+      "noResults": "Inga inställningar matchar",
+      "noResultsHint": "Prova färre ord, eller namnet på det du vill ändra."
     }
   },
   "footer": {
@@ -994,5 +1043,218 @@
     "learnMore": "Så här löser du det",
     "recorderBlocked": "Det går inte att spela in kortkommandon just nu — macOS Secure Input blockerar tangenthändelser. Lös varningen om Secure Input först.",
     "dismiss": "Avfärda"
+  },
+  "home": {
+    "greeting": {
+      "morning": "God morgon",
+      "afternoon": "God eftermiddag",
+      "evening": "God kväll",
+      "night": "Jobbar sent"
+    },
+    "subtitleBefore": "Håll",
+    "subtitleAfter": "i valfri app och prata bara.",
+    "stats": {
+      "words": "Ord den här veckan",
+      "dictations": "Diktat den här veckan",
+      "saved": "Sparat mot att skriva"
+    },
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "hours_one": "{{count}} tim",
+    "hours_other": "{{count}} tim",
+    "keys": {
+      "pushToTalk": "Tryck för att tala",
+      "handsFree": "Handsfree",
+      "pasteLast": "Klistra in senaste transkriberingen",
+      "cancel": "Avbryt",
+      "command": "Kommandoläge"
+    },
+    "recent": "Senaste",
+    "justNow": "Nyss",
+    "copy": "Kopiera",
+    "empty": {
+      "title": "Inget dikterat än",
+      "body": "Sätt markören var som helst, håll ned kortkommandot och tala. Dina ord hamnar precis där du skriver."
+    },
+    "setup": {
+      "title": "Gör Voicy redo",
+      "body": "Hämtar {{model}}, talmodellen som passar den här datorn bäst. Du kan fortsätta arbeta.",
+      "size": "{{done}} av {{total}} MB"
+    },
+    "copied": "Kopierad",
+    "focus": {
+      "holdToTalk": "Håll ned för att tala",
+      "howItWorks": "Tala och släpp sedan. Dina ord dyker upp där markören står.",
+      "last": "Senaste diktatet",
+      "wrongPlace": "Hamnade det fel? Klistra in det igen med",
+      "saved": "Du har sparat ungefär {{time}} skrivande den här veckan.",
+      "allShortcuts": "Alla kortkommandon",
+      "hideShortcuts": "Dölj kortkommandon"
+    },
+    "shortcuts": "Kortkommandon"
+  },
+  "voicy": {
+    "style": {
+      "byApp": "Redigering per app",
+      "byAppFooter": "Voicy ser vilken app du skriver i och redigerar därefter. Dina egna ord finns alltid kvar i Historik.",
+      "categories": {
+        "personal": "Privata meddelanden",
+        "work": "Jobbmeddelanden",
+        "email": "E-post",
+        "other": "Allt annat",
+        "code": "Kodredigerare och terminaler"
+      },
+      "tones": {
+        "formal": "Formell",
+        "casual": "Ledig",
+        "veryCasual": "Mycket ledig"
+      },
+      "cleanup": "Städning",
+      "smartCleanup": "AI-städning",
+      "smartCleanupHint": "En liten lokal modell rättar det taligenkänningen inte kan: ändringar mitt i (”klockan 5, nej, 6”), talade listor och utsvävningar.",
+      "fillers": "Ta bort stamningar",
+      "fillersHint": "”den den” blir ”den”. Avsiktliga upprepningar som ”jaldi jaldi” får stå kvar.",
+      "voiceCommands": "Formatering med rösten",
+      "voiceCommandsHint": "Säg ”new line”, ”new paragraph”, ”comma” eller ”question mark”. Hindi: ”nayi line”, ”naya para”.",
+      "ai": {
+        "title": "Lokal AI",
+        "footer": "Körs på din dator via Ollama. Inget du säger skickas någonstans. Modellen frigör minnet efter två minuters vila.",
+        "engine": "Ollama",
+        "running_one": "Igång med {{count}} installerad modell",
+        "running_other": "Igång med {{count}} installerade modeller",
+        "notRunning": "Inte igång. Smart städning och Kommandoläge behöver den.",
+        "on": "Redo",
+        "off": "Av",
+        "cleanupModel": "Städmodell",
+        "cleanupModelHint": "Liten och snabb är bäst här.",
+        "commandModel": "Modell för Kommandoläge",
+        "commandModelHint": "Större är bättre här; den körs bara när du ber om det.",
+        "auto": "Automatisk ({{model}})",
+        "autoNone": "Automatisk",
+        "suggest": "Lägg till en liten modell för snabbare städning som lämnar plats åt talmodellen på din GPU:",
+        "install": "Installera Ollama från ollama.com och lägg sedan till en liten modell:"
+      },
+      "polish": "Putsa varje diktat",
+      "polishHint": "Rätt skiljetecken, versaler och lätt grammatik i allt du säger, på under en sekund med en liten modell.",
+      "recognition": "Så hör den dig",
+      "whisperBoost": "Viskförstärkning",
+      "whisperBoostHint": "Lyfter svagt tal, så att en viskning eller en mikrofon långt bort ändå hörs tydligt. Vanligt tal lämnas som det är.",
+      "voiceFocus": "Fokusera på min röst",
+      "voiceFocusHint": "Voicy lär sig din röst av dina första diktat och klipper sedan bort andra som pratar i närheten. Pratar ni i mun på varandra behåller den allt och följer den närmaste rösten.",
+      "voiceFocusRelearn": "Lär om min röst",
+      "voiceFocusReset": "Glömd. Voicy lär sig din röst igen av dina nästa diktat.",
+      "contextNames": "Använd namn på skärmen",
+      "contextNamesHint": "När du börjar tala läser Voicy chattens eller fönstrets titel och texten du svarar på, så att namn stavas rätt. Läses bara just då och sparas aldrig.",
+      "grammar": "Grammatik",
+      "grammarBest": "Bäst",
+      "grammarFast": "Snabbast",
+      "grammarBestHint": "Använder en större lokal modell som hittar några fler grammatikfel. Kräver ett grafikkort med 11 GB eller mer; på mindre kort delar den minne med taligenkänningen och gör allt långsammare.",
+      "grammarFastHint": "Nästan omedelbar. Vanliga fel på engelska (tempus, kongruens, ”since three years”, ”I am agree”) rättas först av inbyggda regler, sedan putsar en liten lokal modell resten.",
+      "format": {
+        "title": "Formatering",
+        "smart": "Smart formatering",
+        "smartHint": "Voicys egen modell ställer upp det du säger: stycken, numrerade listor när du säger ”för det första… för det andra…”, och mejl med hälsning och avslut.",
+        "layout": "Upplägg",
+        "standard": "Standard",
+        "scannable": "Lättskummad",
+        "standardHint": "Stycken så som du säger dem, med listor när du räknar upp saker.",
+        "scannableHint": "Korta stycken med en tanke i varje, och punkter när du nämner tre saker eller fler. Lättare att skumma.",
+        "missing": "Voicys formateringsmodell är inte installerad än, så den allmänna städmodellen används. Den ställs in av sig själv när Ollama är igång."
+      },
+      "focus": {
+        "title": "Fokusläge",
+        "mode": "Fokusläge",
+        "modeHint": "Ett lugnare Voicy, utformat med ADHD i åtanke: en sak i taget, inget som rör sig av sig självt, inga popupfönster och diktat som är lätta att skumma.",
+        "calmMotion": "Lugna rörelser",
+        "calmMotionHint": "Saker tonas in i stället för att glida, och varje animation är kort.",
+        "shortSettings": "Färre inställningar",
+        "shortSettingsHint": "Visar bara de inställningar folk brukar ändra. Resten finns under Fler inställningar.",
+        "footer": "Varje del kan stängas av för sig. Fokusläget lägger aldrig till sviter, märken eller påminnelser.",
+        "use": "Använd Fokusläge"
+      },
+      "editing": "Redigering",
+      "tone": "Ton",
+      "levels": {
+        "title": "Redigeringsnivåer",
+        "none": "Ingen",
+        "light": "Lätt",
+        "medium": "Medel",
+        "high": "Hög",
+        "noneHint": "Skriver det du sa.",
+        "lightHint": "Rättar utfyllnadsord, grammatik, skiljetecken och felsägningar. Uppräkningar blir listor.",
+        "mediumHint": "Tar också bort upprepningar och stramar upp klumpiga meningar.",
+        "highHint": "Skriver också om till en kort, putsad text. Namn, siffror, datum och varje ”inte” och ”kanske” kontrolleras; saknas något använder Voicy Lätt.",
+        "said": "Du säger",
+        "types": "Voicy skriver",
+        "noneExample": "um so I think we should we should probably move the demo to Thursday no wait Friday because the client the client is travelling on Thursday",
+        "lightExample": "So I think we should probably move the demo to Friday because the client is travelling on Thursday.",
+        "mediumExample": "I think we should probably move the demo to Friday, because the client is travelling on Thursday.",
+        "highExample": "We should probably move the demo to Friday, as the client is travelling on Thursday."
+      }
+    },
+    "dictionary": {
+      "title": "Ordlista",
+      "intro": "Lär Voicy dina ord. Det lär sig också självt: rätta ett ord efter att Voicy skrivit det, så blir det rätt nästa gång.",
+      "tabs": {
+        "replacements": "Rättningar",
+        "words": "Ord",
+        "snippets": "Textsnuttar"
+      },
+      "add": "Lägg till",
+      "remove": "Ta bort",
+      "addSnippet": "Lägg till textsnutt",
+      "wordPlaceholder": "Ett namn, varumärke eller begrepp, t.ex. Deepak",
+      "wordsFooter": "Ord här hjälper talmodellen att höra namn och begrepp rätt från början.",
+      "wordsEmptyTitle": "Inga ord än",
+      "wordsEmptyBody": "Lägg till namn, produkter och facktermer du använder ofta.",
+      "heardPlaceholder": "När Voicy hör",
+      "writtenPlaceholder": "Skriv det som",
+      "replacementsFooter": "Inlärda rättningar slås på när du gjort samma rättning två gånger. Namn slås på direkt.",
+      "replacementsEmptyTitle": "Inget att rätta än",
+      "replacementsEmptyBody": "När du rättar ett ord efter ett diktat märker Voicy det och visar det här.",
+      "learned": "Inlärd",
+      "waiting": "Väntar på en upprepning",
+      "yours": "Tillagd av dig",
+      "triggerPlaceholder": "När jag säger…  t.ex. ”min adress”",
+      "expansionPlaceholder": "Skriv detta i stället",
+      "snippetsFooter": "Säg frasen var som helst i ett diktat så skriver Voicy hela texten.",
+      "snippetsEmptyTitle": "Inga textsnuttar än",
+      "snippetsEmptyBody": "Spara adresser, länkar, signaturer och svar som du skriver om och om igen."
+    },
+    "learning": {
+      "intro": "Voicy blir bättre ju mer du använder det. Varje rättning du gör är en lektion som stannar på den här datorn.",
+      "stats": {
+        "learned": "Inlärda ord",
+        "corrections": "Upptäckta rättningar",
+        "apps": "Appar med din stil"
+      },
+      "how": "Vad Voicy lär sig",
+      "fromCorrections": "Lär av mina rättningar",
+      "fromCorrectionsHint": "Efter att ha skrivit läser Voicy bara tillbaka fältet det skrev i, i högst 40 sekunder, och noterar orden du rättar. Lösenordsfält läses aldrig.",
+      "habits": "Anpassa stilen till varje app",
+      "habitsHint": "Om du alltid tar bort punkten på slutet i WhatsApp slutar Voicy att sätta den där.",
+      "usage": "Ditt Voicy",
+      "usageFooter": "Smart städning körs bara när ett diktat behöver det, så förblir Voicy snabbt och lätt.",
+      "dictations": "Diktat",
+      "words": "Skrivna ord",
+      "aiShare": "Behövde smart städning",
+      "pending": "Rättningar som väntar på en upprepning",
+      "reset": "Återställ det Voicy lärt sig",
+      "resetHint": "Glömmer inlärda rättningar, dina ändringar och appvanor. Ord och textsnuttar du lagt till finns kvar.",
+      "resetButton": "Återställ…",
+      "keep": "Avbryt",
+      "confirmReset": "Återställ inlärning",
+      "privacy": "Allt detta ligger i voicy.db i Voicys datamapp. Inget laddas upp."
+    },
+    "notes": {
+      "intro": "Ett kladdblock för att tänka högt. Diktera här och kopiera sedan texten dit den ska.",
+      "placeholder": "Håll ned ditt kortkommando och börja tala…",
+      "words_one": "{{count}} ord",
+      "words_other": "{{count}} ord",
+      "copy": "Kopiera",
+      "clear": "Rensa",
+      "undo": "Ångra rensning"
+    },
+    "learnedToast": "Lärde sig ”{{word}}”"
   }
 }

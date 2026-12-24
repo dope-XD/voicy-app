@@ -10,16 +10,29 @@
     "secureInputWarning": "⚠ Pintasan diblokir oleh Secure Input",
     "language": "Bahasa",
     "autoLanguage": "Otomatis",
-    "otherLanguages": "Bahasa Lain"
+    "otherLanguages": "Bahasa Lain",
+    "updated": "Voicy diperbarui",
+    "updatedBody": "Anda sekarang memakai versi {version}."
   },
   "sidebar": {
-    "general": "Umum",
+    "general": "Pengaturan",
     "models": "Model",
     "advanced": "Lanjutan",
     "postProcessing": "Pascaproses",
     "history": "Riwayat",
     "debug": "Debug",
-    "about": "Tentang"
+    "about": "Tentang",
+    "home": "Beranda",
+    "navigation": "Navigasi",
+    "holdToTalk": "Tahan untuk mendikte di mana saja",
+    "notes": "Catatan",
+    "dictionary": "Kamus",
+    "style": "Gaya",
+    "learning": "Pembelajaran",
+    "focusMode": "Mode Fokus",
+    "focusModeHint": "Lebih tenang, ramah ADHD",
+    "moreSettings": "Pengaturan lainnya",
+    "fewerSettings": "Lebih sedikit pengaturan"
   },
   "onboarding": {
     "customModelDescription": "Tidak didukung secara resmi",
@@ -170,7 +183,7 @@
     },
     "try": {
       "title": "Coba sekarang!",
-      "subtitle": "Voicy ada di pojok untuk memandu Anda",
+      "subtitle": "Voicy ada di pojok dan memandu Anda langkah demi langkah",
       "noteLabel": "Catatan",
       "placeholder": "Catatan baru",
       "hold": "Tahan <keys/> dan bicara.",
@@ -179,12 +192,10 @@
       "tapAgain": "Ketuk <keys/> lagi kalau sudah selesai.",
       "watch": "Perhatikan catatannya.",
       "changeKeys": "Ubah pintasan Anda, {{keys}}",
-      "doneHold": "Tos! Itu cara menahan.",
+      "doneHold": "Itu cara menahan.",
       "doneHoldNext": "Selanjutnya, cara tanpa tangan.",
-      "doneTap": "Tos! Itu cara mengetuk.",
+      "doneTap": "Itu cara mengetuk.",
       "doneTapNext": "Sekarang coba tahan tombolnya sambil bicara.",
-      "giveFive": "Berhasil! Tos dong",
-      "highFive": "Tos",
       "slowLine": "{{name}} butuh {{wait}} di komputer ini. <faster>Coba model yang lebih cepat</faster>",
       "nothingTyped": "Hmm, tidak ada yang masuk.",
       "nothingTypedSub": "Klik dulu ke dalam catatan, lalu coba lagi.",
@@ -194,14 +205,14 @@
       "noWordsSub": "Coba lagi, dan ucapkan satu kalimat utuh.",
       "finish": "Selesai",
       "skip": "Lewati",
-      "seconds": "{{value}} dtk"
+      "seconds": "{{value}} dtk",
+      "gotIt": "Anda sudah bisa."
     },
     "done": {
       "title": "Semua siap",
       "subMac": "Voicy kini ada di bilah menu Anda. Tahan atau ketuk <keys/> di aplikasi apa pun untuk bicara.",
       "subTray": "Voicy kini ada di baki sistem Anda. Tahan atau ketuk <keys/> di aplikasi apa pun untuk bicara.",
       "hint": "Anda dapat mengubahnya nanti di Pengaturan",
-      "highFiveLabel": "Tos",
       "atLogin": "Jalankan Voicy saat saya masuk",
       "finish": "Selesai",
       "panel": {
@@ -328,7 +339,7 @@
       "title": "Pengaturan {{model}}"
     },
     "general": {
-      "title": "Umum",
+      "title": "Pintasan",
       "shortcut": {
         "title": "Pintasan Voicy",
         "description": "Atur pintasan keyboard untuk memulai perekaman ucapan-ke-teks",
@@ -338,8 +349,8 @@
         "pressKeys": "Tekan tombol...",
         "bindings": {
           "transcribe": {
-            "name": "Pintasan Transkripsi",
-            "description": "Pintasan keyboard untuk merekam dan mentranskripsikan suara Anda."
+            "name": "Tekan untuk Bicara",
+            "description": "Tahan untuk mendikte, lepaskan untuk menempel. Ketuk sekali untuk terus merekam sampai Anda mengetuk lagi."
           },
           "cancel": {
             "name": "Pintasan Batal",
@@ -348,6 +359,18 @@
           "transcribe_with_post_process": {
             "name": "Pintasan Pascaproses",
             "description": "Opsional: pintasan khusus yang selalu menerapkan pascaproses AI pada transkripsi Anda."
+          },
+          "hands_free": {
+            "name": "Bebas genggam",
+            "description": "Memulai rekaman yang terus berjalan setelah tombol dilepas. Tekan tombol bicara atau tombol ini lagi untuk berhenti."
+          },
+          "paste_last": {
+            "name": "Tempel Transkrip Terakhir",
+            "description": "Menempelkan lagi transkrip terbaru Anda di posisi kursor."
+          },
+          "command_mode": {
+            "name": "Mode Perintah",
+            "description": "Pilih teks, tahan ini, lalu katakan apa yang harus dilakukan: “buat jadi formal”, “terjemahkan ke bahasa Hindi”. Jika tidak ada yang dipilih, Voicy menulis yang Anda minta."
           }
         },
         "errors": {
@@ -716,7 +739,12 @@
       "showMore": "Tampilkan lebih banyak",
       "showLess": "Tampilkan lebih sedikit",
       "dropTitle": "Lepaskan untuk mentranskripsi",
-      "dropDescription": "Akan muncul di Riwayat."
+      "dropDescription": "Akan muncul di Riwayat.",
+      "voicyIntro": "Semua yang telah Anda diktekan, terbaru di atas.",
+      "showSpoken": "Tampilkan yang Anda ucapkan",
+      "showEdited": "Tampilkan teks hasil edit",
+      "listen": "Dengarkan",
+      "hidePlayer": "Sembunyikan pemutar"
     },
     "debug": {
       "title": "Debug",
@@ -742,7 +770,7 @@
       "updateChecks": {
         "label": "Periksa Pembaruan",
         "description": "Periksa versi baru Voicy secara otomatis",
-        "lockedDescription": "Dinonaktifkan oleh konfigurasi sistem (HANDY_DISABLE_UPDATER)"
+        "lockedDescription": "Dinonaktifkan oleh konfigurasi sistem (VOICY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
         "title": "Pratinjau Yang Baru",
@@ -775,7 +803,12 @@
       },
       "soundTheme": {
         "label": "Tema Suara",
-        "description": "Pilih tema suara untuk umpan balik saat perekaman dimulai dan dihentikan"
+        "description": "Pilih tema suara untuk umpan balik saat perekaman dimulai dan dihentikan",
+        "deck": "Tape deck",
+        "marimba": "Marimba",
+        "pop": "Pop",
+        "custom": "Kustom",
+        "play": "Putar kedua suara"
       },
       "wordCorrectionThreshold": {
         "title": "Ambang Koreksi Kata",
@@ -882,13 +915,8 @@
       },
       "sourceCode": {
         "title": "Kode Sumber",
-        "description": "Lihat kode sumber dan berkontribusi",
+        "description": "Kode dan riwayat rilis Voicy",
         "button": "Lihat di GitHub"
-      },
-      "supportDevelopment": {
-        "title": "Dukung Pengembangan",
-        "description": "Bantu kami terus mengembangkan Voicy",
-        "button": "Donasi"
       },
       "acknowledgments": {
         "title": "Ucapan Terima Kasih",
@@ -897,7 +925,28 @@
           "description": "Pustaka tensor berkinerja tinggi untuk inferensi pembelajaran mesin di perangkat",
           "details": "Fitur ucapan-ke-teks lokal Voicy dibangun menggunakan transcribe.cpp dan ggml. Terima kasih kepada Georgi Gerganov dan para kontributor atas karya luar biasa mereka."
         }
+      },
+      "licences": {
+        "title": "Lisensi",
+        "description": "Karya sumber terbuka yang mendasari Voicy, dengan setiap lisensi lengkap",
+        "button": "Lihat lisensi",
+        "search": "Cari paket"
       }
+    },
+    "hindiScript": {
+      "title": "Aksara Hindi",
+      "description": "Cara Voicy menulis bahasa Hindi yang Anda ucapkan. Hinglish memakai huruf Latin, seperti kebanyakan orang mengetik Hindi di chat.",
+      "options": {
+        "hinglish": "Hinglish",
+        "devanagari": "Dewanagari"
+      }
+    },
+    "page": {
+      "general": "Umum",
+      "search": "Cari pengaturan",
+      "clearSearch": "Hapus pencarian",
+      "noResults": "Tidak ada pengaturan yang cocok",
+      "noResultsHint": "Coba lebih sedikit kata, atau nama hal yang ingin Anda ubah."
     }
   },
   "footer": {
@@ -994,5 +1043,218 @@
     "learnMore": "Cara memperbaiki",
     "recorderBlocked": "Pintasan tidak dapat direkam saat ini — macOS Secure Input memblokir peristiwa tombol. Selesaikan peringatan Secure Input terlebih dahulu.",
     "dismiss": "Tutup"
+  },
+  "home": {
+    "greeting": {
+      "morning": "Selamat pagi",
+      "afternoon": "Selamat siang",
+      "evening": "Selamat malam",
+      "night": "Masih bekerja larut"
+    },
+    "subtitleBefore": "Tahan",
+    "subtitleAfter": "di aplikasi apa pun dan langsung bicara.",
+    "stats": {
+      "words": "Kata minggu ini",
+      "dictations": "Dikte minggu ini",
+      "saved": "Hemat dibanding mengetik"
+    },
+    "minutes_one": "{{count}} mnt",
+    "minutes_other": "{{count}} mnt",
+    "hours_one": "{{count}} jam",
+    "hours_other": "{{count}} jam",
+    "keys": {
+      "pushToTalk": "Tekan untuk bicara",
+      "handsFree": "Bebas genggam",
+      "pasteLast": "Tempel transkrip terakhir",
+      "cancel": "Batal",
+      "command": "Mode Perintah"
+    },
+    "recent": "Terbaru",
+    "justNow": "Baru saja",
+    "copy": "Salin",
+    "empty": {
+      "title": "Belum ada dikte",
+      "body": "Letakkan kursor di mana saja, tahan pintasan, lalu bicara. Kata-kata Anda muncul tepat di tempat Anda mengetik."
+    },
+    "setup": {
+      "title": "Menyiapkan Voicy",
+      "body": "Mengunduh {{model}}, model suara yang paling cocok untuk komputer ini. Anda bisa terus bekerja.",
+      "size": "{{done}} dari {{total}} MB"
+    },
+    "copied": "Disalin",
+    "focus": {
+      "holdToTalk": "Tahan untuk bicara",
+      "howItWorks": "Bicara, lalu lepaskan. Kata-kata Anda muncul di posisi kursor.",
+      "last": "Dikte terakhir",
+      "wrongPlace": "Masuk ke tempat yang salah? Tempel lagi dengan",
+      "saved": "Minggu ini Anda menghemat sekitar {{time}} mengetik.",
+      "allShortcuts": "Semua pintasan",
+      "hideShortcuts": "Sembunyikan pintasan"
+    },
+    "shortcuts": "Pintasan"
+  },
+  "voicy": {
+    "style": {
+      "byApp": "Pengeditan per aplikasi",
+      "byAppFooter": "Voicy melihat aplikasi tempat Anda mengetik dan mengedit sesuai itu. Kata-kata asli Anda selalu disimpan di Riwayat.",
+      "categories": {
+        "personal": "Pesan pribadi",
+        "work": "Pesan kerja",
+        "email": "Email",
+        "other": "Yang lainnya",
+        "code": "Editor kode dan terminal"
+      },
+      "tones": {
+        "formal": "Formal",
+        "casual": "Santai",
+        "veryCasual": "Sangat santai"
+      },
+      "cleanup": "Perapian",
+      "smartCleanup": "Perapian dengan AI",
+      "smartCleanupHint": "Model lokal kecil memperbaiki yang tidak bisa dilakukan pengenalan suara: ralat (“jam 5, eh, jam 6”), daftar yang diucapkan, dan ucapan bertele-tele.",
+      "fillers": "Hapus kata tergagap",
+      "fillersHint": "“yang yang” menjadi “yang”. Pengulangan yang disengaja seperti “jaldi jaldi” tetap ada.",
+      "voiceCommands": "Pemformatan lewat suara",
+      "voiceCommandsHint": "Ucapkan “new line”, “new paragraph”, “comma”, atau “question mark”. Hindi: “nayi line”, “naya para”.",
+      "ai": {
+        "title": "AI lokal",
+        "footer": "Berjalan di komputer Anda lewat Ollama. Tidak ada ucapan Anda yang dikirim ke mana pun. Model membebaskan memori setelah dua menit tidak dipakai.",
+        "engine": "Ollama",
+        "running_one": "Berjalan dengan {{count}} model terpasang",
+        "running_other": "Berjalan dengan {{count}} model terpasang",
+        "notRunning": "Tidak berjalan. Perapian cerdas dan Mode Perintah membutuhkannya.",
+        "on": "Siap",
+        "off": "Nonaktif",
+        "cleanupModel": "Model perapian",
+        "cleanupModelHint": "Di sini, yang kecil dan cepat paling baik.",
+        "commandModel": "Model Mode Perintah",
+        "commandModelHint": "Di sini, lebih besar lebih baik; hanya berjalan saat Anda minta.",
+        "auto": "Otomatis ({{model}})",
+        "autoNone": "Otomatis",
+        "suggest": "Agar perapian lebih cepat dan GPU tetap punya ruang untuk model suara, tambahkan model kecil:",
+        "install": "Pasang Ollama dari ollama.com, lalu tambahkan model kecil:"
+      },
+      "polish": "Poles setiap dikte",
+      "polishHint": "Tanda baca, huruf besar, dan tata bahasa ringan yang benar pada semua ucapan Anda, kurang dari satu detik dengan model kecil.",
+      "recognition": "Mendengar Anda",
+      "whisperBoost": "Penguat bisikan",
+      "whisperBoostHint": "Memperkuat suara pelan, sehingga bisikan atau mikrofon yang jauh tetap terdengar jelas. Suara normal tidak diubah.",
+      "voiceFocus": "Fokus pada suara saya",
+      "voiceFocusHint": "Voicy mengenali suara Anda dari beberapa dikte pertama, lalu membuang suara orang lain di dekat Anda. Jika berbicara bersamaan, semuanya disimpan dan suara terdekat yang diikuti.",
+      "voiceFocusRelearn": "Kenali ulang suara saya",
+      "voiceFocusReset": "Dilupakan. Voicy akan mengenali suara Anda lagi dari beberapa dikte berikutnya.",
+      "contextNames": "Gunakan nama di layar",
+      "contextNamesHint": "Saat Anda mulai bicara, Voicy membaca judul chat atau jendela dan teks yang Anda balas, agar nama dieja dengan benar. Hanya dibaca saat itu, tidak pernah disimpan.",
+      "grammar": "Tata bahasa",
+      "grammarBest": "Terbaik",
+      "grammarFast": "Tercepat",
+      "grammarBestHint": "Memakai model lokal lebih besar yang menangkap sedikit lebih banyak kesalahan. Butuh kartu grafis 11 GB atau lebih; pada yang lebih kecil, memorinya dibagi dengan pengenalan suara dan semuanya melambat.",
+      "grammarFastHint": "Hampir seketika. Kesalahan umum bahasa Inggris (tense, kesesuaian, “since three years”, “I am agree”) diperbaiki dulu oleh aturan bawaan, lalu model lokal kecil memoles sisanya.",
+      "format": {
+        "title": "Pemformatan",
+        "smart": "Pemformatan cerdas",
+        "smartHint": "Model milik Voicy menata ucapan Anda: paragraf, daftar bernomor saat Anda berkata “pertama… kedua…”, dan email dengan salam pembuka dan penutup.",
+        "layout": "Tata letak",
+        "standard": "Standar",
+        "scannable": "Mudah dipindai",
+        "standardHint": "Paragraf sesuai ucapan Anda, dengan daftar saat Anda menyebutkan satu per satu.",
+        "scannableHint": "Paragraf pendek dengan satu gagasan, dan poin setiap kali Anda menyebut tiga hal atau lebih. Lebih mudah dibaca sekilas.",
+        "missing": "Model pemformatan Voicy belum terpasang, jadi model perapian umum yang dipakai. Model ini disiapkan otomatis saat Ollama berjalan."
+      },
+      "focus": {
+        "title": "Mode Fokus",
+        "mode": "Mode Fokus",
+        "modeHint": "Voicy yang lebih tenang, dirancang dengan memikirkan ADHD: satu hal pada satu waktu, tidak ada yang bergerak sendiri, tanpa pop-up, dan dikte yang mudah dipindai.",
+        "calmMotion": "Gerakan tenang",
+        "calmMotionHint": "Elemen muncul perlahan alih-alih bergeser, dan setiap animasi singkat.",
+        "shortSettings": "Lebih sedikit pengaturan",
+        "shortSettingsHint": "Hanya menampilkan pengaturan yang biasa diubah. Sisanya ada di Pengaturan lainnya.",
+        "footer": "Setiap bagian bisa dimatikan sendiri-sendiri. Mode Fokus tidak pernah menambahkan rekor harian, lencana, atau pengingat.",
+        "use": "Gunakan Mode Fokus"
+      },
+      "editing": "Pengeditan",
+      "tone": "Nada",
+      "levels": {
+        "title": "Tingkat pengeditan",
+        "none": "Tidak Ada",
+        "light": "Ringan",
+        "medium": "Sedang",
+        "high": "Tinggi",
+        "noneHint": "Mengetik yang Anda ucapkan.",
+        "lightHint": "Memperbaiki kata pengisi, tata bahasa, tanda baca, dan salah ucap. Penyebutan berurutan menjadi daftar.",
+        "mediumHint": "Juga membuang pengulangan dan merapikan kalimat yang janggal.",
+        "highHint": "Juga menulis ulang menjadi teks singkat dan rapi. Nama, angka, tanggal, serta setiap “tidak” dan “mungkin” diperiksa; jika ada yang hilang, Voicy memakai Ringan.",
+        "said": "Anda berkata",
+        "types": "Voicy mengetik",
+        "noneExample": "um so I think we should we should probably move the demo to Thursday no wait Friday because the client the client is travelling on Thursday",
+        "lightExample": "So I think we should probably move the demo to Friday because the client is travelling on Thursday.",
+        "mediumExample": "I think we should probably move the demo to Friday, because the client is travelling on Thursday.",
+        "highExample": "We should probably move the demo to Friday, as the client is travelling on Thursday."
+      }
+    },
+    "dictionary": {
+      "title": "Kamus",
+      "intro": "Ajari Voicy kata-kata Anda. Voicy juga belajar sendiri: perbaiki satu kata setelah diketik, dan lain kali akan benar.",
+      "tabs": {
+        "replacements": "Koreksi",
+        "words": "Kata",
+        "snippets": "Cuplikan"
+      },
+      "add": "Tambah",
+      "remove": "Hapus",
+      "addSnippet": "Tambah cuplikan",
+      "wordPlaceholder": "Nama, merek, atau istilah, mis. Deepak",
+      "wordsFooter": "Kata di sini membantu model suara mendengar nama dan istilah dengan benar sejak awal.",
+      "wordsEmptyTitle": "Belum ada kata",
+      "wordsEmptyBody": "Tambahkan nama, produk, dan istilah yang sering Anda pakai.",
+      "heardPlaceholder": "Saat Voicy mendengar",
+      "writtenPlaceholder": "Tulis sebagai",
+      "replacementsFooter": "Koreksi yang dipelajari aktif setelah Anda membuat perbaikan yang sama dua kali. Nama langsung aktif.",
+      "replacementsEmptyTitle": "Belum ada yang perlu dikoreksi",
+      "replacementsEmptyBody": "Saat Anda memperbaiki kata setelah mendikte, Voicy mencatatnya dan menampilkannya di sini.",
+      "learned": "Dipelajari",
+      "waiting": "Menunggu pengulangan",
+      "yours": "Ditambahkan oleh Anda",
+      "triggerPlaceholder": "Saat saya berkata…  mis. “alamat saya”",
+      "expansionPlaceholder": "Ketik ini sebagai gantinya",
+      "snippetsFooter": "Ucapkan frasa itu di mana saja dalam dikte dan Voicy mengetik teks lengkapnya.",
+      "snippetsEmptyTitle": "Belum ada cuplikan",
+      "snippetsEmptyBody": "Simpan alamat, tautan, tanda tangan, dan balasan yang Anda ketik berulang kali."
+    },
+    "learning": {
+      "intro": "Voicy makin baik makin sering dipakai. Setiap perbaikan setelah Voicy mengetik adalah pelajaran, disimpan di komputer ini.",
+      "stats": {
+        "learned": "Kata dipelajari",
+        "corrections": "Koreksi tercatat",
+        "apps": "Aplikasi dengan gaya Anda"
+      },
+      "how": "Yang dipelajari Voicy",
+      "fromCorrections": "Belajar dari koreksi saya",
+      "fromCorrectionsHint": "Setelah mengetik, Voicy hanya membaca kembali kolom tempatnya mengetik, paling lama 40 detik, dan mencatat kata yang Anda perbaiki. Kolom kata sandi tidak pernah dibaca.",
+      "habits": "Sesuaikan gaya dengan tiap aplikasi",
+      "habitsHint": "Jika Anda selalu menghapus titik di akhir di WhatsApp, Voicy berhenti menambahkannya di sana.",
+      "usage": "Voicy Anda",
+      "usageFooter": "Perapian cerdas hanya berjalan saat dikte membutuhkannya, sehingga Voicy tetap cepat dan ringan.",
+      "dictations": "Dikte",
+      "words": "Kata ditulis",
+      "aiShare": "Perlu perapian cerdas",
+      "pending": "Koreksi yang menunggu pengulangan",
+      "reset": "Atur ulang yang dipelajari Voicy",
+      "resetHint": "Melupakan koreksi yang dipelajari, editan Anda, dan kebiasaan aplikasi. Kata dan cuplikan yang Anda tambahkan tetap ada.",
+      "resetButton": "Atur ulang…",
+      "keep": "Batal",
+      "confirmReset": "Atur ulang pembelajaran",
+      "privacy": "Semua ini ada di voicy.db di folder data Voicy. Tidak ada yang diunggah."
+    },
+    "notes": {
+      "intro": "Papan coret untuk berpikir sambil bicara. Diktekan di sini, lalu salin ke tempat yang diperlukan.",
+      "placeholder": "Tahan pintasan Anda dan mulai bicara…",
+      "words_one": "{{count}} kata",
+      "words_other": "{{count}} kata",
+      "copy": "Salin",
+      "clear": "Bersihkan",
+      "undo": "Urungkan penghapusan"
+    },
+    "learnedToast": "Mempelajari “{{word}}”"
   }
 }

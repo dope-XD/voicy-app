@@ -10,16 +10,29 @@
     "secureInputWarning": "⚠ Zkratky blokuje Secure Input",
     "language": "Jazyk",
     "autoLanguage": "Automaticky",
-    "otherLanguages": "Další jazyky"
+    "otherLanguages": "Další jazyky",
+    "updated": "Voicy bylo aktualizováno",
+    "updatedBody": "Nyní používáte verzi {version}."
   },
   "sidebar": {
-    "general": "Obecné",
+    "general": "Nastavení",
     "models": "Modely",
     "advanced": "Pokročilé",
     "postProcessing": "Následné zpracování",
     "history": "Historie",
     "debug": "Ladění",
-    "about": "O aplikaci"
+    "about": "O aplikaci",
+    "home": "Domů",
+    "navigation": "Navigace",
+    "holdToTalk": "Podržte a diktujte kdekoli",
+    "notes": "Poznámky",
+    "dictionary": "Slovník",
+    "style": "Styl",
+    "learning": "Učení",
+    "focusMode": "Režim soustředění",
+    "focusModeHint": "Klidnější, vhodný i pro ADHD",
+    "moreSettings": "Více nastavení",
+    "fewerSettings": "Méně nastavení"
   },
   "onboarding": {
     "customModelDescription": "Oficiálně nepodporováno",
@@ -109,7 +122,9 @@
       "hint": {
         "pickOne": "Vyberte alespoň jeden jazyk",
         "weak_one": "{{languages}}: zatím ho žádný model dobře neslyší",
-        "weak_other": "{{languages}}: zatím je žádný model dobře neslyší"
+        "weak_other": "{{languages}}: zatím je žádný model dobře neslyší",
+        "weak_few": "{{languages}}: zatím je žádný model dobře neslyší",
+        "weak_many": "{{languages}}: zatím je žádný model dobře neslyší"
       }
     },
     "download": {
@@ -170,7 +185,7 @@
     },
     "try": {
       "title": "Zkuste to!",
-      "subtitle": "Voicy je v rohu a provede vás tím",
+      "subtitle": "Voicy čeká v rohu a provede vás krok za krokem",
       "noteLabel": "Poznámka",
       "placeholder": "Nová poznámka",
       "hold": "Podržte <keys/> a mluvte.",
@@ -179,12 +194,10 @@
       "tapAgain": "Až domluvíte, klepněte na <keys/> znovu.",
       "watch": "Sledujte poznámku.",
       "changeKeys": "Změnit zkratku, {{keys}}",
-      "doneHold": "Plácnem si! Tohle bylo podržení.",
+      "doneHold": "Tohle bylo podržení.",
       "doneHoldNext": "Teď to bez rukou.",
-      "doneTap": "Plácnem si! Tohle bylo klepnutí.",
+      "doneTap": "Tohle bylo klepnutí.",
       "doneTapNext": "Teď to zkuste s podržením, zatímco mluvíte.",
-      "giveFive": "Povedlo se! Plácněte si",
-      "highFive": "Plácnout si",
       "slowLine": "{{name}} to na tomto počítači trvalo {{wait}}. <faster>Zkuste rychlejší model</faster>",
       "nothingTyped": "Hmm, nic se nenapsalo.",
       "nothingTypedSub": "Nejdřív klikněte do poznámky a zkuste to znovu.",
@@ -194,14 +207,14 @@
       "noWordsSub": "Zkuste to znovu a řekněte celou větu.",
       "finish": "Dokončit",
       "skip": "Přeskočit",
-      "seconds": "{{value}} s"
+      "seconds": "{{value}} s",
+      "gotIt": "Už to umíte."
     },
     "done": {
       "title": "Hotovo",
       "subMac": "Voicy je teď na řádku nabídek. Podržte nebo klepněte na <keys/> v jakékoli aplikaci a mluvte.",
       "subTray": "Voicy je teď v oznamovací oblasti. Podržte nebo klepněte na <keys/> v jakékoli aplikaci a mluvte.",
       "hint": "Tohle můžete později změnit v Nastavení",
-      "highFiveLabel": "Plácnout si",
       "atLogin": "Spustit Voicy po přihlášení",
       "finish": "Hotovo",
       "panel": {
@@ -303,7 +316,9 @@
     "addAnother": "Přidat další",
     "remove": "Odebrat: {{language}}",
     "alreadyAdded_one": "{{languages}} je již přidán.",
-    "alreadyAdded_other": "{{languages}} jsou již přidány."
+    "alreadyAdded_other": "{{languages}} jsou již přidány.",
+    "alreadyAdded_few": "{{languages}} jsou již přidány.",
+    "alreadyAdded_many": "{{languages}} jsou již přidány."
   },
   "modelSelector": {
     "custom": "Vlastní",
@@ -328,7 +343,7 @@
       "title": "Nastavení {{model}}"
     },
     "general": {
-      "title": "Obecné",
+      "title": "Zkratky",
       "shortcut": {
         "title": "Zkratky Voicy",
         "description": "Nastavte klávesové zkratky pro spuštění nahrávání řeči na text",
@@ -338,8 +353,8 @@
         "pressKeys": "Stiskněte klávesy...",
         "bindings": {
           "transcribe": {
-            "name": "Zkratka přepisu",
-            "description": "Klávesová zkratka pro nahrávání a přepis vašeho hlasu."
+            "name": "Stiskni a mluv",
+            "description": "Podržte a diktujte, pusťte a text se vloží. Klepněte jednou a nahrává se, dokud neklepnete znovu."
           },
           "cancel": {
             "name": "Zkratka zrušení",
@@ -348,6 +363,18 @@
           "transcribe_with_post_process": {
             "name": "Klávesa pro následné zpracování",
             "description": "Volitelné: Vyhrazená klávesová zkratka, která vždy použije AI následné zpracování na váš přepis."
+          },
+          "hands_free": {
+            "name": "Bez držení",
+            "description": "Spustí nahrávání, které pokračuje i po puštění. Zastavíte ho klávesou pro mluvení nebo opětovným stisknutím této."
+          },
+          "paste_last": {
+            "name": "Vložit poslední přepis",
+            "description": "Znovu vloží váš poslední přepis tam, kde máte kurzor."
+          },
+          "command_mode": {
+            "name": "Příkazový režim",
+            "description": "Vyberte text, podržte tuto klávesu a řekněte, co s ním udělat: „napiš to formálně“, „přelož do hindštiny“. Pokud nic není vybráno, Voicy napíše, o co požádáte."
           }
         },
         "errors": {
@@ -402,6 +429,8 @@
       "untestedNote": "Netestováno s Voicy. Mohou být pomalejší nebo dělat více chyb.",
       "untestedHidden_one": "Další {{count}} model není vyladěn pro diktování. Najdete ho hledáním.",
       "untestedHidden_other": "Dalších {{count}} modelů není vyladěno pro diktování. Najdete je hledáním.",
+      "untestedHidden_few": "Další {{count}} modely nejsou vyladěny pro diktování. Najdete je hledáním.",
+      "untestedHidden_many": "Dalších {{count}} modelů není vyladěno pro diktování. Najdete je hledáním.",
       "emptyYours": "Zatím žádné modely. Vyberte některý níže: stáhne se a Voicy ho začne používat.",
       "showMore": "Zobrazit další ({{count}})",
       "showFewer": "Zobrazit méně",
@@ -716,7 +745,12 @@
       "showMore": "Zobrazit více",
       "showLess": "Zobrazit méně",
       "dropTitle": "Pusťte pro přepis",
-      "dropDescription": "Zobrazí se v historii."
+      "dropDescription": "Zobrazí se v historii.",
+      "voicyIntro": "Vše, co jste nadiktovali, od nejnovějšího.",
+      "showSpoken": "Zobrazit, co jste řekli",
+      "showEdited": "Zobrazit upravený text",
+      "listen": "Přehrát",
+      "hidePlayer": "Skrýt přehrávač"
     },
     "debug": {
       "title": "Ladění",
@@ -742,7 +776,7 @@
       "updateChecks": {
         "label": "Kontrolovat aktualizace",
         "description": "Automaticky kontrolovat nové verze Voicy",
-        "lockedDescription": "Zakázáno systémovou konfigurací (HANDY_DISABLE_UPDATER)"
+        "lockedDescription": "Zakázáno systémovou konfigurací (VOICY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
         "title": "Náhled novinek",
@@ -775,7 +809,12 @@
       },
       "soundTheme": {
         "label": "Zvukový motiv",
-        "description": "Vyberte zvukový motiv pro odezvu při startu a ukončení nahrávání"
+        "description": "Vyberte zvukový motiv pro odezvu při startu a ukončení nahrávání",
+        "deck": "Kazetový magnetofon",
+        "marimba": "Marimba",
+        "pop": "Lupnutí",
+        "custom": "Vlastní",
+        "play": "Přehrát oba zvuky"
       },
       "wordCorrectionThreshold": {
         "title": "Práh korekce slov",
@@ -882,13 +921,8 @@
       },
       "sourceCode": {
         "title": "Zdrojový kód",
-        "description": "Zobrazit zdrojový kód a přispět",
+        "description": "Kód a historie vydání Voicy",
         "button": "Zobrazit na GitHubu"
-      },
-      "supportDevelopment": {
-        "title": "Podpořte vývoj",
-        "description": "Pomozte nám pokračovat ve vývoji Voicy",
-        "button": "Přispět"
       },
       "acknowledgments": {
         "title": "Poděkování",
@@ -897,7 +931,28 @@
           "description": "Vysoce výkonné inferenční zpracování modelu automatického rozpoznávání řeči Whisper od OpenAI",
           "details": "Voicy používá ggml pro rychlé lokální zpracování řeči na text. Díky skvělé práci Georgiho Gerganova a přispěvatelů."
         }
+      },
+      "licences": {
+        "title": "Licence",
+        "description": "Open source projekty, na kterých Voicy stojí, s úplným zněním každé licence",
+        "button": "Zobrazit licence",
+        "search": "Hledat balíčky"
       }
+    },
+    "hindiScript": {
+      "title": "Písmo hindštiny",
+      "description": "Jak Voicy zapisuje hindštinu, kterou mluvíte. Hinglish používá latinku, jak hindštinu většina lidí píše v chatech.",
+      "options": {
+        "hinglish": "Hinglish",
+        "devanagari": "Dévanágarí"
+      }
+    },
+    "page": {
+      "general": "Obecné",
+      "search": "Hledat v nastavení",
+      "clearSearch": "Vymazat hledání",
+      "noResults": "Žádné nastavení neodpovídá",
+      "noResultsHint": "Zkuste méně slov nebo název toho, co chcete změnit."
     }
   },
   "footer": {
@@ -987,12 +1042,237 @@
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} může blokovat 1 zkratku",
     "blockedWithCulprit_other": "{{name}} může blokovat {{count}} zkratek",
+    "blockedWithCulprit_few": "{{name}} může blokovat {{count}} zkratky",
+    "blockedWithCulprit_many": "{{name}} může blokovat {{count}} zkratek",
     "blockedNoCulprit_one": "macOS dočasně blokuje 1 zkratku",
     "blockedNoCulprit_other": "macOS dočasně blokuje {{count}} zkratek",
+    "blockedNoCulprit_few": "macOS dočasně blokuje {{count}} zkratky",
+    "blockedNoCulprit_many": "macOS dočasně blokuje {{count}} zkratek",
     "recorderBlockedWithCulprit": "{{name}} může blokovat změny zkratek",
     "recorderBlockedNoCulprit": "macOS dočasně blokuje změny zkratek",
     "learnMore": "Jak to vyřešit",
     "recorderBlocked": "Zkratky teď nelze nahrát — Secure Input v macOS blokuje události kláves. Nejprve vyřešte upozornění na Secure Input.",
     "dismiss": "Zavřít"
+  },
+  "home": {
+    "greeting": {
+      "morning": "Dobré ráno",
+      "afternoon": "Dobré odpoledne",
+      "evening": "Dobrý večer",
+      "night": "Práce do noci"
+    },
+    "subtitleBefore": "Podržet",
+    "subtitleAfter": "v libovolné aplikaci a mluvte.",
+    "stats": {
+      "words": "Slova tento týden",
+      "dictations": "Diktáty tento týden",
+      "saved": "Ušetřeno oproti psaní"
+    },
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "minutes_few": "{{count}} min",
+    "minutes_many": "{{count}} min",
+    "hours_one": "{{count}} h",
+    "hours_other": "{{count}} h",
+    "hours_few": "{{count}} h",
+    "hours_many": "{{count}} h",
+    "keys": {
+      "pushToTalk": "Stiskni a mluv",
+      "handsFree": "Bez držení",
+      "pasteLast": "Vložit poslední přepis",
+      "cancel": "Zrušit",
+      "command": "Příkazový režim"
+    },
+    "recent": "Nedávné",
+    "justNow": "Právě teď",
+    "copy": "Kopírovat",
+    "empty": {
+      "title": "Zatím nic nenadiktováno",
+      "body": "Umístěte kurzor kamkoli, podržte zkratku a mluvte. Slova se objeví přesně tam, kde píšete."
+    },
+    "setup": {
+      "title": "Připravuje se Voicy",
+      "body": "Stahuje se {{model}}, model řeči, který se pro tento počítač hodí nejlépe. Můžete dál pracovat.",
+      "size": "{{done}} z {{total}} MB"
+    },
+    "copied": "Zkopírováno",
+    "focus": {
+      "holdToTalk": "Podržte a mluvte",
+      "howItWorks": "Mluvte a pak pusťte. Slova se objeví u kurzoru.",
+      "last": "Poslední diktát",
+      "wrongPlace": "Vložilo se to jinam? Vložte to znovu pomocí",
+      "saved": "Tento týden jste ušetřili asi {{time}} psaní.",
+      "allShortcuts": "Všechny zkratky",
+      "hideShortcuts": "Skrýt zkratky"
+    },
+    "shortcuts": "Zkratky"
+  },
+  "voicy": {
+    "style": {
+      "byApp": "Úpravy podle aplikace",
+      "byAppFooter": "Voicy zjistí, ve které aplikaci píšete, a podle toho text upraví. Vaše původní slova vždy zůstanou v Historii.",
+      "categories": {
+        "personal": "Osobní zprávy",
+        "work": "Pracovní zprávy",
+        "email": "E-mail",
+        "other": "Vše ostatní",
+        "code": "Editory kódu a terminály"
+      },
+      "tones": {
+        "formal": "Formální",
+        "casual": "Neformální",
+        "veryCasual": "Velmi neformální"
+      },
+      "cleanup": "Úklid textu",
+      "smartCleanup": "Úklid textu pomocí AI",
+      "smartCleanupHint": "Malý místní model opraví to, co rozpoznávání řeči neumí: opravy v řeči („v 5, vlastně v 6“), mluvené seznamy a odbočky.",
+      "fillers": "Odstranit zakoktání",
+      "fillersHint": "Z „to to“ bude „to“. Záměrná opakování jako „jaldi jaldi“ zůstanou.",
+      "voiceCommands": "Formátování hlasem",
+      "voiceCommandsHint": "Řekněte „new line“, „new paragraph“, „comma“ nebo „question mark“. Hindsky: „nayi line“, „naya para“.",
+      "ai": {
+        "title": "Místní AI",
+        "footer": "Běží na vašem počítači přes Ollamu. Nic z toho, co řeknete, se nikam neposílá. Po dvou minutách nečinnosti model uvolní paměť.",
+        "engine": "Ollama",
+        "running_one": "Běží, nainstalované modely: {{count}}",
+        "running_other": "Běží, nainstalované modely: {{count}}",
+        "running_few": "Běží, nainstalované modely: {{count}}",
+        "running_many": "Běží, nainstalované modely: {{count}}",
+        "notRunning": "Neběží. Potřebuje ji chytrý úklid a příkazový režim.",
+        "on": "Připraveno",
+        "off": "Vypnuto",
+        "cleanupModel": "Model pro úklid textu",
+        "cleanupModelHint": "Tady je nejlepší malý a rychlý.",
+        "commandModel": "Model příkazového režimu",
+        "commandModelHint": "Tady je větší lepší; spustí se, jen když o to požádáte.",
+        "auto": "Automaticky ({{model}})",
+        "autoNone": "Automaticky",
+        "suggest": "Pro rychlejší úklid, který na GPU nechá místo modelu řeči, přidejte malý model:",
+        "install": "Nainstalujte Ollamu z ollama.com a pak přidejte malý model:"
+      },
+      "polish": "Vyladit každý diktát",
+      "polishHint": "Správná interpunkce, velká písmena a základní gramatika ve všem, co řeknete, s malým modelem do vteřiny.",
+      "recognition": "Jak vás slyší",
+      "whisperBoost": "Zesílení šepotu",
+      "whisperBoostHint": "Zesílí tichou řeč, aby byl šepot nebo vzdálený mikrofon stále srozumitelný. Běžná řeč zůstane beze změny.",
+      "voiceFocus": "Soustředit se na můj hlas",
+      "voiceFocusHint": "Voicy se naučí váš hlas z prvních diktátů a pak vystřihne ostatní, kdo mluví poblíž. Když mluvíte přes sebe, nechá vše a řídí se bližším hlasem.",
+      "voiceFocusRelearn": "Naučit se můj hlas znovu",
+      "voiceFocusReset": "Zapomenuto. Voicy se váš hlas naučí znovu z dalších diktátů.",
+      "contextNames": "Používat jména na obrazovce",
+      "contextNamesHint": "Když začnete mluvit, Voicy si přečte název chatu nebo okna a text, na který odpovídáte, aby jména napsalo správně. Čte jen v tu chvíli a nic neukládá.",
+      "grammar": "Gramatika",
+      "grammarBest": "Nejlepší",
+      "grammarFast": "Nejrychlejší",
+      "grammarBestHint": "Používá větší místní model, který zachytí o něco více chyb. Potřebuje grafickou kartu s 11 GB a více; na menších se o paměť dělí s rozpoznáváním řeči a vše zpomalí.",
+      "grammarFastHint": "Téměř okamžitá. Běžné chyby v angličtině (časy, shoda, „since three years“, „I am agree“) nejdřív opraví vestavěná pravidla, zbytek vyladí malý místní model.",
+      "format": {
+        "title": "Formátování",
+        "smart": "Chytré formátování",
+        "smartHint": "Vlastní model Voicy uspořádá, co řeknete: odstavce, číslované seznamy, když říkáte „za prvé… za druhé…“, a e-maily s pozdravem a závěrem.",
+        "layout": "Rozvržení",
+        "standard": "Standardní",
+        "scannable": "Přehledné",
+        "standardHint": "Odstavce tak, jak je říkáte, a seznamy, když něco vyjmenováváte.",
+        "scannableHint": "Krátké odstavce s jednou myšlenkou a odrážky, kdykoli jmenujete tři a více věcí. Snáz se to přelétne očima.",
+        "missing": "Formátovací model Voicy ještě není nainstalovaný, takže se používá obecný model. Nastaví se sám, až Ollama poběží."
+      },
+      "focus": {
+        "title": "Režim soustředění",
+        "mode": "Režim soustředění",
+        "modeHint": "Klidnější Voicy navržené s ohledem na ADHD: jedna věc po druhé, nic se nehýbe samo, žádná vyskakovací okna a diktáty v přehledném rozvržení.",
+        "calmMotion": "Klidný pohyb",
+        "calmMotionHint": "Prvky se plynule objevují místo posouvání a každá animace je krátká.",
+        "shortSettings": "Méně nastavení",
+        "shortSettingsHint": "Zobrazí jen nastavení, která lidé mění. Ostatní najdete ve Více nastavení.",
+        "footer": "Každou část lze vypnout zvlášť. Režim soustředění nikdy nepřidává série, odznaky ani připomínky.",
+        "use": "Používat režim soustředění"
+      },
+      "editing": "Úpravy",
+      "tone": "Tón",
+      "levels": {
+        "title": "Úrovně úprav",
+        "none": "Žádné",
+        "light": "Lehká",
+        "medium": "Střední",
+        "high": "Vysoká",
+        "noneHint": "Napíše, co řeknete.",
+        "lightHint": "Opraví výplňová slova, gramatiku, interpunkci a přeřeknutí. Z výčtů budou seznamy.",
+        "mediumHint": "Také vynechá opakování a zkrátí neobratné věty.",
+        "highHint": "Také text přepíše na krátký a uhlazený. Jména, čísla, data a každé „ne“ a „možná“ se kontrolují; pokud něco chybí, Voicy použije lehkou úroveň.",
+        "said": "Vy řeknete",
+        "types": "Voicy napíše",
+        "noneExample": "um so I think we should we should probably move the demo to Thursday no wait Friday because the client the client is travelling on Thursday",
+        "lightExample": "So I think we should probably move the demo to Friday because the client is travelling on Thursday.",
+        "mediumExample": "I think we should probably move the demo to Friday, because the client is travelling on Thursday.",
+        "highExample": "We should probably move the demo to Friday, as the client is travelling on Thursday."
+      }
+    },
+    "dictionary": {
+      "title": "Slovník",
+      "intro": "Naučte Voicy svá slova. Učí se i samo: opravte slovo, které Voicy napsalo, a příště to bude správně.",
+      "tabs": {
+        "replacements": "Opravy",
+        "words": "Slova",
+        "snippets": "Úryvky"
+      },
+      "add": "Přidat",
+      "remove": "Odebrat",
+      "addSnippet": "Přidat úryvek",
+      "wordPlaceholder": "Jméno, značka nebo termín, např. Deepak",
+      "wordsFooter": "Slova zde pomáhají modelu řeči slyšet jména a termíny správně hned napoprvé.",
+      "wordsEmptyTitle": "Zatím žádná slova",
+      "wordsEmptyBody": "Přidejte jména, produkty a odborné výrazy, které často používáte.",
+      "heardPlaceholder": "Když Voicy uslyší",
+      "writtenPlaceholder": "Napsat jako",
+      "replacementsFooter": "Naučené opravy se zapnou, když stejnou opravu uděláte dvakrát. Jména se zapnou hned.",
+      "replacementsEmptyTitle": "Zatím není co opravovat",
+      "replacementsEmptyBody": "Když po diktování opravíte slovo, Voicy si toho všimne a ukáže ho tady.",
+      "learned": "Naučeno",
+      "waiting": "Čeká na zopakování",
+      "yours": "Přidali jste",
+      "triggerPlaceholder": "Když řeknu…  např. „moje adresa“",
+      "expansionPlaceholder": "Napsat místo toho",
+      "snippetsFooter": "Řekněte frázi kdekoli v diktátu a Voicy napíše celý text.",
+      "snippetsEmptyTitle": "Zatím žádné úryvky",
+      "snippetsEmptyBody": "Uložte si adresy, odkazy, podpisy a odpovědi, které píšete stále dokola."
+    },
+    "learning": {
+      "intro": "Čím víc Voicy používáte, tím je lepší. Každá vaše oprava je lekce uložená v tomto počítači.",
+      "stats": {
+        "learned": "Naučená slova",
+        "corrections": "Zaznamenané opravy",
+        "apps": "Aplikace s vaším stylem"
+      },
+      "how": "Co se Voicy učí",
+      "fromCorrections": "Učit se z mých oprav",
+      "fromCorrectionsHint": "Po napsání si Voicy zpětně přečte jen pole, do kterého psalo, nejdéle 40 sekund, a poznamená si opravená slova. Pole s hesly nikdy nečte.",
+      "habits": "Přizpůsobit styl každé aplikaci",
+      "habitsHint": "Pokud ve WhatsAppu vždy mažete tečku na konci, Voicy ji tam přestane psát.",
+      "usage": "Vaše Voicy",
+      "usageFooter": "Chytrý úklid běží, jen když ho diktát potřebuje, takže Voicy zůstává rychlé a lehké.",
+      "dictations": "Diktáty",
+      "words": "Napsaná slova",
+      "aiShare": "Potřebovalo chytrý úklid",
+      "pending": "Opravy čekající na zopakování",
+      "reset": "Vymazat, co se Voicy naučilo",
+      "resetHint": "Zapomene naučené opravy, vaše úpravy a zvyky podle aplikací. Slova a úryvky, které jste přidali, zůstanou.",
+      "resetButton": "Vymazat…",
+      "keep": "Zrušit",
+      "confirmReset": "Vymazat naučené",
+      "privacy": "Vše je v souboru voicy.db ve složce s daty Voicy. Nic se nenahrává."
+    },
+    "notes": {
+      "intro": "Zápisník na přemýšlení nahlas. Diktujte sem a pak text zkopírujte, kam potřebujete.",
+      "placeholder": "Podržte zkratku a začněte mluvit…",
+      "words_one": "Slova: {{count}}",
+      "words_other": "Slova: {{count}}",
+      "words_few": "Slova: {{count}}",
+      "words_many": "Slova: {{count}}",
+      "copy": "Kopírovat",
+      "clear": "Vymazat",
+      "undo": "Vrátit vymazání"
+    },
+    "learnedToast": "Naučeno: „{{word}}“"
   }
 }

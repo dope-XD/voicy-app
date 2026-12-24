@@ -2,7 +2,7 @@ use clap::Parser;
 use std::path::PathBuf;
 
 #[derive(Parser, Debug, Clone, Default)]
-#[command(name = "handy", about = "Voicy - Speech to Text")]
+#[command(name = "voicy", about = "Voicy - Speech to Text")]
 pub struct CliArgs {
     /// Start with the main window hidden
     #[arg(long)]
@@ -13,17 +13,17 @@ pub struct CliArgs {
     pub no_tray: bool,
 
     /// Toggle transcription on/off (sent to the running instance, or starts
-    /// recording once Handy has launched)
+    /// recording once Voicy has launched)
     #[arg(long)]
     pub toggle_transcription: bool,
 
     /// Toggle transcription with post-processing on/off (sent to the running
-    /// instance, or starts recording once Handy has launched)
+    /// instance, or starts recording once Voicy has launched)
     #[arg(long)]
     pub toggle_post_process: bool,
 
     /// Cancel the current operation (sent to the running instance; does
-    /// nothing if Handy isn't running yet)
+    /// nothing if Voicy isn't running yet)
     #[arg(long)]
     pub cancel: bool,
 
@@ -60,6 +60,12 @@ pub struct CliArgs {
     /// Repeat the transcription N times (best_ms reports the fastest run).
     #[arg(long, value_name = "N")]
     pub repeat: Option<usize>,
+
+    /// Play --transcribe-file through the live dictation path at real speed,
+    /// then format it at this edit level (light, medium or high), and report
+    /// how long the text took to be ready after the last sample.
+    #[arg(long, value_name = "LEVEL")]
+    pub replay: Option<String>,
 
     /// Emit --transcribe-file results as JSON.
     #[arg(long)]

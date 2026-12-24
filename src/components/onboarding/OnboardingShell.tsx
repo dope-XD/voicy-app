@@ -33,7 +33,7 @@ export const OnboardingShell: React.FC<OnboardingShellProps> = ({
       data-onboarding=""
       className="h-screen w-full flex overflow-hidden bg-background select-none cursor-default"
     >
-      {/* Disabled buttons go neutral so the only pink one is the next step.
+      {/* Disabled buttons go neutral so the only orange one is the next step.
           The column is capped so a long row truncates instead of widening. */}
       <div className="relative m-auto grid h-[600px] w-[720px] shrink-0 grid-cols-[minmax(0,1fr)] grid-rows-[48px_1fr_76px] font-ui text-body leading-[1.6] text-text antialiased [&_button:disabled]:border-line [&_button:disabled]:bg-wash [&_button:disabled]:text-ink-3 [&_button:disabled]:opacity-100">
         <div className="relative flex items-center justify-between ps-[28px] pe-[20px]">
@@ -51,7 +51,7 @@ export const OnboardingShell: React.FC<OnboardingShellProps> = ({
                   key={i}
                   className={`h-[4px] rounded-[2px] transition-[width,background-color] duration-300 ease-glide ${
                     i === progress.index
-                      ? "w-[28px] bg-background-ui"
+                      ? "w-[28px] bg-control"
                       : i < progress.index
                         ? "w-[14px] bg-ink-3"
                         : "w-[14px] bg-line"
@@ -71,7 +71,7 @@ export const OnboardingShell: React.FC<OnboardingShellProps> = ({
               <button
                 type="button"
                 onClick={onBack}
-                className="-ms-[12px] cursor-pointer rounded-lg border border-transparent px-[12px] py-[7.5px] text-body font-medium text-ink-2 transition-colors hover:bg-wash hover:text-text focus:outline-none focus-visible:ring-1 focus-visible:ring-logo-primary"
+                className="-ms-[12px] cursor-pointer rounded-control border border-transparent px-[12px] py-[7.5px] text-body font-medium text-ink-2 transition-colors hover:bg-wash hover:text-text focus:outline-none focus-visible:ring-1 focus-visible:ring-focus"
               >
                 {t("onboarding.shell.back")}
               </button>
@@ -79,7 +79,7 @@ export const OnboardingShell: React.FC<OnboardingShellProps> = ({
               <span />
             ))}
           <div
-            className={`ms-auto min-w-0 text-small ${hintTone === "warning" ? "text-warning" : "text-ink-3"}`}
+            className={`ms-auto min-w-0 text-small ${hintTone === "warning" ? "text-warning" : "text-ink-2"}`}
           >
             {hint}
           </div>

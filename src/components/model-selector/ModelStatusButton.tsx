@@ -30,34 +30,32 @@ const ModelStatusButton: React.FC<ModelStatusButtonProps> = ({
   const getStatusColor = (status: ModelStatus): string => {
     switch (status) {
       case "ready":
-        return busy
-          ? "bg-moss animate-pulse motion-reduce:animate-none"
-          : "bg-moss";
+        return busy ? "bg-ok animate-lamp-blink" : "bg-ok";
       case "loading":
-        return "bg-warning animate-pulse";
+        return "bg-warning animate-lamp-blink";
       case "downloading":
-        return "bg-logo-primary animate-pulse";
+        return "bg-control animate-lamp-blink";
       case "verifying":
-        return "bg-background-ui animate-pulse";
+        return "bg-control animate-lamp-blink";
       case "error":
         return "bg-error";
       case "unloaded":
-        return "bg-ink-3";
+        return "bg-line-strong";
       case "none":
         return "bg-error";
       default:
-        return "bg-ink-3";
+        return "bg-line-strong";
     }
   };
 
   return (
     <button
       onClick={onClick}
-      className={`flex items-center gap-2 hover:text-text transition-colors ${className}`}
+      className={`flex cursor-pointer items-center gap-2 rounded-chip outline-none transition-colors duration-100 hover:text-text focus-visible:outline-2 focus-visible:outline-focus ${className}`}
       title={`Model status: ${displayText}`}
     >
-      <div className={`w-2 h-2 rounded-full ${getStatusColor(status)}`} />
-      <span className="max-w-28 truncate">{displayText}</span>
+      <div className={`size-[8px] rounded-[2px] ${getStatusColor(status)}`} />
+      <span className="max-w-44 truncate">{displayText}</span>
       <svg
         className={`w-3 h-3 transition-transform ${isDropdownOpen ? "rotate-180" : ""}`}
         fill="none"

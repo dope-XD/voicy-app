@@ -14,8 +14,14 @@ src-tauri/gen
 
 # Generated files
 src/bindings.ts
+src/assets/licences.json
 src-tauri/src/catalog/catalog.json
 
 # Misc
 .DS_Store
 *.log
+
+# Bundled packages
+packages/voicy-models/lib
+packages/voicy-models/catalog.json
+src-tauri/crates

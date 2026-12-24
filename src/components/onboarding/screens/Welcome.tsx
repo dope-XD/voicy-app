@@ -8,19 +8,19 @@ import {
   LanguageSearchField,
   useLanguagePicker,
 } from "../../shared/LanguagePicker";
-import HandyTextLogo from "../../icons/HandyTextLogo";
+import { VoicyWordmark } from "../../brand/VoicyWordmark";
 import { OnboardingShell, ScreenHeader } from "../OnboardingShell";
 import { AppLanguageMenu } from "../AppLanguageMenu";
 import { useOnboardingStore } from "../onboardingStore";
 import { CHINESE_SCRIPTS, isChinese } from "@/lib/utils/languageSuggestions";
 import { CURATED_ASR, isWeakLanguage } from "@/lib/models/catalog";
-import { modelMatchesLanguage } from "@handy-computer/models";
+import { modelMatchesLanguage } from "@voicy/models";
 import { getSupportedLanguage } from "@/i18n";
 import { languageList } from "@/lib/constants/languages";
 import { useSettings } from "@/hooks/useSettings";
 
-// The mascot waves on the first visit only.
-let waved = false;
+// The tile makes its entrance on the first visit only.
+let greeted = false;
 
 interface WelcomeProps {
   progress: { index: number; count: number };
@@ -45,9 +45,9 @@ export const Welcome: React.FC<WelcomeProps> = ({ progress, onContinue }) => {
       });
     },
   });
-  const [wave] = useState(() => !waved);
+  const [enter] = useState(() => !greeted);
   useEffect(() => {
-    waved = true;
+    greeted = true;
     const id = setTimeout(
       () => picker.inputRef.current?.focus({ preventScroll: true }),
       50,
@@ -94,15 +94,15 @@ export const Welcome: React.FC<WelcomeProps> = ({ progress, onContinue }) => {
     >
       <div className="flex h-full min-h-0 flex-col items-center px-gutter pt-[6px] pb-[4px] text-center">
         <div className="mb-[10px] inline-flex items-end gap-[8px] leading-none">
-          <Mascot size={54} animation={wave ? "wave" : null} />
-          <HandyTextLogo width={112} className="mb-[4px] block" />
+          <Mascot size={54} animation={enter ? "wave" : null} />
+          <VoicyWordmark height={43} className="mb-[4px] block text-text" />
         </div>
         <ScreenHeader
           title={t("onboarding.welcome.title")}
           sub={t("onboarding.welcome.subtitle")}
         />
 
-        <div className="mt-lead flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-panel border-[1.5px] border-line-strong bg-background">
+        <div className="mt-lead flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-panel bg-surface shadow-[var(--shadow-panel)]">
           <LanguageSearchField
             picker={picker}
             className="border-b border-line"
@@ -144,9 +144,9 @@ export const Welcome: React.FC<WelcomeProps> = ({ progress, onContinue }) => {
                     role="radio"
                     aria-checked={picked}
                     onClick={() => set({ script: s.id })}
-                    className={`inline-flex h-[34px] cursor-pointer items-center gap-[8px] rounded-control border-[1.5px] bg-background ps-[10px] pe-[14px] text-small font-semibold text-text ${
+                    className={`inline-flex h-[34px] cursor-pointer items-center gap-[8px] rounded-control border-[1.5px] bg-surface ps-[10px] pe-[14px] text-small font-semibold text-text ${
                       picked
-                        ? "border-plum-pick"
+                        ? "border-text"
                         : "border-line-strong hover:border-ink-3"
                     }`}
                   >

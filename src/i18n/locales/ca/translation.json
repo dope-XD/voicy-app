@@ -10,16 +10,29 @@
     "secureInputWarning": "⚠ Dreceres blocades per l'entrada segura",
     "language": "Llengua",
     "autoLanguage": "Automàtica",
-    "otherLanguages": "Altres llengües"
+    "otherLanguages": "Altres llengües",
+    "updated": "Voicy actualitzat",
+    "updatedBody": "Ara tens la versió {version}."
   },
   "sidebar": {
-    "general": "General",
+    "general": "Configuració",
     "models": "Models",
     "advanced": "Avançat",
     "postProcessing": "Postprocessament",
     "history": "Historial",
     "debug": "Depuració",
-    "about": "Quant a"
+    "about": "Quant a",
+    "home": "Inici",
+    "navigation": "Navegació",
+    "holdToTalk": "Mantén premut per dictar a qualsevol lloc",
+    "notes": "Notes",
+    "dictionary": "Diccionari",
+    "style": "Estil",
+    "learning": "Aprenentatge",
+    "focusMode": "Mode Concentració",
+    "focusModeHint": "Més tranquil, pensat per al TDAH",
+    "moreSettings": "Més opcions",
+    "fewerSettings": "Menys opcions"
   },
   "onboarding": {
     "customModelDescription": "Sense suport oficial",
@@ -109,7 +122,8 @@
       "hint": {
         "pickOne": "Trieu almenys una llengua",
         "weak_one": "{{languages}}: cap model l'entén bé encara",
-        "weak_other": "{{languages}}: cap model les entén bé encara"
+        "weak_other": "{{languages}}: cap model les entén bé encara",
+        "weak_many": "{{languages}}: cap model les entén bé encara"
       }
     },
     "download": {
@@ -170,7 +184,7 @@
     },
     "try": {
       "title": "Proveu-ho!",
-      "subtitle": "El Voicy és a la cantonada per guiar-vos",
+      "subtitle": "El Voicy és a la cantonada i et guia pas a pas",
       "noteLabel": "Nota",
       "placeholder": "Nota nova",
       "hold": "Manteniu premut <keys/> i parleu.",
@@ -179,12 +193,10 @@
       "tapAgain": "Torneu a prémer <keys/> quan acabeu.",
       "watch": "Mireu la nota.",
       "changeKeys": "Canvia la drecera, {{keys}}",
-      "doneHold": "Xoqueu-la! Això era mantenir premut.",
+      "doneHold": "Això era mantenir premut.",
       "doneHoldNext": "Ara, la manera sense mans.",
-      "doneTap": "Xoqueu-la! Això era prémer una vegada.",
+      "doneTap": "Això era prémer una vegada.",
       "doneTapNext": "Ara proveu de mantenir-les premudes mentre parleu.",
-      "giveFive": "Ho heu aconseguit! Xoqueu-la",
-      "highFive": "Xoqueu-la",
       "slowLine": "{{name}} ha trigat {{wait}} en aquest ordinador. <faster>Proveu un model més ràpid</faster>",
       "nothingTyped": "Mmm, no ha arribat res.",
       "nothingTypedSub": "Feu clic primer a la nota i torneu-ho a provar.",
@@ -194,14 +206,14 @@
       "noWordsSub": "Torneu-ho a provar i digueu una frase sencera.",
       "finish": "Acaba",
       "skip": "Omet",
-      "seconds": "{{value}} s"
+      "seconds": "{{value}} s",
+      "gotIt": "Ja ho tens."
     },
     "done": {
       "title": "Tot a punt",
       "subMac": "El Voicy ja és a la barra de menús. Manteniu premut o premeu <keys/> a qualsevol aplicació per parlar.",
       "subTray": "El Voicy ja és a la safata del sistema. Manteniu premut o premeu <keys/> a qualsevol aplicació per parlar.",
       "hint": "Podeu canviar-ho més tard a la configuració",
-      "highFiveLabel": "Xoqueu-la",
       "atLogin": "Inicia el Voicy quan entri a la sessió",
       "finish": "Fet",
       "panel": {
@@ -303,7 +315,8 @@
     "addAnother": "Afegeix-ne una altra",
     "remove": "Elimina {{language}}",
     "alreadyAdded_one": "{{languages}} ja està afegida.",
-    "alreadyAdded_other": "{{languages}} ja estan afegides."
+    "alreadyAdded_other": "{{languages}} ja estan afegides.",
+    "alreadyAdded_many": "{{languages}} ja estan afegides."
   },
   "modelSelector": {
     "custom": "Personalitzat",
@@ -328,7 +341,7 @@
       "title": "Configuració de {{model}}"
     },
     "general": {
-      "title": "General",
+      "title": "Dreceres",
       "shortcut": {
         "title": "Dreceres del Voicy",
         "description": "Configura les dreceres de teclat per iniciar l'enregistrament de veu per a la transcripció",
@@ -338,8 +351,8 @@
         "pressKeys": "Premeu les tecles...",
         "bindings": {
           "transcribe": {
-            "name": "Drecera de transcripció",
-            "description": "La drecera de teclat per enregistrar i transcriure la vostra veu."
+            "name": "Prem per parlar",
+            "description": "Mantén premut per dictar i deixa anar per enganxar. Prem una vegada per continuar gravant fins que tornis a prémer."
           },
           "cancel": {
             "name": "Drecera de cancel·lació",
@@ -348,6 +361,18 @@
           "transcribe_with_post_process": {
             "name": "Drecera de postprocessament",
             "description": "Opcional: una drecera específica que sempre aplica postprocessament amb IA a la transcripció."
+          },
+          "hands_free": {
+            "name": "Mans lliures",
+            "description": "Inicia un enregistrament que continua quan deixes anar la tecla. Prem la tecla de parlar o aquesta un altre cop per aturar-lo."
+          },
+          "paste_last": {
+            "name": "Enganxa l'última transcripció",
+            "description": "Torna a enganxar la transcripció més recent allà on tinguis el cursor."
+          },
+          "command_mode": {
+            "name": "Mode Ordre",
+            "description": "Selecciona text, mantén això premut i digues què cal fer-ne: «fes-ho formal», «tradueix-ho a l'hindi». Si no hi ha res seleccionat, el Voicy escriu el que demanis."
           }
         },
         "errors": {
@@ -402,6 +427,7 @@
       "untestedNote": "No s'han provat amb el Voicy. Poden ser més lents o cometre més errors.",
       "untestedHidden_one": "{{count}} model més no està ajustat per al dictat. Cerqueu-lo per trobar-lo.",
       "untestedHidden_other": "{{count}} models més no estan ajustats per al dictat. Cerqueu per trobar-ne algun.",
+      "untestedHidden_many": "{{count}} models més no estan ajustats per al dictat. Cerqueu per trobar-ne algun.",
       "emptyYours": "Encara no hi ha models. Trieu-ne un a sota: es baixa i el Voicy l'utilitza.",
       "showMore": "Mostra'n {{count}} més",
       "showFewer": "Mostra'n menys",
@@ -716,7 +742,12 @@
       "showMore": "Mostra'n més",
       "showLess": "Mostra'n menys",
       "dropTitle": "Deixa anar per transcriure",
-      "dropDescription": "Apareixerà a l'historial."
+      "dropDescription": "Apareixerà a l'historial.",
+      "voicyIntro": "Tot el que has dictat, primer el més recent.",
+      "showSpoken": "Mostra el que has dit",
+      "showEdited": "Mostra el text editat",
+      "listen": "Escolta",
+      "hidePlayer": "Amaga el reproductor"
     },
     "debug": {
       "title": "Depuració",
@@ -742,7 +773,7 @@
       "updateChecks": {
         "label": "Comproveu si hi ha actualitzacions",
         "description": "Comprova automàticament si hi ha versions noves del Voicy",
-        "lockedDescription": "Desactivat per la configuració del sistema (HANDY_DISABLE_UPDATER)"
+        "lockedDescription": "Desactivat per la configuració del sistema (VOICY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
         "title": "Previsualització de les novetats",
@@ -775,7 +806,12 @@
       },
       "soundTheme": {
         "label": "Tema de so",
-        "description": "Trieu un tema de so per als avisos d'inici i d'aturada de l'enregistrament"
+        "description": "Trieu un tema de so per als avisos d'inici i d'aturada de l'enregistrament",
+        "deck": "Platina de casset",
+        "marimba": "Marimba",
+        "pop": "Pop",
+        "custom": "Personalitzat",
+        "play": "Reprodueix tots dos sons"
       },
       "wordCorrectionThreshold": {
         "title": "Llindar de correcció de paraules",
@@ -882,13 +918,8 @@
       },
       "sourceCode": {
         "title": "Codi font",
-        "description": "Consulta el codi font i col·laboreu-hi",
+        "description": "El codi i l'historial de versions del Voicy",
         "button": "Mostra al GitHub"
-      },
-      "supportDevelopment": {
-        "title": "Dona suport al desenvolupament",
-        "description": "Ajudeu-nos a continuar desenvolupant el Voicy",
-        "button": "Feu una donació"
       },
       "acknowledgments": {
         "title": "Agraïments",
@@ -897,7 +928,28 @@
           "description": "Biblioteca de tensors d'alt rendiment per a la inferència d'aprenentatge automàtic al dispositiu",
           "details": "La transcripció local de veu a text del Voicy es basa en el transcribe.cpp i el ggml. Gràcies a la gran feina de Georgi Gerganov i dels col·laboradors."
         }
+      },
+      "licences": {
+        "title": "Llicències",
+        "description": "El treball de codi obert en què es basa el Voicy, amb cada llicència completa",
+        "button": "Mostra les llicències",
+        "search": "Cerca paquets"
       }
+    },
+    "hindiScript": {
+      "title": "Escriptura de l'hindi",
+      "description": "Com escriu el Voicy l'hindi que parles. El hinglish fa servir lletres llatines, com fa la majoria de gent als xats.",
+      "options": {
+        "hinglish": "Hinglish",
+        "devanagari": "Devanagari"
+      }
+    },
+    "page": {
+      "general": "General",
+      "search": "Cerca opcions",
+      "clearSearch": "Esborra la cerca",
+      "noResults": "Cap opció coincideix",
+      "noResultsHint": "Prova-ho amb menys paraules o amb el nom del que vols canviar."
     }
   },
   "footer": {
@@ -987,12 +1039,231 @@
   "secureInput": {
     "blockedWithCulprit_one": "{{name}} pot estar blocant 1 drecera",
     "blockedWithCulprit_other": "{{name}} pot estar blocant {{count}} dreceres",
+    "blockedWithCulprit_many": "{{name}} pot estar blocant {{count}} dreceres",
     "blockedNoCulprit_one": "El macOS està blocant temporalment 1 drecera",
     "blockedNoCulprit_other": "El macOS està blocant temporalment {{count}} dreceres",
+    "blockedNoCulprit_many": "El macOS està blocant temporalment {{count}} dreceres",
     "recorderBlockedWithCulprit": "{{name}} pot estar blocant els canvis de dreceres",
     "recorderBlockedNoCulprit": "El macOS està blocant temporalment els canvis de dreceres",
     "learnMore": "Com es resol",
     "recorderBlocked": "Ara no se'n poden enregistrar dreceres: l'entrada segura del macOS bloca els esdeveniments de tecla. Resol primer l'avís d'entrada segura.",
     "dismiss": "Descarta"
+  },
+  "home": {
+    "greeting": {
+      "morning": "Bon dia",
+      "afternoon": "Bona tarda",
+      "evening": "Bon vespre",
+      "night": "Treballant fins tard"
+    },
+    "subtitleBefore": "Mantén premuda",
+    "subtitleAfter": "a qualsevol aplicació i parla.",
+    "stats": {
+      "words": "Paraules aquesta setmana",
+      "dictations": "Dictats aquesta setmana",
+      "saved": "Estalvi respecte a teclejar"
+    },
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "minutes_many": "{{count}} min",
+    "hours_one": "{{count}} h",
+    "hours_other": "{{count}} h",
+    "hours_many": "{{count}} h",
+    "keys": {
+      "pushToTalk": "Prem per parlar",
+      "handsFree": "Mans lliures",
+      "pasteLast": "Enganxa l'última transcripció",
+      "cancel": "Cancel·la",
+      "command": "Mode Ordre"
+    },
+    "recent": "Recents",
+    "justNow": "Ara mateix",
+    "copy": "Copia",
+    "empty": {
+      "title": "Encara no has dictat res",
+      "body": "Posa el cursor on vulguis, mantén premuda la drecera i parla. Les paraules apareixen just on escrius."
+    },
+    "setup": {
+      "title": "Preparant el Voicy",
+      "body": "Baixant {{model}}, el model de veu més adequat per a aquest ordinador. Pots continuar treballant.",
+      "size": "{{done}} de {{total}} MB"
+    },
+    "copied": "Copiat",
+    "focus": {
+      "holdToTalk": "Mantén premut per parlar",
+      "howItWorks": "Parla i deixa anar. Les paraules apareixen on hi ha el cursor.",
+      "last": "Últim dictat",
+      "wrongPlace": "Ha anat al lloc equivocat? Torna-ho a enganxar amb",
+      "saved": "Aquesta setmana t'has estalviat uns {{time}} de teclejar.",
+      "allShortcuts": "Totes les dreceres",
+      "hideShortcuts": "Amaga les dreceres"
+    },
+    "shortcuts": "Dreceres"
+  },
+  "voicy": {
+    "style": {
+      "byApp": "Edició per aplicació",
+      "byAppFooter": "El Voicy mira en quina aplicació escrius i edita en conseqüència. Les teves paraules originals sempre es guarden a Historial.",
+      "categories": {
+        "personal": "Missatges personals",
+        "work": "Missatges de feina",
+        "email": "Correu",
+        "other": "Tota la resta",
+        "code": "Editors de codi i terminals"
+      },
+      "tones": {
+        "formal": "Formal",
+        "casual": "Informal",
+        "veryCasual": "Molt informal"
+      },
+      "cleanup": "Neteja",
+      "smartCleanup": "Neteja amb IA",
+      "smartCleanupHint": "Un petit model local corregeix el que el reconeixement de veu no pot: rectificacions («a les 5, no, a les 6»), llistes parlades i divagacions.",
+      "fillers": "Treu les repeticions",
+      "fillersHint": "«el el» passa a ser «el». Les repeticions volgudes, com «jaldi jaldi», es queden.",
+      "voiceCommands": "Format parlat",
+      "voiceCommandsHint": "Digues «new line», «new paragraph», «comma» o «question mark». En hindi: «nayi line», «naya para».",
+      "ai": {
+        "title": "IA local",
+        "footer": "Funciona al teu ordinador amb Ollama. Res del que dius s'envia enlloc. El model allibera la memòria després de dos minuts de descans.",
+        "engine": "Ollama",
+        "running_one": "En marxa amb {{count}} model instal·lat",
+        "running_other": "En marxa amb {{count}} models instal·lats",
+        "running_many": "En marxa amb {{count}} models instal·lats",
+        "notRunning": "No està en marxa. La neteja intel·ligent i el Mode Ordre la necessiten.",
+        "on": "A punt",
+        "off": "Desactivat",
+        "cleanupModel": "Model de neteja",
+        "cleanupModelHint": "Aquí el millor és petit i ràpid.",
+        "commandModel": "Model del Mode Ordre",
+        "commandModelHint": "Aquí com més gran millor; només s'executa quan ho demanes.",
+        "auto": "Automàtic ({{model}})",
+        "autoNone": "Automàtic",
+        "suggest": "Per a una neteja més ràpida que deixi espai al model de veu a la GPU, afegeix un model petit:",
+        "install": "Instal·la Ollama des d'ollama.com i afegeix un model petit:"
+      },
+      "polish": "Poleix cada dictat",
+      "polishHint": "Puntuació, majúscules i gramàtica bàsica correctes en tot el que dius, en menys d'un segon amb un model petit.",
+      "recognition": "Com et sent",
+      "whisperBoost": "Reforç de xiuxiueig",
+      "whisperBoostHint": "Apuja la veu baixa, perquè un xiuxiueig o un micròfon llunyà se sentin bé igualment. La parla normal queda com està.",
+      "voiceFocus": "Centra't en la meva veu",
+      "voiceFocusHint": "El Voicy aprèn la teva veu amb els primers dictats i després elimina altres persones que parlen a prop. Si parleu alhora, ho conserva tot i segueix la veu més propera.",
+      "voiceFocusRelearn": "Torna a aprendre la meva veu",
+      "voiceFocusReset": "Oblidada. El Voicy tornarà a aprendre la teva veu amb els pròxims dictats.",
+      "contextNames": "Fes servir els noms de la pantalla",
+      "contextNamesHint": "Quan comences a parlar, el Voicy llegeix el títol del xat o de la finestra i el text que respons, perquè els noms surtin ben escrits. Només ho llegeix en aquell moment i no ho desa mai.",
+      "grammar": "Gramàtica",
+      "grammarBest": "Millor",
+      "grammarFast": "Més ràpida",
+      "grammarBestHint": "Fa servir un model local més gran que detecta uns quants errors gramaticals més. Necessita una targeta gràfica d'11 GB o més; en les més petites comparteix memòria amb el reconeixement de veu i ho alenteix tot.",
+      "grammarFastHint": "Gairebé instantània. Els errors comuns en anglès (temps verbals, concordança, «since three years», «I am agree») es corregeixen primer amb regles integrades i un petit model local poleix la resta.",
+      "format": {
+        "title": "Format",
+        "smart": "Format intel·ligent",
+        "smartHint": "El model propi del Voicy ordena el que dius: paràgrafs, llistes numerades quan dius «primer… segon…» i correus amb salutació i comiat.",
+        "layout": "Disposició",
+        "standard": "Estàndard",
+        "scannable": "Fàcil de fullejar",
+        "standardHint": "Paràgrafs tal com els dius, amb llistes quan enumeres coses.",
+        "scannableHint": "Paràgrafs curts amb una idea cadascun, i pics sempre que enumeres tres coses o més. Més fàcil de llegir per sobre.",
+        "missing": "El model de format del Voicy encara no està instal·lat, així que es fa servir el model de neteja general. Es configura sol quan Ollama està en marxa."
+      },
+      "focus": {
+        "title": "Mode Concentració",
+        "mode": "Mode Concentració",
+        "modeHint": "Un Voicy més tranquil, dissenyat pensant en el TDAH: una cosa cada vegada, res que es mogui sol, sense finestres emergents i amb dictats fàcils de fullejar.",
+        "calmMotion": "Moviment tranquil",
+        "calmMotionHint": "Les coses apareixen de mica en mica en lloc de lliscar, i totes les animacions són curtes.",
+        "shortSettings": "Menys opcions",
+        "shortSettingsHint": "Mostra només les opcions que la gent sol canviar. La resta és a Més opcions.",
+        "footer": "Cada part es pot desactivar per separat. El Mode Concentració no afegeix mai ratxes, insígnies ni recordatoris.",
+        "use": "Fes servir el Mode Concentració"
+      },
+      "editing": "Edició",
+      "tone": "To",
+      "levels": {
+        "title": "Nivells d'edició",
+        "none": "Cap",
+        "light": "Lleuger",
+        "medium": "Mitjà",
+        "high": "Alt",
+        "noneHint": "Escriu el que has dit.",
+        "lightHint": "Corregeix crosses, gramàtica, puntuació i lapsus. Les enumeracions es converteixen en llistes.",
+        "mediumHint": "També treu repeticions i escurça les frases maldestres.",
+        "highHint": "També ho reescriu en un text breu i polit. Es comproven els noms, els números, les dates i cada «no» i «potser»; si en falta algun, el Voicy fa servir el nivell Lleuger.",
+        "said": "Tu dius",
+        "types": "El Voicy escriu",
+        "noneExample": "um so I think we should we should probably move the demo to Thursday no wait Friday because the client the client is travelling on Thursday",
+        "lightExample": "So I think we should probably move the demo to Friday because the client is travelling on Thursday.",
+        "mediumExample": "I think we should probably move the demo to Friday, because the client is travelling on Thursday.",
+        "highExample": "We should probably move the demo to Friday, as the client is travelling on Thursday."
+      }
+    },
+    "dictionary": {
+      "title": "Diccionari",
+      "intro": "Ensenya les teves paraules al Voicy. També aprèn sol: corregeix una paraula després que el Voicy l'escrigui i la pròxima vegada l'encertarà.",
+      "tabs": {
+        "replacements": "Correccions",
+        "words": "Paraules",
+        "snippets": "Fragments"
+      },
+      "add": "Afegiu",
+      "remove": "Treu",
+      "addSnippet": "Afegeix un fragment",
+      "wordPlaceholder": "Un nom, marca o terme, p. ex. Deepak",
+      "wordsFooter": "Les paraules d'aquí ajuden el model de veu a sentir bé els noms i termes des del principi.",
+      "wordsEmptyTitle": "Encara no hi ha paraules",
+      "wordsEmptyBody": "Afegeix noms, productes i argot que facis servir sovint.",
+      "heardPlaceholder": "Quan el Voicy senti",
+      "writtenPlaceholder": "Escriu-ho com a",
+      "replacementsFooter": "Les correccions apreses s'activen quan fas el mateix canvi dues vegades. Els noms s'activen de seguida.",
+      "replacementsEmptyTitle": "Encara no hi ha res per corregir",
+      "replacementsEmptyBody": "Quan corregeixes una paraula després de dictar, el Voicy se n'adona i la mostra aquí.",
+      "learned": "Apresa",
+      "waiting": "Esperant una repetició",
+      "yours": "Afegida per tu",
+      "triggerPlaceholder": "Quan dic…  p. ex. «la meva adreça»",
+      "expansionPlaceholder": "Escriu això en lloc seu",
+      "snippetsFooter": "Digues la frase en qualsevol punt d'un dictat i el Voicy escriu el text complet.",
+      "snippetsEmptyTitle": "Encara no hi ha fragments",
+      "snippetsEmptyBody": "Desa adreces, enllaços, signatures i respostes que escrius una vegada i una altra."
+    },
+    "learning": {
+      "intro": "El Voicy millora com més el fas servir. Cada correcció que fas després que escrigui és una lliçó que es queda en aquest ordinador.",
+      "stats": {
+        "learned": "Paraules apreses",
+        "corrections": "Correccions detectades",
+        "apps": "Aplicacions amb el teu estil"
+      },
+      "how": "Què aprèn el Voicy",
+      "fromCorrections": "Aprèn de les meves correccions",
+      "fromCorrectionsHint": "Després d'escriure, el Voicy torna a llegir només el camp on ha escrit, durant 40 segons com a màxim, i anota les paraules que corregeixes. Els camps de contrasenya no es llegeixen mai.",
+      "habits": "Adapta l'estil a cada aplicació",
+      "habitsHint": "Si sempre esborres el punt final al WhatsApp, el Voicy deixa de posar-lo allà.",
+      "usage": "El teu Voicy",
+      "usageFooter": "La neteja intel·ligent només s'executa quan un dictat la necessita, i així el Voicy es manté ràpid i lleuger.",
+      "dictations": "Dictats",
+      "words": "Paraules escrites",
+      "aiShare": "Han necessitat neteja intel·ligent",
+      "pending": "Correccions que esperen una repetició",
+      "reset": "Esborra el que ha après el Voicy",
+      "resetHint": "Oblida les correccions apreses, els teus canvis i els hàbits per aplicació. Es queden les paraules i els fragments que has afegit.",
+      "resetButton": "Esborra…",
+      "keep": "Cancel·la",
+      "confirmReset": "Esborra l'aprenentatge",
+      "privacy": "Tot això és a voicy.db, a la carpeta de dades del Voicy. No es puja res."
+    },
+    "notes": {
+      "intro": "Un bloc per pensar en veu alta. Dicta aquí i després copia-ho on calgui.",
+      "placeholder": "Mantén premuda la drecera i comença a parlar…",
+      "words_one": "{{count}} paraula",
+      "words_other": "{{count}} paraules",
+      "words_many": "{{count}} paraules",
+      "copy": "Copia",
+      "clear": "Neteja",
+      "undo": "Desfés l'esborrat"
+    },
+    "learnedToast": "«{{word}}» apresa"
   }
 }

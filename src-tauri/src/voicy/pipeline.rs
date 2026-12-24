@@ -1,17 +1,17 @@
 //! Voicy's text pipeline: transcript → text that gets typed.
 //!
 //!   tier 0  rules (stutters, spoken formatting, spacing)       every time
-//!   tier 1  AI cleanup via a small local model                 only when needed
+//!   tier 1  the formatter, at the app's edit level             unless it's None
 //!   tier 2  your dictionary, snippets, and the app's tone      every time
 //!
-//! The AI pass is gated (most dictations skip it entirely) and guarded (its
-//! output is discarded if it adds words), so it can only ever make text better.
+//! The formatter may reword as much as the level allows, but its output is
+//! discarded if it changes what you said (see `guard.rs`).
 
 use log::{debug, info, warn};
 use std::time::{Duration, Instant};
 use tauri::AppHandle;
 
-use super::config::{self, Tone};
+use super::config::{self, EditLevel, Tone};
 use super::context::{self, ForegroundApp};
 use super::{gate, guard, llm, rules, store};
 
@@ -120,9 +120,6 @@ async fn ai_cleanup(
     cfg: &config::VoicyConfig,
     model: &str,
     text: &str,
-    // True when the text needs a rewrite (self-correction, list, run-on);
-    // false for a polish, which must keep every word.
-    rewrite: bool,
     replacements: &[store::Replacement],
 ) -> Option<String> {
     let mut system = CLEANUP_SYSTEM.to_string();
@@ -153,16 +150,12 @@ async fn ai_cleanup(
     {
         Ok(out) => {
             debug!("AI cleanup with {model} took {:?}", started.elapsed());
-            let ok = if rewrite {
-                guard::accept(text, &out)
-            } else {
-                guard::accept_polish(text, &out)
-            };
-            if ok {
-                Some(out)
-            } else {
-                warn!("AI cleanup output rejected by the guard; keeping rules-only text");
-                None
+            match guard::check(text, &out, EditLevel::Light) {
+                Ok(()) => Some(out),
+                Err(_) => {
+                    warn!("AI cleanup rejected by the meaning check; keeping rules-only text");
+                    None
+                }
             }
         }
         Err(e) => {
@@ -196,13 +189,13 @@ fn tone_for_app(app: &AppHandle, cfg: &config::VoicyConfig, fg: &ForegroundApp) 
 /// Polish needs at least this many words to be worth a model call.
 const POLISH_MIN_WORDS: usize = 4;
 /// Which model should clean this text, or None to keep the rules-only text.
-async fn cleanup_model_for(cfg: &config::VoicyConfig, text: &str) -> Option<(String, bool)> {
+async fn cleanup_model_for(cfg: &config::VoicyConfig, text: &str) -> Option<String> {
     let reason = gate::needs_ai(text);
     let words = text.split_whitespace().count();
     if reason.is_none() && (!cfg.polish || words < POLISH_MIN_WORDS) {
         return None;
     }
-    let status = llm::status_for(cfg).await;
+    let status = llm::known_status(cfg).await;
     let Some(model) = status.cleanup_model else {
         debug!(
             "Cleanup wanted but Ollama has no model (available: {})",
@@ -214,7 +207,17 @@ async fn cleanup_model_for(cfg: &config::VoicyConfig, text: &str) -> Option<(Str
         Some(reason) => info!("AI cleanup ({}) with {model}", reason.as_str()),
         None => debug!("Polishing with {model}"),
     }
-    Some((model, reason.is_some()))
+    Some(model)
+}
+
+/// The model was trained with a handful of names; the closest ones are the
+/// names on screen, then your own words.
+pub(super) fn format_names(app: &AppHandle, replacements: &[store::Replacement]) -> Vec<String> {
+    let mut names = super::names::context_names();
+    names.extend(dictionary_terms(app, replacements));
+    names.dedup();
+    names.truncate(12);
+    names
 }
 
 /// Voicy's own formatting model, when it's installed and smart formatting is
@@ -223,22 +226,17 @@ async fn smart_format(
     app: &AppHandle,
     cfg: &config::VoicyConfig,
     text: &str,
+    level: EditLevel,
     replacements: &[store::Replacement],
 ) -> Option<String> {
     if !cfg.smart_format || text.split_whitespace().count() < super::format::MIN_WORDS {
         return None;
     }
-    if !llm::status_for(cfg).await.format_model {
+    if !llm::known_status(cfg).await.format_model {
         return None;
     }
-    let rewrite = gate::needs_ai(text).is_some();
-    // The model was trained with a handful of names; the closest ones are
-    // the names on screen, then your own words.
-    let mut names = super::names::context_names();
-    names.extend(dictionary_terms(app, replacements));
-    names.dedup();
-    names.truncate(12);
-    super::format::run(&cfg.ollama_url, text, rewrite, &names).await
+    let names = format_names(app, replacements);
+    super::format::run(&cfg.ollama_url, text, level, &names).await
 }
 
 pub async fn process(app: &AppHandle, raw: &str) -> PipelineResult {
@@ -249,14 +247,13 @@ pub async fn process(app: &AppHandle, raw: &str) -> PipelineResult {
     let replacements = store::active_replacements(app);
 
     let mut ai_used = false;
-    if cfg.smart_cleanup {
-        if let Some(formatted) = smart_format(app, &cfg, &text, &replacements).await {
+    let level = context::edit_level_for(&cfg.edit_levels, fg.category());
+    if cfg.smart_cleanup && level != EditLevel::None {
+        if let Some(formatted) = smart_format(app, &cfg, &text, level, &replacements).await {
             text = rules::tidy(&formatted);
             ai_used = true;
-        } else if let Some((model, rewrite)) = cleanup_model_for(&cfg, &text).await {
-            if let Some(cleaned) =
-                ai_cleanup(app, &cfg, &model, &text, rewrite, &replacements).await
-            {
+        } else if let Some(model) = cleanup_model_for(&cfg, &text).await {
+            if let Some(cleaned) = ai_cleanup(app, &cfg, &model, &text, &replacements).await {
                 text = rules::tidy(&cleaned);
                 ai_used = true;
             }
@@ -285,6 +282,22 @@ pub async fn process(app: &AppHandle, raw: &str) -> PipelineResult {
     store::bump(app, if ai_used { "ai_cleanups" } else { "rules_only" }, 1);
 
     PipelineResult { text }
+}
+
+/// What a dictation at `level` becomes, before names, snippets and tone.
+/// Counts nothing: for `--replay`.
+pub async fn preview(app: &AppHandle, raw: &str, level: EditLevel) -> String {
+    let cfg = config::get(app);
+    let mut text = rules::run(raw, cfg.remove_fillers, cfg.voice_commands);
+    let replacements = store::active_replacements(app);
+    if let Some(formatted) = smart_format(app, &cfg, &text, level, &replacements).await {
+        text = rules::tidy(&formatted);
+    }
+    super::format::layout(
+        &rules::punctuate(&text),
+        context::AppCategory::Other,
+        cfg.scannable,
+    )
 }
 
 #[cfg(test)]
@@ -324,11 +337,7 @@ mod live_tests {
                 )
                 .await
                 .unwrap_or_else(|e| format!("ERROR {e}"));
-                let ok = if reason.is_some() {
-                    guard::accept(&rules, &out)
-                } else {
-                    guard::accept_polish(&rules, &out)
-                };
+                let ok = guard::check(&rules, &out, EditLevel::Light).is_ok();
                 let final_text =
                     rules::punctuate(&if ok { rules::tidy(&out) } else { rules.clone() });
                 println!(

@@ -15,7 +15,7 @@ pub fn voicy_get_config(app: AppHandle) -> VoicyConfig {
 #[tauri::command]
 #[specta::specta]
 pub fn voicy_set_config(app: AppHandle, config: VoicyConfig) -> Result<(), String> {
-    config::set(&app, config)
+    config::update(&app, |cfg| *cfg = cfg.with_choices(config))
 }
 
 /// Forget the learned voice; voice focus learns it again from the next

@@ -6,28 +6,25 @@ interface SettingsGroupProps {
   children: React.ReactNode;
 }
 
+/** A panel set into the case, with its name printed above it. */
 export const SettingsGroup: React.FC<SettingsGroupProps> = ({
   title,
   description,
   children,
-}) => {
-  return (
-    <section className="space-y-[6px]">
-      {title && (
-        <div className="px-4">
-          <h2 className="text-[13px] font-semibold tracking-[-0.01em] text-ink-2">
-            {title}
-          </h2>
-          {description && (
-            <p className="text-[12px] leading-[18px] text-ink-3 mt-[2px]">
-              {description}
-            </p>
-          )}
-        </div>
-      )}
-      <div className="bg-surface rounded-[12px] shadow-[var(--shadow-card)] overflow-visible">
-        <div className="divide-y divide-line">{children}</div>
+}) => (
+  <section className="w-full space-y-2">
+    {title && (
+      <div className="px-1">
+        <h2 className="text-[13px] font-semibold text-text">{title}</h2>
+        {description && (
+          <p className="mt-[2px] text-[12.5px] leading-[18px] text-ink-2">
+            {description}
+          </p>
+        )}
       </div>
-    </section>
-  );
-};
+    )}
+    <div className="divide-y divide-line overflow-visible rounded-panel bg-surface shadow-[var(--shadow-panel)]">
+      {children}
+    </div>
+  </section>
+);

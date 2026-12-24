@@ -1,6 +1,6 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
-import type { CatalogModel } from "@handy-computer/models";
+import type { CatalogModel } from "@voicy/models";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { GradeChip } from "@/components/shared/GradeChip";
 import { SpeedBars, speedLevel } from "@/components/shared/SpeedBars";
@@ -36,7 +36,7 @@ export const rowGrid = (actions: boolean) =>
   `grid ${actions ? "grid-cols-[18px_minmax(0,1fr)_auto_24px]" : "grid-cols-[18px_minmax(0,1fr)_auto]"} items-center gap-x-[10px]`;
 
 export const CODE_CLASS =
-  "text-tag font-semibold leading-[14px] tracking-[0.02em] text-ink-3 uppercase";
+  "text-tag font-semibold leading-[14px] tracking-[0.02em] text-ink-2";
 
 /** A part's view-transition name (onboarding's moves), or nothing. */
 export type VtName = (part?: string) => Record<string, string> | undefined;
@@ -234,7 +234,7 @@ export const Values: React.FC<{
       </SpeedTip>
       <span
         {...vt?.("s")}
-        className="whitespace-nowrap text-label tabular-nums text-ink-3"
+        className="whitespace-nowrap text-label tabular-nums text-ink-2"
       >
         {sizeMb > 0 ? formatModelSize(sizeMb) : "—"}
       </span>

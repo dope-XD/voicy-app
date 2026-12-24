@@ -32,8 +32,8 @@ export const Switch: React.FC<SwitchProps> = ({
         disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
       />
-      {/* Apple proportions: 38x22 track, 18px knob, springy travel. */}
-      <div className="switch-track relative w-[38px] h-[22px] rounded-full bg-[color-mix(in_srgb,var(--color-text)_16%,transparent)] transition-colors duration-300 ease-[var(--ease-glide)] peer-checked:bg-background-ui peer-focus-visible:ring-2 peer-focus-visible:ring-logo-primary/40 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-surface peer-disabled:opacity-40 after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:size-[18px] after:rounded-full after:bg-white after:shadow-[0_1px_3px_rgb(0_0_0/0.22),0_0_0_0.5px_rgb(0_0_0/0.06)] after:transition-transform after:duration-300 after:ease-[var(--ease-spring)] peer-checked:after:translate-x-[16px] rtl:peer-checked:after:-translate-x-[16px]"></div>
+      {/* A slide switch: a square cap in a slot. On fills the slot with ink. */}
+      <div className="relative w-[40px] h-[22px] rounded-[5px] bg-well shadow-[var(--shadow-well)] transition-colors duration-100 peer-checked:bg-control peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus peer-disabled:opacity-40 after:content-[''] after:absolute after:top-[3px] after:start-[3px] after:h-[16px] after:w-[17px] after:rounded-[3px] after:bg-[linear-gradient(90deg,transparent_7px,var(--color-line-strong)_7px_10px,transparent_10px)] after:bg-key after:shadow-[0_1px_1px_rgb(0_0_0/0.3)] after:transition-transform after:duration-100 after:ease-[var(--ease-glide)] peer-checked:after:translate-x-[17px] rtl:peer-checked:after:-translate-x-[17px]"></div>
     </label>
   );
 };

@@ -2,7 +2,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use clap::Parser;
-use handy_app_lib::CliArgs;
+use voicy_app_lib::CliArgs;
 
 fn main() {
     // Let users pick GTK's display backend even inside the AppImage, whose
@@ -10,31 +10,35 @@ fn main() {
     // #2034; hook workaround for tauri-apps/tauri#8541). Runs first so GTK
     // never sees the forced value.
     #[cfg(target_os = "linux")]
-    handy_app_lib::apply_handy_gdk_backend();
+    voicy_app_lib::apply_voicy_gdk_backend();
 
-    handy_app_lib::webkit_renderer::apply();
+    voicy_app_lib::webkit_renderer::apply();
 
     #[cfg(target_os = "windows")]
     {
         // Avoid overlay/capture layer crashes (#2049). Set before backend
         // initialization, preserving user overrides.
         if std::env::var_os("VK_LOADER_LAYERS_DISABLE").is_none()
-            && !handy_app_lib::env_flag_enabled("HANDY_KEEP_VULKAN_IMPLICIT_LAYERS")
+            && !voicy_app_lib::env_flag_enabled("VOICY_KEEP_VULKAN_IMPLICIT_LAYERS")
         {
             std::env::set_var("VK_LOADER_LAYERS_DISABLE", "~implicit~");
         }
+        // Keep the speech model in the card's own memory. By default ggml maps
+        // it for the CPU, and Windows then left 1 GB of it in ordinary RAM in
+        // some runs, which made speech recognition 7 times slower.
+        std::env::set_var("GGML_VK_DISABLE_HOST_VISIBLE_VIDMEM", "1");
     }
 
     #[cfg(target_os = "linux")]
-    handy_app_lib::disable_gamescope_wsi_layer();
+    voicy_app_lib::disable_gamescope_wsi_layer();
 
     // Transcription worker: runs transcribe.cpp in isolation and never touches
     // Tauri, the CLI, or single-instance handling. Checked after the env setup
     // above so the worker inherits it (e.g. the Vulkan layer opt-out).
-    if handy_app_lib::engine_supervisor::is_worker_invocation() {
-        std::process::exit(handy_app_lib::engine_supervisor::run_worker());
+    if voicy_app_lib::engine_supervisor::is_worker_invocation() {
+        std::process::exit(voicy_app_lib::engine_supervisor::run_worker());
     }
 
     let cli_args = CliArgs::parse();
-    handy_app_lib::run(cli_args)
+    voicy_app_lib::run(cli_args)
 }

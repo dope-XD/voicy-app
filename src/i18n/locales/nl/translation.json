@@ -10,16 +10,29 @@
     "secureInputWarning": "⚠ Sneltoetsen geblokkeerd door Secure Input",
     "language": "Taal",
     "autoLanguage": "Automatisch",
-    "otherLanguages": "Andere talen"
+    "otherLanguages": "Andere talen",
+    "updated": "Voicy is bijgewerkt",
+    "updatedBody": "Je gebruikt nu versie {version}."
   },
   "sidebar": {
-    "general": "Algemeen",
+    "general": "Instellingen",
     "models": "Modellen",
     "advanced": "Geavanceerd",
     "postProcessing": "Naverwerking",
     "history": "Geschiedenis",
     "debug": "Probleemoplossing",
-    "about": "Over Voicy"
+    "about": "Over Voicy",
+    "home": "Start",
+    "navigation": "Navigatie",
+    "holdToTalk": "Houd ingedrukt om overal te dicteren",
+    "notes": "Notities",
+    "dictionary": "Woordenboek",
+    "style": "Stijl",
+    "learning": "Leren",
+    "focusMode": "Focusmodus",
+    "focusModeHint": "Rustiger, prettig bij ADHD",
+    "moreSettings": "Meer instellingen",
+    "fewerSettings": "Minder instellingen"
   },
   "onboarding": {
     "customModelDescription": "Niet officieel ondersteund",
@@ -170,7 +183,7 @@
     },
     "try": {
       "title": "Probeer het maar!",
-      "subtitle": "Voicy staat in de hoek om je er doorheen te helpen",
+      "subtitle": "Voicy zit in de hoek en neemt je stap voor stap mee",
       "noteLabel": "Notitie",
       "placeholder": "Nieuwe notitie",
       "hold": "Houd <keys/> ingedrukt en praat.",
@@ -179,12 +192,10 @@
       "tapAgain": "Tik nogmaals op <keys/> als je klaar bent.",
       "watch": "Kijk naar de notitie.",
       "changeKeys": "Wijzig je sneltoets, {{keys}}",
-      "doneHold": "High five! Dat was ingedrukt houden.",
+      "doneHold": "Dat was ingedrukt houden.",
       "doneHoldNext": "Nu de handsfree manier.",
-      "doneTap": "Top! Dat was tikken.",
+      "doneTap": "Dat was tikken.",
       "doneTapNext": "Probeer ze nu ingedrukt te houden terwijl je praat.",
-      "giveFive": "Gelukt! Geef me een high five",
-      "highFive": "High five",
       "slowLine": "{{name}} deed er {{wait}} over op deze computer. <faster>Probeer een sneller model</faster>",
       "nothingTyped": "Hm, er is niets aangekomen.",
       "nothingTypedSub": "Klik eerst in de notitie en probeer het dan opnieuw.",
@@ -194,14 +205,14 @@
       "noWordsSub": "Probeer het opnieuw en zeg een hele zin.",
       "finish": "Afronden",
       "skip": "Overslaan",
-      "seconds": "{{value}} s"
+      "seconds": "{{value}} s",
+      "gotIt": "Je hebt het door."
     },
     "done": {
       "title": "Alles is klaar",
       "subMac": "Voicy staat nu in je menubalk. Houd <keys/> ingedrukt of tik erop in elke app om te praten.",
       "subTray": "Voicy staat nu in je systeemvak. Houd <keys/> ingedrukt of tik erop in elke app om te praten.",
       "hint": "Je kunt dit later wijzigen in de instellingen",
-      "highFiveLabel": "High five",
       "atLogin": "Voicy starten als ik inlog",
       "finish": "Klaar",
       "panel": {
@@ -328,7 +339,7 @@
       "title": "Instellingen voor {{model}}"
     },
     "general": {
-      "title": "Algemeen",
+      "title": "Sneltoetsen",
       "shortcut": {
         "title": "Sneltoetsen",
         "description": "Configureer sneltoetsen om spraak-naar-tekst-opnames te starten",
@@ -338,8 +349,8 @@
         "pressKeys": "Druk op toetsen...",
         "bindings": {
           "transcribe": {
-            "name": "Sneltoets voor dicteren",
-            "description": "De sneltoets om je stem op te nemen en te transcriberen."
+            "name": "Indrukken om te praten",
+            "description": "Houd ingedrukt om te dicteren, laat los om te plakken. Tik één keer om door te blijven opnemen tot je weer tikt."
           },
           "cancel": {
             "name": "Sneltoets voor annuleren",
@@ -348,6 +359,18 @@
           "transcribe_with_post_process": {
             "name": "Sneltoets voor naverwerking",
             "description": "Optioneel: Een specifieke sneltoets die altijd AI-naverwerking toepast op je transcriptie."
+          },
+          "hands_free": {
+            "name": "Handsfree",
+            "description": "Start een opname die doorloopt nadat je loslaat. Druk op de spreektoets of nogmaals hierop om te stoppen."
+          },
+          "paste_last": {
+            "name": "Laatste transcriptie plakken",
+            "description": "Plakt je meest recente transcriptie opnieuw, waar je cursor ook staat."
+          },
+          "command_mode": {
+            "name": "Opdrachtmodus",
+            "description": "Selecteer tekst, houd dit ingedrukt en zeg wat ermee moet gebeuren: “maak dit formeel”, “vertaal naar het Hindi”. Is er niets geselecteerd, dan schrijft Voicy wat je vraagt."
           }
         },
         "errors": {
@@ -716,7 +739,12 @@
       "showMore": "Meer tonen",
       "showLess": "Minder tonen",
       "dropTitle": "Loslaten om te transcriberen",
-      "dropDescription": "Het verschijnt in de geschiedenis."
+      "dropDescription": "Het verschijnt in de geschiedenis.",
+      "voicyIntro": "Alles wat je hebt gedicteerd, nieuwste eerst.",
+      "showSpoken": "Toon wat je zei",
+      "showEdited": "Toon de bewerkte tekst",
+      "listen": "Luisteren",
+      "hidePlayer": "Speler verbergen"
     },
     "debug": {
       "title": "Probleemoplossing",
@@ -742,7 +770,7 @@
       "updateChecks": {
         "label": "Controleren op updates",
         "description": "Automatisch controleren op nieuwe versies van Voicy",
-        "lockedDescription": "Uitgeschakeld door systeemconfiguratie (HANDY_DISABLE_UPDATER)"
+        "lockedDescription": "Uitgeschakeld door systeemconfiguratie (VOICY_DISABLE_UPDATER)"
       },
       "whatsNewPreview": {
         "title": "Voorbeeld van release-notes",
@@ -775,7 +803,12 @@
       },
       "soundTheme": {
         "label": "Geluidsthema",
-        "description": "Kies een geluidsthema voor feedback bij het starten en stoppen van opnames"
+        "description": "Kies een geluidsthema voor feedback bij het starten en stoppen van opnames",
+        "deck": "Cassettedeck",
+        "marimba": "Marimba",
+        "pop": "Plop",
+        "custom": "Aangepast",
+        "play": "Beide geluiden afspelen"
       },
       "wordCorrectionThreshold": {
         "title": "Drempelwaarde woordcorrectie",
@@ -882,13 +915,8 @@
       },
       "sourceCode": {
         "title": "Broncode",
-        "description": "Bekijk de broncode en draag bij",
+        "description": "De code en versiegeschiedenis van Voicy",
         "button": "Bekijk op GitHub"
-      },
-      "supportDevelopment": {
-        "title": "Ontwikkeling ondersteunen",
-        "description": "Help ons om te blijven bouwen aan Voicy",
-        "button": "Doneren"
       },
       "acknowledgments": {
         "title": "Dankbetuigingen",
@@ -897,7 +925,28 @@
           "description": "Krachtige tensorbibliotheek voor lokale AI-verwerking",
           "details": "Voicy's lokale spraak-naar-tekst is gebouwd op transcribe.cpp en ggml. Met dank aan het geweldige werk van Georgi Gerganov en alle bijdragers."
         }
+      },
+      "licences": {
+        "title": "Licenties",
+        "description": "Het opensourcewerk waarop Voicy is gebouwd, met elke licentie volledig",
+        "button": "Licenties bekijken",
+        "search": "Pakketten zoeken"
       }
+    },
+    "hindiScript": {
+      "title": "Hindi-schrift",
+      "description": "Hoe Voicy het Hindi schrijft dat je spreekt. Hinglish gebruikt Latijnse letters, zoals de meeste mensen Hindi typen in chats.",
+      "options": {
+        "hinglish": "Hinglish",
+        "devanagari": "Devanagari"
+      }
+    },
+    "page": {
+      "general": "Algemeen",
+      "search": "Instellingen zoeken",
+      "clearSearch": "Zoekopdracht wissen",
+      "noResults": "Geen instellingen gevonden",
+      "noResultsHint": "Probeer minder woorden, of de naam van wat je wilt wijzigen."
     }
   },
   "footer": {
@@ -994,5 +1043,218 @@
     "learnMore": "Hoe je dit oplost",
     "recorderBlocked": "Sneltoetsen kunnen nu niet worden opgenomen — Secure Input van macOS blokkeert toetsgebeurtenissen. Los eerst de Secure Input-waarschuwing op.",
     "dismiss": "Sluiten"
+  },
+  "home": {
+    "greeting": {
+      "morning": "Goedemorgen",
+      "afternoon": "Goedemiddag",
+      "evening": "Goedenavond",
+      "night": "Nog laat bezig"
+    },
+    "subtitleBefore": "Vasthouden",
+    "subtitleAfter": "in elke app en praat gewoon.",
+    "stats": {
+      "words": "Woorden deze week",
+      "dictations": "Dictaten deze week",
+      "saved": "Bespaard t.o.v. typen"
+    },
+    "minutes_one": "{{count}} min",
+    "minutes_other": "{{count}} min",
+    "hours_one": "{{count}} u",
+    "hours_other": "{{count}} u",
+    "keys": {
+      "pushToTalk": "Indrukken om te praten",
+      "handsFree": "Handsfree",
+      "pasteLast": "Laatste transcriptie plakken",
+      "cancel": "Annuleren",
+      "command": "Opdrachtmodus"
+    },
+    "recent": "Recent",
+    "justNow": "Zojuist",
+    "copy": "Kopiëren",
+    "empty": {
+      "title": "Nog niets gedicteerd",
+      "body": "Zet je cursor waar je wilt, houd de sneltoets ingedrukt en spreek. Je woorden komen precies waar je typt."
+    },
+    "setup": {
+      "title": "Voicy wordt klaargezet",
+      "body": "{{model}} wordt gedownload, het spraakmodel dat het best bij deze computer past. Je kunt gewoon doorwerken.",
+      "size": "{{done}} van {{total}} MB"
+    },
+    "copied": "Gekopieerd",
+    "focus": {
+      "holdToTalk": "Houd ingedrukt om te praten",
+      "howItWorks": "Spreek en laat dan los. Je woorden verschijnen waar je cursor staat.",
+      "last": "Laatste dictaat",
+      "wrongPlace": "Op de verkeerde plek beland? Plak het opnieuw met",
+      "saved": "Je hebt deze week ongeveer {{time}} typen bespaard.",
+      "allShortcuts": "Alle sneltoetsen",
+      "hideShortcuts": "Sneltoetsen verbergen"
+    },
+    "shortcuts": "Sneltoetsen"
+  },
+  "voicy": {
+    "style": {
+      "byApp": "Bewerken per app",
+      "byAppFooter": "Voicy kijkt in welke app je typt en past de bewerking daarop aan. Je eigen woorden blijven altijd bewaard in Geschiedenis.",
+      "categories": {
+        "personal": "Persoonlijke berichten",
+        "work": "Werkberichten",
+        "email": "E-mail",
+        "other": "Al het andere",
+        "code": "Code-editors en terminals"
+      },
+      "tones": {
+        "formal": "Formeel",
+        "casual": "Informeel",
+        "veryCasual": "Heel informeel"
+      },
+      "cleanup": "Opschonen",
+      "smartCleanup": "Opschonen met AI",
+      "smartCleanupHint": "Een klein lokaal model herstelt wat spraakherkenning niet kan: verbeteringen (“om 5 uur, nee, 6 uur”), gesproken lijstjes en breedsprakigheid.",
+      "fillers": "Haperingen verwijderen",
+      "fillersHint": "“de de” wordt “de”. Bewuste herhalingen zoals “jaldi jaldi” blijven staan.",
+      "voiceCommands": "Gesproken opmaak",
+      "voiceCommandsHint": "Zeg “new line”, “new paragraph”, “comma” of “question mark”. Hindi: “nayi line”, “naya para”.",
+      "ai": {
+        "title": "Lokale AI",
+        "footer": "Draait op je computer via Ollama. Niets wat je zegt wordt ergens heen gestuurd. Het model maakt het geheugen vrij na twee minuten rust.",
+        "engine": "Ollama",
+        "running_one": "Actief met {{count}} geïnstalleerd model",
+        "running_other": "Actief met {{count}} geïnstalleerde modellen",
+        "notRunning": "Niet actief. Slim opschonen en de Opdrachtmodus hebben het nodig.",
+        "on": "Klaar",
+        "off": "Uit",
+        "cleanupModel": "Model voor opschonen",
+        "cleanupModelHint": "Klein en snel is hier het best.",
+        "commandModel": "Model voor de Opdrachtmodus",
+        "commandModelHint": "Groter is hier beter; het draait alleen als je erom vraagt.",
+        "auto": "Automatisch ({{model}})",
+        "autoNone": "Automatisch",
+        "suggest": "Voeg een klein model toe om sneller op te schonen en ruimte over te houden voor het spraakmodel op je GPU:",
+        "install": "Installeer Ollama via ollama.com en voeg dan een klein model toe:"
+      },
+      "polish": "Elk dictaat bijschaven",
+      "polishHint": "Correcte leestekens, hoofdletters en lichte grammatica in alles wat je zegt, binnen een seconde met een klein model.",
+      "recognition": "Jou verstaan",
+      "whisperBoost": "Fluisterversterking",
+      "whisperBoostHint": "Versterkt zachte spraak, zodat fluisteren of een microfoon verder weg toch duidelijk doorkomt. Normale spraak blijft zoals ze is.",
+      "voiceFocus": "Op mijn stem richten",
+      "voiceFocusHint": "Voicy leert je stem van je eerste dictaten en knipt daarna anderen weg die in de buurt praten. Praten jullie door elkaar, dan blijft alles staan en volgt Voicy de dichtstbijzijnde stem.",
+      "voiceFocusRelearn": "Mijn stem opnieuw leren",
+      "voiceFocusReset": "Vergeten. Voicy leert je stem opnieuw van je volgende dictaten.",
+      "contextNames": "Namen op het scherm gebruiken",
+      "contextNamesHint": "Als je begint te praten, leest Voicy de titel van de chat of het venster en de tekst waarop je antwoordt, zodat namen goed gespeld worden. Alleen op dat moment gelezen, nooit bewaard.",
+      "grammar": "Grammatica",
+      "grammarBest": "Beste",
+      "grammarFast": "Snelste",
+      "grammarBestHint": "Gebruikt een groter lokaal model dat een paar extra grammaticafouten vindt. Vereist een videokaart met 11 GB of meer; op kleinere kaarten deelt het geheugen met de spraakherkenning en wordt alles trager.",
+      "grammarFastHint": "Vrijwel direct. Veelgemaakte fouten in het Engels (tijden, congruentie, “since three years”, “I am agree”) worden eerst met ingebouwde regels hersteld, daarna schaaft een klein lokaal model de rest bij.",
+      "format": {
+        "title": "Opmaak",
+        "smart": "Slimme opmaak",
+        "smartHint": "Het eigen model van Voicy deelt in wat je zegt: alinea's, genummerde lijsten als je “ten eerste… ten tweede…” zegt, en e-mails met aanhef en afsluiting.",
+        "layout": "Indeling",
+        "standard": "Standaard",
+        "scannable": "Scanbaar",
+        "standardHint": "Alinea's zoals je ze uitspreekt, met lijsten als je dingen opsomt.",
+        "scannableHint": "Korte alinea's met elk één idee, en opsommingstekens zodra je drie of meer dingen noemt. Makkelijker te overzien.",
+        "missing": "Het opmaakmodel van Voicy is nog niet geïnstalleerd, dus wordt het algemene model gebruikt. Het wordt vanzelf ingesteld als Ollama actief is."
+      },
+      "focus": {
+        "title": "Focusmodus",
+        "mode": "Focusmodus",
+        "modeHint": "Een rustigere Voicy, ontworpen met ADHD in gedachten: één ding tegelijk, niets dat vanzelf beweegt, geen pop-ups en dictaten in de scanbare indeling.",
+        "calmMotion": "Rustige beweging",
+        "calmMotionHint": "Dingen vervagen in beeld in plaats van te schuiven, en elke animatie is kort.",
+        "shortSettings": "Minder instellingen",
+        "shortSettingsHint": "Toont alleen de instellingen die mensen echt wijzigen. De rest staat onder Meer instellingen.",
+        "footer": "Elk onderdeel kan apart uit. De Focusmodus voegt nooit reeksen, badges of herinneringen toe.",
+        "use": "Focusmodus gebruiken"
+      },
+      "editing": "Bewerken",
+      "tone": "Toon",
+      "levels": {
+        "title": "Bewerkingsniveaus",
+        "none": "Geen",
+        "light": "Licht",
+        "medium": "Gemiddeld",
+        "high": "Sterk",
+        "noneHint": "Typt wat je zei.",
+        "lightHint": "Herstelt stopwoorden, grammatica, leestekens en versprekingen. Opsommingen worden lijsten.",
+        "mediumHint": "Schrapt ook herhaling en maakt stroeve zinnen strakker.",
+        "highHint": "Herschrijft ook tot een korte, verzorgde tekst. Namen, getallen, datums en elke “niet” en “misschien” worden gecontroleerd; ontbreekt er één, dan gebruikt Voicy Licht.",
+        "said": "Jij zegt",
+        "types": "Voicy typt",
+        "noneExample": "um so I think we should we should probably move the demo to Thursday no wait Friday because the client the client is travelling on Thursday",
+        "lightExample": "So I think we should probably move the demo to Friday because the client is travelling on Thursday.",
+        "mediumExample": "I think we should probably move the demo to Friday, because the client is travelling on Thursday.",
+        "highExample": "We should probably move the demo to Friday, as the client is travelling on Thursday."
+      }
+    },
+    "dictionary": {
+      "title": "Woordenboek",
+      "intro": "Leer Voicy jouw woorden. Het leert ook zelf: verbeter een woord nadat Voicy het typte en de volgende keer is het goed.",
+      "tabs": {
+        "replacements": "Correcties",
+        "words": "Woorden",
+        "snippets": "Fragmenten"
+      },
+      "add": "Toevoegen",
+      "remove": "Verwijderen",
+      "addSnippet": "Fragment toevoegen",
+      "wordPlaceholder": "Een naam, merk of term, bijv. Deepak",
+      "wordsFooter": "Woorden hier helpen het spraakmodel om namen en termen meteen goed te horen.",
+      "wordsEmptyTitle": "Nog geen woorden",
+      "wordsEmptyBody": "Voeg namen, producten en vaktaal toe die je vaak gebruikt.",
+      "heardPlaceholder": "Als Voicy dit hoort",
+      "writtenPlaceholder": "Schrijf het als",
+      "replacementsFooter": "Geleerde correcties gaan aan nadat je dezelfde verbetering twee keer hebt gemaakt. Namen gaan meteen aan.",
+      "replacementsEmptyTitle": "Nog niets te corrigeren",
+      "replacementsEmptyBody": "Als je na het dicteren een woord verbetert, merkt Voicy dat en zet het hier.",
+      "learned": "Geleerd",
+      "waiting": "Wacht op een herhaling",
+      "yours": "Door jou toegevoegd",
+      "triggerPlaceholder": "Als ik zeg…  bijv. “mijn adres”",
+      "expansionPlaceholder": "Typ dan dit",
+      "snippetsFooter": "Zeg de zin ergens in een dictaat en Voicy typt de volledige tekst.",
+      "snippetsEmptyTitle": "Nog geen fragmenten",
+      "snippetsEmptyBody": "Bewaar adressen, links, handtekeningen en antwoorden die je steeds opnieuw typt."
+    },
+    "learning": {
+      "intro": "Voicy wordt beter naarmate je het meer gebruikt. Elke verbetering die je maakt is een les, bewaard op deze computer.",
+      "stats": {
+        "learned": "Geleerde woorden",
+        "corrections": "Opgemerkte correcties",
+        "apps": "Apps met jouw stijl"
+      },
+      "how": "Wat Voicy leert",
+      "fromCorrections": "Van mijn correcties leren",
+      "fromCorrectionsHint": "Na het typen leest Voicy alleen het veld terug waarin het typte, maximaal 40 seconden lang, en noteert de woorden die je verbetert. Wachtwoordvelden worden nooit gelezen.",
+      "habits": "Stijl per app aanpassen",
+      "habitsHint": "Als je in WhatsApp steeds de punt aan het eind weghaalt, zet Voicy die daar niet meer.",
+      "usage": "Jouw Voicy",
+      "usageFooter": "Slim opschonen draait alleen als een dictaat het nodig heeft. Zo blijft Voicy snel en licht.",
+      "dictations": "Dictaten",
+      "words": "Geschreven woorden",
+      "aiShare": "Slim opschonen nodig",
+      "pending": "Correcties die op herhaling wachten",
+      "reset": "Wissen wat Voicy heeft geleerd",
+      "resetHint": "Vergeet geleerde correcties, je bewerkingen en app-gewoonten. Woorden en fragmenten die je zelf toevoegde blijven.",
+      "resetButton": "Wissen…",
+      "keep": "Annuleren",
+      "confirmReset": "Alles wissen wat is geleerd",
+      "privacy": "Dit staat allemaal in voicy.db in de gegevensmap van Voicy. Er wordt niets geüpload."
+    },
+    "notes": {
+      "intro": "Een kladblok om hardop te denken. Dicteer hier en kopieer het daarna naar waar het moet zijn.",
+      "placeholder": "Houd je sneltoets ingedrukt en begin te praten…",
+      "words_one": "{{count}} woord",
+      "words_other": "{{count}} woorden",
+      "copy": "Kopiëren",
+      "clear": "Wissen",
+      "undo": "Wissen ongedaan maken"
+    },
+    "learnedToast": "“{{word}}” geleerd"
   }
 }

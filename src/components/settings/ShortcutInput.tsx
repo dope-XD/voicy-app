@@ -1,7 +1,8 @@
 import React, { useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { formatKeyCombination, keycapLabels } from "../../lib/utils/keyboard";
+import { formatKeyCombination } from "../../lib/utils/keyboard";
 import { ResetButton } from "../ui/ResetButton";
+import { Keycaps } from "../shared/Keycaps";
 import { SettingContainer } from "../ui/SettingContainer";
 import { useSettings } from "../../hooks/useSettings";
 import { useOsType } from "../../hooks/useOsType";
@@ -109,7 +110,8 @@ export const ShortcutInput: React.FC<ShortcutInputProps> = ({
         {capturing ? (
           <div
             ref={shortcutRef}
-            className="h-[26px] inline-flex items-center px-[10px] text-[12px] font-medium text-text border border-dashed border-logo-primary bg-logo-primary/[0.06] rounded-[7px]"
+            role="status"
+            className="inline-flex h-[28px] items-center rounded-control border border-dashed border-text px-[10px] text-[12.5px] font-medium"
           >
             {partial
               ? formatKeyCombination(partial, osType)
@@ -120,16 +122,14 @@ export const ShortcutInput: React.FC<ShortcutInputProps> = ({
             type="button"
             onClick={start}
             aria-label={formatKeyCombination(binding.current_binding, osType)}
-            className="group/keys inline-flex items-center gap-1 rounded-[8px] p-[3px] -m-[3px] cursor-pointer outline-none hover:bg-wash focus-visible:ring-2 focus-visible:ring-logo-primary/40 transition-colors"
+            className="group/keycaps inline-flex cursor-pointer items-center rounded-control p-[6px] outline-none transition-colors duration-100 hover:bg-line focus-visible:outline-2 focus-visible:outline-focus"
           >
-            {keycapLabels(binding.current_binding, osType).map((label, i) => (
-              <kbd
-                key={i}
-                className="inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-[6px] border border-line bg-surface px-[7px] font-ui text-[12px] font-medium text-text shadow-[0_1px_0_var(--color-line)]"
-              >
-                {label}
-              </kbd>
-            ))}
+            <Keycaps
+              binding={binding.current_binding}
+              osType={osType}
+              size="line"
+              lift
+            />
           </button>
         )}
         <ResetButton

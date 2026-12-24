@@ -6,7 +6,8 @@
 
 use serde::{Deserialize, Serialize};
 use specta::Type;
-use std::time::Duration;
+use std::sync::{Mutex, OnceLock};
+use std::time::{Duration, Instant};
 
 /// Small, fast models in order of preference for cleanup.
 /// For the best grammar, on GPUs with room for it next to the speech model.
@@ -74,13 +75,18 @@ pub struct LlmStatus {
     pub format_model: bool,
 }
 
-fn client(timeout: Duration) -> reqwest::Client {
-    reqwest::Client::builder()
-        .timeout(timeout)
-        // Ollama is on loopback; never route it through a system proxy.
-        .no_proxy()
-        .build()
-        .unwrap_or_default()
+/// The one connection pool to Ollama, so a dictation doesn't open a new
+/// connection for every request.
+fn client() -> &'static reqwest::Client {
+    static CLIENT: OnceLock<reqwest::Client> = OnceLock::new();
+    CLIENT.get_or_init(|| {
+        reqwest::Client::builder()
+            // Ollama is on loopback; never route it through a system proxy.
+            .no_proxy()
+            .tcp_nodelay(true)
+            .build()
+            .unwrap_or_default()
+    })
 }
 
 #[derive(Deserialize)]
@@ -93,8 +99,38 @@ struct TagModel {
 }
 
 pub async fn installed_models(base: &str) -> Option<Vec<String>> {
-    let resp = client(Duration::from_secs(2))
+    let models = fetch_models(base).await;
+    if let Ok(mut known) = KNOWN.lock() {
+        *known = models
+            .clone()
+            .map(|models| (base.to_string(), Instant::now(), models));
+    }
+    models
+}
+
+/// The last model list Ollama gave, so a dictation doesn't wait for one.
+/// Key down refreshes it; it's forgotten when Ollama stops answering.
+static KNOWN: Mutex<Option<(String, Instant, Vec<String>)>> = Mutex::new(None);
+const KNOWN_FOR: Duration = Duration::from_secs(600);
+
+/// [`installed_models`], from the last list when it's recent.
+pub async fn known_models(base: &str) -> Option<Vec<String>> {
+    let known = KNOWN.lock().ok().and_then(|known| {
+        known
+            .as_ref()
+            .filter(|(from, at, _)| from == base && at.elapsed() < KNOWN_FOR)
+            .map(|(_, _, models)| models.clone())
+    });
+    match known {
+        Some(models) => Some(models),
+        None => installed_models(base).await,
+    }
+}
+
+async fn fetch_models(base: &str) -> Option<Vec<String>> {
+    let resp = client()
         .get(format!("{}/api/tags", base.trim_end_matches('/')))
+        .timeout(Duration::from_secs(2))
         .send()
         .await
         .ok()?;
@@ -127,9 +163,21 @@ fn cleanup_preference(best_grammar: bool) -> &'static [&'static str] {
 
 /// What's installed, and what Voicy will use, for these preferences.
 pub async fn status_for(cfg: &super::config::VoicyConfig) -> LlmStatus {
-    let Some(models) = installed_models(&cfg.ollama_url).await else {
-        return LlmStatus::default();
-    };
+    match installed_models(&cfg.ollama_url).await {
+        Some(models) => status_of(cfg, models),
+        None => LlmStatus::default(),
+    }
+}
+
+/// [`status_for`] without asking Ollama again when it answered recently.
+pub async fn known_status(cfg: &super::config::VoicyConfig) -> LlmStatus {
+    match known_models(&cfg.ollama_url).await {
+        Some(models) => status_of(cfg, models),
+        None => LlmStatus::default(),
+    }
+}
+
+fn status_of(cfg: &super::config::VoicyConfig, models: Vec<String>) -> LlmStatus {
     let cleanup_model = pick(
         &models,
         &cfg.cleanup_model,
@@ -147,7 +195,9 @@ pub async fn status_for(cfg: &super::config::VoicyConfig) -> LlmStatus {
         .any(|m| m == wanted || m.trim_end_matches(":latest") == wanted);
     LlmStatus {
         available: true,
-        format_model: super::format::installed(&models),
+        // An older release was trained on other instructions.
+        format_model: super::format::installed(&models)
+            && cfg.format_model_version >= super::format::VERSION,
         suggested_model: (!has_wanted && cfg.cleanup_model.is_empty()).then(|| wanted.to_string()),
         models,
         cleanup_model,
@@ -155,51 +205,62 @@ pub async fn status_for(cfg: &super::config::VoicyConfig) -> LlmStatus {
     }
 }
 
-/// Starts loading the cleanup model in Ollama while you're still talking.
-/// With polish on, every dictation uses it, so it's warmed right away; with
-/// polish off only long takes (which may need cleanup) warm it.
-pub fn prewarm_if_long(app: tauri::AppHandle) {
-    use tauri::Manager;
+/// Gets the text model ready the moment the key goes down, so the words don't
+/// wait for it when it comes up: Voicy's formatter, or the general cleanup
+/// model when the formatter isn't installed.
+pub fn prewarm(app: tauri::AppHandle) {
+    super::passages::reset();
     tauri::async_runtime::spawn(async move {
-        let after = if super::config::get(&app).polish {
-            Duration::from_millis(300)
-        } else {
-            Duration::from_secs(3)
-        };
-        tokio::time::sleep(after).await;
-        let recording = app
-            .try_state::<std::sync::Arc<crate::managers::audio::AudioRecordingManager>>()
-            .is_some_and(|rm| rm.is_recording());
         let cfg = super::config::get(&app);
-        if !recording || !cfg.smart_cleanup {
+        if !cfg.smart_cleanup {
             return;
         }
         let Some(models) = installed_models(&cfg.ollama_url).await else {
             return;
         };
-        let Some(model) = pick(
-            &models,
-            &cfg.cleanup_model,
-            cleanup_preference(cfg.best_grammar),
-        ) else {
-            return;
+        let model = if cfg.smart_format
+            && super::format::installed(&models)
+            && cfg.format_model_version >= super::format::VERSION
+        {
+            Some(super::format::MODEL.to_string())
+        } else {
+            // The bigger model takes real memory: only when it will be used.
+            tokio::time::sleep(Duration::from_secs(if cfg.polish { 0 } else { 3 })).await;
+            still_recording(&app)
+                .then(|| {
+                    pick(
+                        &models,
+                        &cfg.cleanup_model,
+                        cleanup_preference(cfg.best_grammar),
+                    )
+                })
+                .flatten()
         };
+        let Some(model) = model else { return };
         // An empty generate request just loads the model.
-        let _ = client(Duration::from_secs(60))
+        let _ = client()
             .post(format!(
                 "{}/api/generate",
                 cfg.ollama_url.trim_end_matches('/')
             ))
+            .timeout(Duration::from_secs(60))
             .json(&serde_json::json!({ "model": model, "keep_alive": KEEP_ALIVE }))
             .send()
             .await;
     });
 }
 
+fn still_recording(app: &tauri::AppHandle) -> bool {
+    use tauri::Manager;
+    app.try_state::<std::sync::Arc<crate::managers::audio::AudioRecordingManager>>()
+        .is_some_and(|rm| rm.is_recording())
+}
+
 /// Downloads a model into Ollama (blocking until it's there).
 pub async fn pull(base: &str, model: &str, timeout: Duration) -> Result<(), String> {
-    let resp = client(timeout)
+    let resp = client()
         .post(format!("{}/api/pull", base.trim_end_matches('/')))
+        .timeout(timeout)
         .json(&serde_json::json!({ "model": model, "stream": false }))
         .send()
         .await
@@ -235,6 +296,13 @@ struct ChatResponse {
 #[derive(Deserialize)]
 struct ChatResponseMessage {
     content: String,
+}
+
+/// Ollama stopped or the model is gone: ask again next time.
+fn forget_models() {
+    if let Ok(mut known) = KNOWN.lock() {
+        *known = None;
+    }
 }
 
 /// One chat turn. `examples` are (user, assistant) few-shot pairs.
@@ -274,7 +342,7 @@ pub async fn chat(
         // Voicy's formatter was trained without a thinking block, and
         // `think: false` makes Ollama add an empty one to the prompt, so it
         // gets no flag at all.
-        think: (model != super::format::MODEL).then_some(false),
+        think: (!model.starts_with(super::format::MODEL)).then_some(false),
         keep_alive: KEEP_ALIVE,
         options: serde_json::json!({
             "temperature": 0,
@@ -283,10 +351,18 @@ pub async fn chat(
         }),
     };
     let url = format!("{}/api/chat", base.trim_end_matches('/'));
-    let send = client(timeout).post(&url).json(&body).send().await;
+    let send = client()
+        .post(&url)
+        .timeout(timeout)
+        .json(&body)
+        .send()
+        .await;
     let resp = match send {
         Ok(r) => r,
-        Err(e) => return Err(format!("Ollama request failed: {e}")),
+        Err(e) => {
+            forget_models();
+            return Err(format!("Ollama request failed: {e}"));
+        }
     };
     let status = resp.status();
     if !status.is_success() {
@@ -296,6 +372,7 @@ pub async fn chat(
             return chat_without_think(base, model, system, examples, user, max_tokens, timeout)
                 .await;
         }
+        forget_models();
         return Err(format!("Ollama returned {status}: {text}"));
     }
     let parsed: ChatResponse = resp.json().await.map_err(|e| e.to_string())?;
@@ -327,8 +404,9 @@ async fn chat_without_think(
         "options": {"temperature": 0, "top_k": 1, "num_predict": max_tokens},
     });
     let url = format!("{}/api/chat", base.trim_end_matches('/'));
-    let resp = client(timeout)
+    let resp = client()
         .post(&url)
+        .timeout(timeout)
         .json(&body)
         .send()
         .await

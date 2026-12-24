@@ -37,7 +37,7 @@ export const ProgressRing: React.FC<ProgressRingProps> = ({ value, size }) => {
         strokeDasharray={c}
         strokeDashoffset={c * (1 - Math.min(1, Math.max(0, value)))}
         transform={`rotate(-90 ${m} ${m})`}
-        className="stroke-background-ui transition-[stroke-dashoffset] duration-[120ms] ease-linear"
+        className="stroke-control transition-[stroke-dashoffset] duration-[120ms] ease-linear"
       />
     </svg>
   );

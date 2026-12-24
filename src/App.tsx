@@ -4,6 +4,7 @@ import {
   useLayoutEffect,
   useState,
   useRef,
+  type ComponentType,
   type ReactNode,
 } from "react";
 import { useTranslation } from "react-i18next";
@@ -25,11 +26,29 @@ import {
   clearOnboardingProgress,
   type OnboardingStep as OnboardingPreviewStep,
 } from "./components/onboarding/onboardingStore";
-import { DebugSettings, ModelsSettings } from "./components/settings";
+import {
+  AboutSettings,
+  AdvancedSettings,
+  DebugSettings,
+  GeneralSettings,
+  HistorySettings,
+  ModelsSettings,
+  PostProcessingSettings,
+} from "./components/settings";
+import { SettingsPage } from "./components/settings/SettingsPage";
+import {
+  isSettingsSection,
+  type SettingsSection,
+} from "./components/settings/sections";
+import { HomePage } from "./components/home/HomePage";
+import { DictionaryPage } from "./components/voicy/DictionaryPage";
+import { LearningPage } from "./components/voicy/LearningPage";
+import { NotesPage } from "./components/voicy/NotesPage";
+import { StylePage } from "./components/voicy/StylePage";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { FileDropOverlay } from "./components/FileDropOverlay";
 import { useFocus, useVoicyStore } from "./stores/voicyStore";
-import { Sidebar, SidebarSection, SECTIONS_CONFIG } from "./components/Sidebar";
+import { Sidebar, type Page, type SidebarSection } from "./components/Sidebar";
 import { useSettings } from "./hooks/useSettings";
 import { useSettingsStore } from "./stores/settingsStore";
 import { commands } from "@/bindings";
@@ -46,31 +65,14 @@ type OnboardingStep =
   | "replaceModel"
   | "done";
 
-const renderSettingsContent = (
-  section: SidebarSection,
-  onPreviewOnboarding: (step: OnboardingPreviewStep) => void,
-  onRunOnboarding: () => void,
-  onRunModelMigration: () => void,
-  onSectionChange: (section: SidebarSection) => void,
-) => {
-  if (section === "models") {
-    return (
-      <ModelsSettings onChangeLanguages={() => onSectionChange("general")} />
-    );
-  }
-  if (section === "debug") {
-    return (
-      <DebugSettings
-        onPreviewOnboarding={onPreviewOnboarding}
-        onRunOnboarding={onRunOnboarding}
-        onRunModelMigration={onRunModelMigration}
-      />
-    );
-  }
-
-  const ActiveComponent =
-    SECTIONS_CONFIG[section]?.component || SECTIONS_CONFIG.general.component;
-  return <ActiveComponent />;
+/** Home draws its own heading; the rest get theirs from here. */
+const PAGES: Record<Page, { title?: string; component: ComponentType }> = {
+  home: { component: HomePage },
+  history: { title: "sidebar.history", component: HistorySettings },
+  notes: { title: "sidebar.notes", component: NotesPage },
+  dictionary: { title: "sidebar.dictionary", component: DictionaryPage },
+  style: { title: "sidebar.style", component: StylePage },
+  learning: { title: "sidebar.learning", component: LearningPage },
 };
 
 function App() {
@@ -276,6 +278,44 @@ function App() {
     setOnboardingStep("done");
   };
 
+  const settingsSections: Record<SettingsSection, ReactNode> = {
+    general: <GeneralSettings />,
+    models: (
+      <ModelsSettings onChangeLanguages={() => setCurrentSection("general")} />
+    ),
+    advanced: <AdvancedSettings />,
+    postprocessing: <PostProcessingSettings />,
+    debug: (
+      <DebugSettings
+        onPreviewOnboarding={setOnboardingPreview}
+        onRunOnboarding={runOnboarding}
+        onRunModelMigration={runModelMigration}
+      />
+    ),
+    about: <AboutSettings />,
+  };
+
+  const renderPage = (section: SidebarSection) => {
+    if (isSettingsSection(section)) {
+      return (
+        <SettingsPage section={section} onSectionChange={setCurrentSection}>
+          {settingsSections[section]}
+        </SettingsPage>
+      );
+    }
+    const { title, component: Page } = PAGES[section];
+    return (
+      <>
+        {title && (
+          <h1 className="w-full max-w-3xl pt-6 text-[24px] font-semibold leading-8 tracking-[-0.015em]">
+            {t(title)}
+          </h1>
+        )}
+        <Page />
+      </>
+    );
+  };
+
   // Still checking onboarding status
   if (onboardingStep === null) {
     return null;
@@ -297,7 +337,7 @@ function App() {
         <button
           type="button"
           onClick={() => setOnboardingPreview(null)}
-          className="fixed top-4 end-4 z-50 rounded-lg border border-line bg-background px-4 py-2 text-sm font-medium text-text shadow-lg hover:bg-logo-primary/20 cursor-pointer"
+          className="fixed top-4 end-4 z-50 rounded-control border border-line bg-background px-4 py-2 text-sm font-medium text-text shadow-lg hover:bg-line cursor-pointer"
         >
           {t("settings.debug.onboardingPreview.exitButton")}
         </button>
@@ -345,24 +385,20 @@ function App() {
               className="flex-1 overflow-y-auto [scrollbar-gutter:stable]"
             >
               {/* Models fills the window: its table scrolls, not the page.
-                  Keyed by section so each page settles in on arrival. */}
+                  Keyed by page so each settles in on arrival; Settings keys
+                  its own sections, so its tabs and search stay put. */}
               <div
-                key={currentSection}
-                className={`flex flex-col items-center px-8 pb-8 gap-5 animate-page ${currentSection === "models" ? "h-full" : ""}`}
+                key={
+                  isSettingsSection(currentSection)
+                    ? "settings"
+                    : currentSection
+                }
+                className={`flex flex-col items-center gap-5 px-8 animate-page ${
+                  currentSection === "models" ? "h-full pb-5" : "pb-8"
+                }`}
               >
-                {currentSection !== "home" && (
-                  <h1 className="w-full max-w-3xl pt-7 font-display text-[26px] leading-8 font-semibold tracking-[-0.022em]">
-                    {t(SECTIONS_CONFIG[currentSection].labelKey)}
-                  </h1>
-                )}
                 <SecureInputWarning />
-                {renderSettingsContent(
-                  currentSection,
-                  setOnboardingPreview,
-                  runOnboarding,
-                  runModelMigration,
-                  setCurrentSection,
-                )}
+                {renderPage(currentSection)}
               </div>
             </div>
           </main>

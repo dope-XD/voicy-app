@@ -38,8 +38,7 @@ pub(crate) fn choose_model(best_gpu: Option<(bool, u64)>) -> &'static str {
 /// The one-time settings step. Runs synchronously at startup, before the
 /// window decides what to show, so a fresh install opens straight to Home.
 pub fn prepare(app: &AppHandle) {
-    let mut cfg = config::get(app);
-    if cfg.setup_version >= SETUP_VERSION {
+    if config::get(app).setup_version >= SETUP_VERSION {
         return;
     }
     let mut settings = crate::settings::get_settings(app);
@@ -55,8 +54,7 @@ pub fn prepare(app: &AppHandle) {
     crate::settings::write_settings(app, settings);
     crate::autostart::apply_autostart(app, true);
 
-    cfg.setup_version = SETUP_VERSION;
-    if let Err(e) = config::set(app, cfg) {
+    if let Err(e) = config::update(app, |cfg| cfg.setup_version = SETUP_VERSION) {
         warn!("Couldn't save setup state: {e}");
     }
     info!("Voicy first-run settings applied (start at login, English + Hindi)");
@@ -125,9 +123,9 @@ async fn ensure_format_model(app: &AppHandle) {
     match super::format::install(&cfg.ollama_url, &dir).await {
         Ok(()) => {
             info!("Auto setup: formatting model is ready");
-            let mut cfg = config::get(app);
-            cfg.format_model_version = super::format::VERSION;
-            let _ = config::set(app, cfg);
+            let _ = config::update(app, |cfg| {
+                cfg.format_model_version = super::format::VERSION;
+            });
         }
         Err(e) => {
             warn!("Auto setup: couldn't install the formatting model (will retry next launch): {e}")
@@ -231,8 +229,7 @@ pub(crate) fn can_run_best_grammar(best_gpu: Option<(bool, u64)>) -> bool {
 /// unload to this machine. Earlier versions defaulted to the 8B model and a
 /// 5-minute unload, which made dictation slow on 8 GB GPUs.
 async fn tune_for_speed(app: &AppHandle) {
-    let mut cfg = config::get(app);
-    if cfg.speed_tuned {
+    if config::get(app).speed_tuned {
         return;
     }
     let tm = app.state::<Arc<TranscriptionManager>>().inner().clone();
@@ -242,12 +239,13 @@ async fn tune_for_speed(app: &AppHandle) {
     .await
     .ok()
     .flatten();
-    if cfg.best_grammar && !can_run_best_grammar(best_gpu) {
-        info!("Auto setup: {best_gpu:?} gets the fast grammar model");
-        cfg.best_grammar = false;
-    }
-    cfg.speed_tuned = true;
-    let _ = config::set(app, cfg);
+    let _ = config::update(app, |cfg| {
+        if cfg.best_grammar && !can_run_best_grammar(best_gpu) {
+            info!("Auto setup: {best_gpu:?} gets the fast grammar model");
+            cfg.best_grammar = false;
+        }
+        cfg.speed_tuned = true;
+    });
 
     let mut settings = crate::settings::get_settings(app);
     if settings.model_unload_timeout == crate::settings::ModelUnloadTimeout::Min5 {
@@ -272,9 +270,7 @@ async fn ensure_cleanup_model(app: &AppHandle) {
             info!("Auto setup: {model} is ready for smart cleanup");
             // Marked only once it's really there: an interrupted pull (Voicy
             // quit, network dropped) resumes on the next launch.
-            let mut cfg = config::get(app);
-            cfg.cleanup_model_pulled = true;
-            let _ = config::set(app, cfg);
+            let _ = config::update(app, |cfg| cfg.cleanup_model_pulled = true);
         }
         Err(e) => warn!("Auto setup: couldn't pull {model} (will retry next launch): {e}"),
     }

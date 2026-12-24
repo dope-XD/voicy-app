@@ -68,7 +68,7 @@ export interface TableSection {
 
 /** A section's small print, indented to align with the names column. */
 export const Note: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <p className="ps-[42px] pe-[12px] pt-[2px] pb-[6px] text-small text-ink-3">
+  <p className="ps-[42px] pe-[12px] pt-[2px] pb-[6px] text-small text-ink-2">
     {children}
   </p>
 );
@@ -92,8 +92,8 @@ interface ModelTableProps {
   onEscape?: () => void;
   /** Focus the search on mount. */
   focusOnMount?: boolean;
-  /** TEMPORARY: Settings' thinner edge until the Settings redesign; remove with it. */
-  thinEdge?: boolean;
+  /** At the end of the search row. */
+  corner?: React.ReactNode;
 }
 
 /** The searchable, sectioned model list shared by onboarding's Show all and the Models page. */
@@ -107,7 +107,7 @@ export const ModelTable: React.FC<ModelTableProps> = ({
   footer,
   onEscape,
   focusOnMount = false,
-  thinEdge = false,
+  corner,
 }) => {
   const { t } = useTranslation();
   const [highlighted, setHighlighted] = useState<string | null>(null);
@@ -246,10 +246,10 @@ export const ModelTable: React.FC<ModelTableProps> = ({
             setHighlighted(null);
             if (listRef.current) listRef.current.scrollTop = 0;
           }}
-          className={`flex h-[26px] shrink-0 cursor-pointer items-center gap-[6px] whitespace-nowrap rounded-[7px] px-[8px] text-small font-medium transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-logo-primary ${
+          className={`flex h-[26px] shrink-0 cursor-pointer items-center gap-[6px] whitespace-nowrap rounded-control px-[8px] text-small font-medium transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-focus ${
             filters[key]
-              ? "bg-line text-text"
-              : "text-ink-3 hover:bg-wash hover:text-text"
+              ? "bg-control text-control-ink"
+              : "text-ink-2 hover:bg-wash hover:text-text"
           }`}
         >
           <Icon aria-hidden="true" className="size-[14px]" />
@@ -263,15 +263,13 @@ export const ModelTable: React.FC<ModelTableProps> = ({
     <ModelTableContext.Provider value={{ grading, actions, highlighted }}>
       <div
         ref={panelRef}
-        className={`group/list flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-panel bg-background text-start ${
-          thinEdge ? "border border-line" : "border-[1.5px] border-line-strong"
-        }`}
+        className="group/list flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-panel bg-surface text-start shadow-[var(--shadow-panel)]"
       >
         {/* The magnifier and input align with the marks and names columns. */}
-        <div className="flex-none border-b border-line px-[6px]">
+        <div className="flex-none border-b border-line px-[6px] focus-within:border-focus focus-within:shadow-[inset_0_-2px_0_var(--color-focus)]">
           <div className="flex h-[46px] items-center gap-[4px] ps-[14px] pe-[4px]">
             <label className="flex h-full min-w-0 flex-1 cursor-text items-center gap-[10px]">
-              <span className="grid w-[18px] shrink-0 place-items-center text-ink-3">
+              <span className="grid w-[18px] shrink-0 place-items-center text-ink-2">
                 <Search size={15} aria-hidden="true" />
               </span>
               {/* No clear button: Escape clears. */}
@@ -299,7 +297,7 @@ export const ModelTable: React.FC<ModelTableProps> = ({
                     press();
                   }
                 }}
-                className="h-full min-w-0 flex-1 bg-transparent text-body text-text outline-none placeholder:text-ink-3 [&::-webkit-search-cancel-button]:appearance-none"
+                className="h-full min-w-0 flex-1 bg-transparent text-body text-text outline-none placeholder:text-ink-2 [&::-webkit-search-cancel-button]:appearance-none"
               />
             </label>
             <span
@@ -307,12 +305,13 @@ export const ModelTable: React.FC<ModelTableProps> = ({
               className="me-[2px] h-[16px] w-px shrink-0 bg-line"
             />
             {CAPABILITY_KEYS.map(filter)}
+            {corner && <span className="ms-[8px] me-[4px]">{corner}</span>}
           </div>
         </div>
         {!empty && (
           // Heads sit outside the list so rows only clip at the list's edge. The
           // fade starts 1px up so no row sliver shows at fractional pixels.
-          <div className="relative z-[1] flex-none bg-background px-[6px] after:pointer-events-none after:absolute after:inset-x-0 after:top-[calc(100%-1px)] after:h-[21px] after:bg-linear-to-b after:from-background after:to-transparent after:opacity-0 after:transition-opacity group-data-scrolled/list:after:opacity-100">
+          <div className="relative z-[1] flex-none bg-surface px-[6px] after:pointer-events-none after:absolute after:inset-x-0 after:top-[calc(100%-1px)] after:h-[21px] after:bg-linear-to-b after:from-surface after:to-transparent after:opacity-0 after:transition-opacity group-data-scrolled/list:after:opacity-100">
             <div
               ref={headsRef}
               className={`${rowGrid(actions)} h-[32px] px-[14px]`}

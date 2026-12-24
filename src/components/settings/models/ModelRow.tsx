@@ -1,6 +1,7 @@
+import { Reel } from "@/components/deck";
 import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Loader2, Lock, Trash2, X } from "lucide-react";
+import { Lock, Trash2, X } from "lucide-react";
 import { DownloadMark } from "@/components/shared/DownloadMark";
 import { Radio } from "@/components/ui/Radio";
 import { Button } from "@/components/ui/Button";
@@ -56,12 +57,7 @@ export const ModelRow: React.FC<{ entry: Entry }> = ({ entry }) => {
       case "ready":
         return <Radio checked={false} />;
       case "loading":
-        return (
-          <Loader2
-            className="size-[18px] animate-spin text-ink-3"
-            aria-hidden="true"
-          />
-        );
+        return <Reel size={18} className="text-ink-2" />;
       case "remote":
         return <DownloadMark />;
       default:
@@ -101,7 +97,7 @@ export const ModelRow: React.FC<{ entry: Entry }> = ({ entry }) => {
   };
 
   const slotClass =
-    "grid size-[24px] cursor-pointer place-items-center rounded-[7px] text-ink-3 hover:bg-line hover:text-text focus:outline-none focus-visible:ring-1 focus-visible:ring-logo-primary";
+    "grid size-[24px] cursor-pointer place-items-center rounded-control text-ink-2 hover:bg-line hover:text-text focus:outline-none focus-visible:ring-1 focus-visible:ring-focus";
   const slot = (() => {
     if (download) {
       const label = t("settings.models.cancelDownload", { name: entry.name });
@@ -139,7 +135,7 @@ export const ModelRow: React.FC<{ entry: Entry }> = ({ entry }) => {
     }
     // Where the trash was: the reason it's gone.
     if (locked && on)
-      return <Lock className="size-[13px] text-ink-3" aria-hidden="true" />;
+      return <Lock className="size-[13px] text-ink-2" aria-hidden="true" />;
     return <span />;
   })();
 
